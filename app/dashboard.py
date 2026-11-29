@@ -934,7 +934,10 @@ MODELO_CHAT_DEFAULT = "z-ai/glm-5.2"
 MODELOS_CHAT_PERMITIDOS = {
     "z-ai/glm-5.2",
     "google/gemini-3.1-flash-lite",
-    "anthropic/claude-sonnet-5",
+    # Haiku 5.5 empató a GLM en scripts/eval_chat.py (5/5, mismo costo) el
+    # 2026-11-29. Antes de cambiar el default, correr el eval otra vez.
+    "anthropic/claude-haiku-5.5",
+    "anthropic/claude-sonnet-5.5",
     "openai/gpt-5.6-luna",
 }
 
