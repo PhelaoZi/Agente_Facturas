@@ -1,5 +1,8 @@
 # SII — Cómo leer el Registro de Compras (RCV)
 
+> Esto ya está automatizado en la skill **`/sii-compras`** (`.claude/skills/sii-compras/`),
+> con el script `scripts/sii_compras.py`. Estas notas son el porqué de cada paso.
+
 Notas de la primera navegación (2026-11-29, con Claude in Chrome sobre la
 sesión ya iniciada de Christian). Base para una futura skill de extracción.
 
