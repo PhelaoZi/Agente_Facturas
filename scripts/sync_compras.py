@@ -49,6 +49,8 @@ DB_CONFIG = {
 }
 
 CARPETA = Path(__file__).parent.parent / "facturas-compras"
+# Documentos recibidos que NO son una compra: 52 = guía de despacho.
+TIPOS_NO_COMPRA = {"52"}
 LOG_PROCESADOS = CARPETA / ".procesados.json"
 
 # RUT → nombre legible. Sus ítems se mapean a maestro_insumos.
@@ -269,7 +271,9 @@ def parse_contenido(raw, nombre="(sin nombre)"):
     dtes = []
     for doc in documentos:
         datos = _parsear_documento(doc)
-        if datos:
+        # La guía de despacho acompaña la mercadería; la compra la registra la
+        # factura que llega después. Procesar las dos duplicaba el gasto.
+        if datos and datos["tipo_dte"] not in TIPOS_NO_COMPRA:
             dtes.append(datos)
     return dtes
 
