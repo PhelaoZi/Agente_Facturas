@@ -148,7 +148,11 @@ correrla. Si el lote no cuadra contra el neto de `ventas`, no escribe nada.
 (`_tareas_post_importacion` en `app/dashboard.py`). Existe porque no lo hacía:
 el 2026-08-16 se importaron 13 facturas de agosto y quedaron fuera del dinero
 por cerveza, mientras la tarea programada de la nube seguía publicando a diario
-lo que hubiera. **Si la atribución falla no se publica nada** — `sync_nube`
+lo que hubiera. **Por consola también:** `sync_db.py` la recalcula al terminar, y
+`sync_nube.py` la recalcula antes de publicar si encuentra facturas sin ella
+(agregado el 2026-11-29: 90 facturas importadas por consola entre ago y nov
+quedaron 3 meses fuera del dinero por cerveza, porque solo el dashboard
+encadenaba). **Si la atribución falla no se publica nada** — `sync_nube`
 trunca y recarga, así que subiría `ventas` nueva con el dinero por cerveza
 viejo. Mejor el teléfono una versión atrás completo que media versión adelante.
 
@@ -162,9 +166,10 @@ Cada fila declara `fuente` (`linea_dte` o `residual_cabecera`), `metodo` y
 producto repite el período y la cobertura**: en facturas con varias cervezas la
 logística se reparte a prorrata y eso no se puede verificar contra el documento.
 
-Cobertura actual: 873 de 876 documentos, $87.887.620 atribuidos de $89.639.125
-(98,0%), cuadratura exacta. Lo que queda afuera son $221.918 que no son cerveza
-(malta y arriendo de schopera, correctamente excluidos) y 3 documentos por
+Cobertura al 2026-11-29: 977 de 980 documentos, $101.776.305 atribuidos de
+$105.450.430 (96,5%), cuadratura exacta. Lo que queda afuera son $1.936.538 que
+no son cerveza (malta, arriendo de schopera y **la maquila a terceros del
+14-sep, $1.714.620**: es servicio, correctamente excluida) y 3 documentos por
 $214.528 que mezclan un barril de 20L con latas y traen la logística sin
 desglosar: no hay base común para repartir entre formatos y **falta la regla del
 productor**, no el dato. Historia del problema y de la decisión en
