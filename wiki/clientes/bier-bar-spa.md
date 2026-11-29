@@ -2,7 +2,7 @@
 rut: 76861668-K
 razon_social: "BIER BAR SPA"
 estado: incobrable
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # BIER BAR SPA
@@ -25,7 +25,7 @@ ultima_actualizacion: 2026-08-11
 ## Patrón de comportamiento
 
 - Cliente desde **2024-04-19**
-- Frecuencia de compra: ~1 factura cada **70 días**
+- Frecuencia de compra: ~1 factura cada **80 días**
 - Comportamiento de pago: **normal** (33 días promedio)
 - Producto principal: **Cream Ale**
 - ⚠ **Cliente marcado como incobrable**
@@ -35,9 +35,9 @@ ultima_actualizacion: 2026-08-11
 Clientes que también compran **Cream Ale**:
 
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
-- [[RESTAURANTE MARINA SPA]] (77126823-4)
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
+- [[RESTAURANTE MARINA SPA]] (77126823-4)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
 
 ## Inconsistencias
@@ -46,6 +46,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ 1 factura(s) vencida(s) (>30 días): #4677 por $188.750.
 - 2026-08-11: ⚠️ 1 factura(s) vencida(s) (>30 días): #4677 por $188.750.
 - 2026-08-11: 🔄 Cambio de estado: 'activo' → 'incobrable'.
 - 2026-07-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4677 por $188.750.

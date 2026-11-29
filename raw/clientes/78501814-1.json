@@ -1,0 +1,21 @@
+{
+  "_snapshot_fecha": "2026-11-29",
+  "cliente_desde": "2026-11-23",
+  "comuna": "SANTIAGO",
+  "deuda_pendiente": 0,
+  "direccion": "FRANKLIN 741    A 23",
+  "estado": "activo",
+  "facturas_emitidas": 1,
+  "facturas_pendientes": 0,
+  "promedio_dias_pago": null,
+  "razon_social": "CERVECERA SANTA CEBADA SPA",
+  "rut": "78501814-1",
+  "top_productos": [
+    {
+      "cantidad": 2.0,
+      "nombre": "Cream Ale"
+    }
+  ],
+  "total_vendido": 124000.0,
+  "ultimo_pago": "2026-11-23"
+}

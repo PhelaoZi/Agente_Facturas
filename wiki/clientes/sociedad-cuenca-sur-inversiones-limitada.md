@@ -2,7 +2,7 @@
 rut: 76145092-1
 razon_social: "SOCIEDAD CUENCA SUR INVERSIONES LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # SOCIEDAD CUENCA SUR INVERSIONES LIMITADA
@@ -32,11 +32,11 @@ ultima_actualizacion: 2026-08-11
 
 Clientes que también compran **Sour Berries**:
 
-- [[THE FLOWERS BROTHERS SPA]] (77127778-0)
+- [[SUCESION GERMAN GARCIA GARIN]] (53310722-2)
 - [[BROTHERWOOD LA TIENDA SPA]] (77245148-2)
 - [[CERVEZAS DEL MUNDO SPA]] (77098935-3)
-- [[SUCESION GERMAN GARCIA GARIN]] (53310722-2)
-- [[PEPPERLAND BAR SPA]] (76568508-7)
+- [[BEBIDA SOCIAL SPA]] (77391728-0)
+- [[THE FLOWERS BROTHERS SPA]] (77127778-0)
 
 ## Inconsistencias
 
@@ -44,6 +44,7 @@ Clientes que también compran **Sour Berries**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ Cliente inactivo — 1003 días sin nueva factura (última: 2024-03-01).
 - 2026-08-11: ⚠️ Cliente inactivo — 893 días sin nueva factura (última: 2024-03-01).
 - 2026-07-07: ⚠️ Cliente inactivo — 858 días sin nueva factura (última: 2024-03-01).
 - 2026-04-12: ⚠️ 1 factura(s) vencida(s) (>30 días): #3985 por $61.500.

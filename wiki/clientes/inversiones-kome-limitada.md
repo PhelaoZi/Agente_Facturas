@@ -2,7 +2,7 @@
 rut: 76720168-0
 razon_social: "INVERSIONES KOME LIMITADA"
 estado: incobrable
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # INVERSIONES KOME LIMITADA
@@ -33,8 +33,8 @@ ultima_actualizacion: 2026-08-11
 
 Clientes que también compran **West Coast IPA**:
 
-- [[VDT SPA]] (77220069-2)
 - [[INVERSIONES BARDOS SPA]] (76922048-8)
+- [[VDT SPA]] (77220069-2)
 - [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
 - [[RESTOBAR RUBIK LIMITADA]] (76231880-6)
 - [[BAR CERVECERÍA ORIGINAL SPA]] (77042203-5)

@@ -2,7 +2,7 @@
 rut: 77098935-3
 razon_social: "CERVEZAS DEL MUNDO SPA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # CERVEZAS DEL MUNDO SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-08-11
 ## Patrón de comportamiento
 
 - Cliente desde **2024-02-07**
-- Frecuencia de compra: ~1 factura cada **305 días**
+- Frecuencia de compra: ~1 factura cada **342 días**
 - Comportamiento de pago: **bueno** (30 días promedio)
 - Producto principal: **Session IPA**
 
@@ -44,6 +44,7 @@ Clientes que también compran **Session IPA**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ Cliente inactivo — 934 días sin nueva factura (última: 2024-05-09).
 - 2026-08-11: ⚠️ Cliente inactivo — 824 días sin nueva factura (última: 2024-05-09).
 - 2026-07-07: ⚠️ Cliente inactivo — 789 días sin nueva factura (última: 2024-05-09).
 - 2026-04-12: ⚠️ 3 factura(s) vencida(s) (>30 días): #3961, #3978, #4034 por $124.702.

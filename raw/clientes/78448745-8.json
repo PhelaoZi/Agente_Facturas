@@ -1,0 +1,16 @@
+{
+  "_snapshot_fecha": "2026-11-29",
+  "cliente_desde": "2026-09-14",
+  "comuna": "PUENTE ALTO",
+  "deuda_pendiente": 0,
+  "direccion": "PJ PARQUE DEL PEUMO 2341 NUEVO PARQUE SAN FCO",
+  "estado": "activo",
+  "facturas_emitidas": 1,
+  "facturas_pendientes": 0,
+  "promedio_dias_pago": null,
+  "razon_social": "VENTA DE ALCOHOLES PATRICIO ALFONSO CUBILLOS GARCIA E.I.R.L.",
+  "rut": "78448745-8",
+  "top_productos": [],
+  "total_vendido": 2040398.0,
+  "ultimo_pago": "2026-09-14"
+}

@@ -2,7 +2,7 @@
 rut: 77220069-2
 razon_social: "VDT SPA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # VDT SPA
@@ -11,22 +11,22 @@ ultima_actualizacion: 2026-08-11
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $10.748.683 |
-| Facturas emitidas | 95 |
-| Facturas pendientes | 8 ($1.003.217) |
-| Promedio días de pago | 57 |
-| Último pago | 2026-06-30 |
+| Total vendido | $11.993.275 |
+| Facturas emitidas | 105 |
+| Facturas pendientes | 7 ($611.516) |
+| Promedio días de pago | 55 |
+| Último pago | 2026-10-10 |
 
 ## Estado de cuenta
 
-- 8 factura(s) pendiente(s) por $1.003.217
-- Último pago registrado: 2026-06-30
+- 7 factura(s) pendiente(s) por $611.516
+- Último pago registrado: 2026-10-10
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-03**
 - Frecuencia de compra: ~1 factura cada **10 días**
-- Comportamiento de pago: **lento** (57 días promedio)
+- Comportamiento de pago: **lento** (55 días promedio)
 - Producto principal: **Cream Ale**
 
 ## Relacionados
@@ -34,17 +34,19 @@ ultima_actualizacion: 2026-08-11
 Clientes que también compran **Cream Ale**:
 
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
-- [[RESTAURANTE MARINA SPA]] (77126823-4)
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
+- [[RESTAURANTE MARINA SPA]] (77126823-4)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
 
 ## Inconsistencias
 
-- Ninguna detectada
+- Producto principal histórico = **Cream Ale**, pero en las últimas 3 facturas predomina **Scotch Ale**. Posible cambio de patrón de compra.
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ 3 factura(s) vencida(s) (>30 días): #4821, #4400, #4525 por $167.516.
+- 2026-11-29: 📄 10 factura(s) nueva(s) desde 2026-08-11.
 - 2026-08-11: ⚠️ 6 factura(s) vencida(s) (>30 días): #4718, #4717, #4724, #4400, #4525, #4694 por $748.961.
 - 2026-08-02: ⚠️ 6 factura(s) vencida(s) (>30 días): #4718, #4717, #4724, #4400, #4525, #4694 por $748.961.
 - 2026-08-02: 📄 2 factura(s) nueva(s) desde 2026-07-20.

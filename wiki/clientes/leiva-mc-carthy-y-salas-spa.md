@@ -2,7 +2,7 @@
 rut: 76949132-5
 razon_social: "LEIVA, MC CARTHY Y SALAS SPA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # LEIVA, MC CARTHY Y SALAS SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-08-11
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-10**
-- Frecuencia de compra: ~1 factura cada **33 días**
+- Frecuencia de compra: ~1 factura cada **36 días**
 - Comportamiento de pago: **rápido** (15 días promedio)
 - Producto principal: **Cream Ale**
 
@@ -33,9 +33,9 @@ ultima_actualizacion: 2026-08-11
 Clientes que también compran **Cream Ale**:
 
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
-- [[RESTAURANTE MARINA SPA]] (77126823-4)
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
+- [[RESTAURANTE MARINA SPA]] (77126823-4)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
 
 ## Inconsistencias
@@ -44,6 +44,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ Cliente inactivo — 571 días sin nueva factura (última: 2025-05-07).
 - 2026-08-11: ⚠️ Cliente inactivo — 461 días sin nueva factura (última: 2025-05-07).
 - 2026-07-07: ⚠️ Cliente inactivo — 426 días sin nueva factura (última: 2025-05-07).
 - 2026-04-12: ⚠️ 8 factura(s) vencida(s) (>30 días): #4023, #4206, #4221, #4231, #4245, #4264, #4277, #4311 por $1.017.085.

@@ -2,7 +2,7 @@
 rut: 76573828-8
 razon_social: "BROTHERS SPA"
 estado: activo
-ultima_actualizacion: 2026-08-16
+ultima_actualizacion: 2026-11-29
 ---
 
 # BROTHERS SPA
@@ -11,22 +11,22 @@ ultima_actualizacion: 2026-08-16
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $1.460.800 |
-| Facturas emitidas | 12 |
-| Facturas pendientes | 2 ($280.750) |
-| Promedio días de pago | 42 |
-| Último pago | 2026-06-19 |
+| Total vendido | $1.649.550 |
+| Facturas emitidas | 13 |
+| Facturas pendientes | 1 ($188.750) |
+| Promedio días de pago | 43 |
+| Último pago | 2026-10-02 |
 
 ## Estado de cuenta
 
-- 2 factura(s) pendiente(s) por $280.750
-- Último pago registrado: 2026-06-19
+- 1 factura(s) pendiente(s) por $188.750
+- Último pago registrado: 2026-10-02
 
 ## Patrón de comportamiento
 
 - Cliente desde **2025-01-22**
-- Frecuencia de compra: ~1 factura cada **48 días**
-- Comportamiento de pago: **normal** (42 días promedio)
+- Frecuencia de compra: ~1 factura cada **52 días**
+- Comportamiento de pago: **normal** (43 días promedio)
 - Producto principal: **Stout Café**
 
 ## Relacionados
@@ -35,9 +35,9 @@ Clientes que también compran **Stout Café**:
 
 - [[COMERCIAL BACO SPA]] (76407717-2)
 - [[L ART D MANGARE BENE DA NOI SPA]] (76080129-1)
-- [[CAUR BAR SPA]] (78019027-2)
+- [[INVERSIONES FDL SPA]] (76990452-2)
 - [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
-- [[RESTAURANT PATRICIO ALBERTO TORO GUTIERREZ E.I.R.L.]] (76524621-0)
+- [[VDT SPA]] (77220069-2)
 
 ## Inconsistencias
 
@@ -45,6 +45,8 @@ Clientes que también compran **Stout Café**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ 1 factura(s) vencida(s) (>30 días): #4819 por $188.750.
+- 2026-11-29: 📄 1 factura(s) nueva(s) desde 2026-08-16.
 - 2026-08-16: ⚠️ 1 factura(s) vencida(s) (>30 días): #4716 por $186.375.
 - 2026-08-16: 📄 1 factura(s) nueva(s) desde 2026-08-11.
 - 2026-08-11: ⚠️ 1 factura(s) vencida(s) (>30 días): #4716 por $186.375.

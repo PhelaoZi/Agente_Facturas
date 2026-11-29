@@ -2,7 +2,7 @@
 rut: 77208023-9
 razon_social: "FB & AL HNOS. SPA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # FB & AL HNOS. SPA
@@ -32,11 +32,11 @@ ultima_actualizacion: 2026-08-11
 
 Clientes que también compran **Wee Heavy**:
 
-- [[VDT SPA]] (77220069-2)
 - [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
-- [[BAR CERVECERÍA ORIGINAL SPA]] (77042203-5)
+- [[VDT SPA]] (77220069-2)
+- [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
 - [[ESPACIOS GASTRONOMICOS OCULTO SPA]] (77290617-K)
-- [[INVERSIONES BARDOS SPA]] (76922048-8)
+- [[RESTAURANT PATRICIO ALBERTO TORO GUTIERREZ E.I.R.L.]] (76524621-0)
 
 ## Inconsistencias
 
@@ -44,6 +44,7 @@ Clientes que también compran **Wee Heavy**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ Cliente inactivo — 604 días sin nueva factura (última: 2025-04-04).
 - 2026-08-11: ⚠️ Cliente inactivo — 494 días sin nueva factura (última: 2025-04-04).
 - 2026-07-07: ⚠️ Cliente inactivo — 459 días sin nueva factura (última: 2025-04-04).
 - 2026-04-12: ⚠️ 1 factura(s) vencida(s) (>30 días): #4289 por $231.260.

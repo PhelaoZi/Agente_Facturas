@@ -1,22 +1,22 @@
 {
-  "_snapshot_fecha": "2026-08-11",
+  "_snapshot_fecha": "2026-11-29",
   "cliente_desde": "2024-01-03",
   "comuna": "PROVIDENCIA",
-  "deuda_pendiente": 1003217.0,
-  "direccion": "Manuel Montt 1201",
+  "deuda_pendiente": 611516.0,
+  "direccion": "ANTONIO VARAS 443",
   "estado": "activo",
-  "facturas_emitidas": 95,
-  "facturas_pendientes": 8,
-  "promedio_dias_pago": 57,
+  "facturas_emitidas": 105,
+  "facturas_pendientes": 7,
+  "promedio_dias_pago": 55,
   "razon_social": "VDT SPA",
   "rut": "77220069-2",
   "top_productos": [
     {
-      "cantidad": 53.0,
+      "cantidad": 58.0,
       "nombre": "Cream Ale"
     },
     {
-      "cantidad": 40.0,
+      "cantidad": 46.0,
       "nombre": "Scotch Ale"
     },
     {
@@ -24,6 +24,6 @@
       "nombre": "West Coast IPA"
     }
   ],
-  "total_vendido": 10748683.0,
-  "ultimo_pago": "2026-06-30"
+  "total_vendido": 11993275.0,
+  "ultimo_pago": "2026-10-10"
 }

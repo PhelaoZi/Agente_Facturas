@@ -2,7 +2,7 @@
 rut: 76586346-5
 razon_social: "COPAYAPU BREW-HOUSE SPA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # COPAYAPU BREW-HOUSE SPA
@@ -25,7 +25,7 @@ ultima_actualizacion: 2026-08-11
 ## Patrón de comportamiento
 
 - Cliente desde **2024-07-30**
-- Frecuencia de compra: ~1 factura cada **247 días**
+- Frecuencia de compra: ~1 factura cada **284 días**
 - Comportamiento de pago: **bueno** (30 días promedio)
 - Producto principal: **Black IPA**
 
@@ -36,8 +36,8 @@ Clientes que también compran **Black IPA**:
 - [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
 - [[COMERCIAL MONKEY SPA]] (76420926-5)
 - [[VDT SPA]] (77220069-2)
-- [[INVERSIONES BARDOS SPA]] (76922048-8)
 - [[BAR CERVECERÍA ORIGINAL SPA]] (77042203-5)
+- [[INVERSIONES BARDOS SPA]] (76922048-8)
 
 ## Inconsistencias
 
@@ -45,6 +45,8 @@ Clientes que también compran **Black IPA**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ 1 factura(s) vencida(s) (>30 días): #4303 por $0.
+- 2026-11-29: ⚠️ Cliente inactivo — 578 días sin nueva factura (última: 2025-04-30).
 - 2026-08-11: ⚠️ 1 factura(s) vencida(s) (>30 días): #4303 por $0.
 - 2026-08-11: ⚠️ Cliente inactivo — 468 días sin nueva factura (última: 2025-04-30).
 - 2026-07-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4303 por $0.

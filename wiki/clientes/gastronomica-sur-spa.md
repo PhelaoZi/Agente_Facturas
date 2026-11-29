@@ -2,7 +2,7 @@
 rut: 76730367-K
 razon_social: "GASTRONOMICA SUR SPA."
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # GASTRONOMICA SUR SPA.
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-08-11
 ## Patrón de comportamiento
 
 - Cliente desde **2024-02-13**
-- Frecuencia de compra: ~1 factura cada **46 días**
+- Frecuencia de compra: ~1 factura cada **51 días**
 - Comportamiento de pago: **bueno** (25 días promedio)
 - Producto principal: **Scotch Ale**
 
@@ -32,11 +32,11 @@ ultima_actualizacion: 2026-08-11
 
 Clientes que también compran **Scotch Ale**:
 
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
-- [[ESPACIOS GASTRONOMICOS OCULTO SPA]] (77290617-K)
-- [[VDT SPA]] (77220069-2)
+- [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[HERMANOS TORRE VILLAR LIMITADA]] (76079927-0)
 
 ## Inconsistencias
 
@@ -44,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ Cliente inactivo — 318 días sin nueva factura (última: 2026-01-15).
 - 2026-08-11: ⚠️ Cliente inactivo — 208 días sin nueva factura (última: 2026-01-15).
 - 2026-07-07: ⚠️ Cliente inactivo — 173 días sin nueva factura (última: 2026-01-15).
 - 2026-04-12: ⚠️ 1 factura(s) vencida(s) (>30 días): #4561 por $64.990.

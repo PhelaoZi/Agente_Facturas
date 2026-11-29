@@ -2,7 +2,7 @@
 rut: 77650861-6
 razon_social: "SOCIEDAD COMERCIAL Y TURÍSTICA UBUNTU PATAGONIA SPA"
 estado: activo
-ultima_actualizacion: 2026-08-16
+ultima_actualizacion: 2026-11-29
 ---
 
 # SOCIEDAD COMERCIAL Y TURÍSTICA UBUNTU PATAGONIA SPA
@@ -13,31 +13,30 @@ ultima_actualizacion: 2026-08-16
 | --- | --- |
 | Total vendido | $2.507.338 |
 | Facturas emitidas | 3 |
-| Facturas pendientes | 1 ($898.351) |
-| Promedio días de pago | 12 |
-| Último pago | 2026-03-26 |
+| Facturas pendientes | 0 ($0) |
+| Promedio días de pago | 18 |
+| Último pago | 2026-09-10 |
 
 ## Estado de cuenta
 
-- 1 factura(s) pendiente(s) por $898.351
-- Último pago registrado: 2026-03-26
+- Sin facturas pendientes de pago
 
 ## Patrón de comportamiento
 
 - Cliente desde **2025-01-28**
-- Frecuencia de compra: ~1 factura cada **188 días**
-- Comportamiento de pago: **rápido** (12 días promedio)
-- Producto principal: **Cream Ale**
+- Frecuencia de compra: ~1 factura cada **223 días**
+- Comportamiento de pago: **bueno** (18 días promedio)
+- Producto principal: **Stout Café**
 
 ## Relacionados
 
-Clientes que también compran **Cream Ale**:
+Clientes que también compran **Stout Café**:
 
-- [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
-- [[RESTAURANTE MARINA SPA]] (77126823-4)
-- [[GR RESTAURANTES LIMITADA]] (76081959-K)
-- [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
+- [[COMERCIAL BACO SPA]] (76407717-2)
+- [[L ART D MANGARE BENE DA NOI SPA]] (76080129-1)
+- [[INVERSIONES FDL SPA]] (76990452-2)
+- [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
+- [[BROTHERS SPA]] (76573828-8)
 
 ## Inconsistencias
 
@@ -45,6 +44,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ Cliente inactivo — 108 días sin nueva factura (última: 2026-08-13).
 - 2026-08-16: 📄 1 factura(s) nueva(s) desde 2026-08-11.
 - 2026-08-16: 📈 Deuda pendiente aumentó en $898.351.
 - 2026-08-11: ⚠️ Cliente inactivo — 154 días sin nueva factura (última: 2026-03-10).

@@ -2,7 +2,7 @@
 rut: 76079927-0
 razon_social: "HERMANOS TORRE VILLAR LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # HERMANOS TORRE VILLAR LIMITADA
@@ -11,21 +11,20 @@ ultima_actualizacion: 2026-08-11
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $78.192 |
-| Facturas emitidas | 1 |
-| Facturas pendientes | 1 ($78.192) |
+| Total vendido | $156.384 |
+| Facturas emitidas | 2 |
+| Facturas pendientes | 0 ($0) |
 | Promedio días de pago | — |
-| Último pago | — |
+| Último pago | 2026-11-17 |
 
 ## Estado de cuenta
 
-- 1 factura(s) pendiente(s) por $78.192
-- Sin pagos registrados
+- Sin facturas pendientes de pago
 
 ## Patrón de comportamiento
 
 - Cliente desde **2026-07-14**
-- Solo 1 compra registrada
+- Frecuencia de compra: ~1 factura cada **69 días**
 - Producto principal: **Cream Ale**
 
 ## Relacionados
@@ -33,9 +32,9 @@ ultima_actualizacion: 2026-08-11
 Clientes que también compran **Cream Ale**:
 
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
-- [[RESTAURANTE MARINA SPA]] (77126823-4)
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
+- [[RESTAURANTE MARINA SPA]] (77126823-4)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
 
 ## Inconsistencias
@@ -43,3 +42,5 @@ Clientes que también compran **Cream Ale**:
 - Ninguna detectada
 
 ## Notas del agente
+
+- 2026-11-29: 📄 1 factura(s) nueva(s) desde 2026-08-11.

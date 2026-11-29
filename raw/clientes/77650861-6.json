@@ -1,29 +1,29 @@
 {
-  "_snapshot_fecha": "2026-08-16",
+  "_snapshot_fecha": "2026-11-29",
   "cliente_desde": "2025-01-28",
   "comuna": "NATALES",
-  "deuda_pendiente": 898351.0,
+  "deuda_pendiente": 0,
   "direccion": "CARLOS BORIES 430 LT 1",
   "estado": "activo",
   "facturas_emitidas": 3,
-  "facturas_pendientes": 1,
-  "promedio_dias_pago": 12,
+  "facturas_pendientes": 0,
+  "promedio_dias_pago": 18,
   "razon_social": "SOCIEDAD COMERCIAL Y TURÍSTICA UBUNTU PATAGONIA SPA",
   "rut": "77650861-6",
   "top_productos": [
     {
-      "cantidad": 4.0,
-      "nombre": "Cream Ale"
+      "cantidad": 6.0,
+      "nombre": "Stout Café"
     },
     {
-      "cantidad": 3.0,
+      "cantidad": 5.0,
       "nombre": "Scotch Ale"
     },
     {
-      "cantidad": 3.0,
-      "nombre": "Sour Frambuesa/Lima"
+      "cantidad": 4.0,
+      "nombre": "Cream Ale"
     }
   ],
   "total_vendido": 2507338.0,
-  "ultimo_pago": "2026-03-26"
+  "ultimo_pago": "2026-09-10"
 }

@@ -2,7 +2,7 @@
 rut: 76568508-7
 razon_social: "PEPPERLAND BAR SPA"
 estado: incobrable
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # PEPPERLAND BAR SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-08-11
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-06**
-- Frecuencia de compra: ~1 factura cada **474 días**
+- Frecuencia de compra: ~1 factura cada **529 días**
 - Comportamiento de pago: **rápido** (5 días promedio)
 - Producto principal: **Scotch Ale**
 - ⚠ **Cliente marcado como incobrable**
@@ -33,11 +33,11 @@ ultima_actualizacion: 2026-08-11
 
 Clientes que también compran **Scotch Ale**:
 
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
-- [[ESPACIOS GASTRONOMICOS OCULTO SPA]] (77290617-K)
-- [[VDT SPA]] (77220069-2)
+- [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[HERMANOS TORRE VILLAR LIMITADA]] (76079927-0)
 
 ## Inconsistencias
 

@@ -1,5 +1,5 @@
 {
-  "_snapshot_fecha": "2026-08-11",
+  "_snapshot_fecha": "2026-11-29",
   "cliente_desde": "2024-04-19",
   "comuna": "PROVIDENCIA",
   "deuda_pendiente": 188750.0,
@@ -12,11 +12,11 @@
   "rut": "76861668-K",
   "top_productos": [
     {
-      "cantidad": 6.0,
+      "cantidad": 7.0,
       "nombre": "Cream Ale"
     },
     {
-      "cantidad": 2.0,
+      "cantidad": 3.0,
       "nombre": "Black IPA"
     },
     {

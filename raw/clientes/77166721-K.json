@@ -1,18 +1,18 @@
 {
-  "_snapshot_fecha": "2026-08-11",
+  "_snapshot_fecha": "2026-11-29",
   "cliente_desde": "2024-01-03",
   "comuna": "PROVIDENCIA",
-  "deuda_pendiente": 280750.0,
+  "deuda_pendiente": 69990.0,
   "direccion": "GENERAL BUSTAMANTE 50",
   "estado": "activo",
-  "facturas_emitidas": 32,
-  "facturas_pendientes": 3,
-  "promedio_dias_pago": 38,
+  "facturas_emitidas": 33,
+  "facturas_pendientes": 1,
+  "promedio_dias_pago": 40,
   "razon_social": "NEUROGASTRONOMICA AMADEUS SPA",
   "rut": "77166721-K",
   "top_productos": [
     {
-      "cantidad": 24.0,
+      "cantidad": 25.0,
       "nombre": "Scotch Ale"
     },
     {
@@ -24,6 +24,6 @@
       "nombre": "Stout Café"
     }
   ],
-  "total_vendido": 2404215.0,
-  "ultimo_pago": "2026-06-19"
+  "total_vendido": 2474205.0,
+  "ultimo_pago": "2026-10-22"
 }

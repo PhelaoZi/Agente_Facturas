@@ -2,7 +2,7 @@
 rut: 76990452-2
 razon_social: "INVERSIONES FDL SPA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # INVERSIONES FDL SPA
@@ -11,33 +11,32 @@ ultima_actualizacion: 2026-08-11
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $506.473 |
-| Facturas emitidas | 5 |
-| Facturas pendientes | 2 ($227.833) |
-| Promedio días de pago | 10 |
-| Último pago | 2026-05-20 |
+| Total vendido | $544.673 |
+| Facturas emitidas | 6 |
+| Facturas pendientes | 0 ($0) |
+| Promedio días de pago | 8 |
+| Último pago | 2026-09-12 |
 
 ## Estado de cuenta
 
-- 2 factura(s) pendiente(s) por $227.833
-- Último pago registrado: 2026-05-20
+- Sin facturas pendientes de pago
 
 ## Patrón de comportamiento
 
 - Cliente desde **2025-07-23**
-- Frecuencia de compra: ~1 factura cada **77 días**
-- Comportamiento de pago: **rápido** (10 días promedio)
-- Producto principal: **RIS**
+- Frecuencia de compra: ~1 factura cada **82 días**
+- Comportamiento de pago: **rápido** (8 días promedio)
+- Producto principal: **Cream Ale**
 
 ## Relacionados
 
-Clientes que también compran **RIS**:
+Clientes que también compran **Cream Ale**:
 
-- [[INVERSIONES BARDOS SPA]] (76922048-8)
-- [[VDT SPA]] (77220069-2)
-- [[BAR CERVECERÍA ORIGINAL SPA]] (77042203-5)
-- [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
-- [[CAUR BAR SPA]] (78019027-2)
+- [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
+- [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
+- [[RESTAURANTE MARINA SPA]] (77126823-4)
+- [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
 
 ## Inconsistencias
 
@@ -45,6 +44,8 @@ Clientes que también compran **RIS**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ Cliente inactivo — 80 días sin nueva factura (última: 2026-09-10).
+- 2026-11-29: 📄 1 factura(s) nueva(s) desde 2026-08-11.
 - 2026-08-11: ⚠️ 1 factura(s) vencida(s) (>30 días): #4698 por $124.985.
 - 2026-08-02: ⚠️ 2 factura(s) vencida(s) (>30 días): #4698, #4645 por $239.260.
 - 2026-08-02: 📄 1 factura(s) nueva(s) desde 2026-07-07.

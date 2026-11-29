@@ -2,7 +2,7 @@
 rut: 77282279-0
 razon_social: "GHMPS BAR RESTAURANTES LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # GHMPS BAR RESTAURANTES LIMITADA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-08-11
 ## Patrón de comportamiento
 
 - Cliente desde **2024-08-01**
-- Frecuencia de compra: ~1 factura cada **370 días**
+- Frecuencia de compra: ~1 factura cada **425 días**
 - Comportamiento de pago: **bueno** (18 días promedio)
 - Producto principal: **Black IPA**
 
@@ -35,8 +35,8 @@ Clientes que también compran **Black IPA**:
 - [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
 - [[COMERCIAL MONKEY SPA]] (76420926-5)
 - [[VDT SPA]] (77220069-2)
+- [[INVERSIONES BARDOS SPA]] (76922048-8)
 - [[RESTOBAR RUBIK LIMITADA]] (76231880-6)
-- [[BAR CERVECERÍA ORIGINAL SPA]] (77042203-5)
 
 ## Inconsistencias
 
@@ -44,6 +44,7 @@ Clientes que también compran **Black IPA**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ Cliente inactivo — 849 días sin nueva factura (última: 2024-08-02).
 - 2026-08-11: ⚠️ Cliente inactivo — 739 días sin nueva factura (última: 2024-08-02).
 - 2026-07-07: ⚠️ Cliente inactivo — 704 días sin nueva factura (última: 2024-08-02).
 - 2026-04-12: ⚠️ 2 factura(s) vencida(s) (>30 días): #4082, #4083 por $110.110.

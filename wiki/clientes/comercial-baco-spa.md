@@ -2,7 +2,7 @@
 rut: 76407717-2
 razon_social: "COMERCIAL BACO SPA"
 estado: activo
-ultima_actualizacion: 2026-08-16
+ultima_actualizacion: 2026-11-29
 ---
 
 # COMERCIAL BACO SPA
@@ -11,22 +11,22 @@ ultima_actualizacion: 2026-08-16
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $2.380.560 |
-| Facturas emitidas | 10 |
-| Facturas pendientes | 3 ($340.080) |
-| Promedio días de pago | 27 |
-| Último pago | 2026-05-22 |
+| Total vendido | $2.720.640 |
+| Facturas emitidas | 11 |
+| Facturas pendientes | 2 ($0) |
+| Promedio días de pago | 31 |
+| Último pago | 2026-11-28 |
 
 ## Estado de cuenta
 
-- 3 factura(s) pendiente(s) por $340.080
-- Último pago registrado: 2026-05-22
+- 2 factura(s) pendiente(s) por $0
+- Último pago registrado: 2026-11-28
 
 ## Patrón de comportamiento
 
 - Cliente desde **2025-12-12**
-- Frecuencia de compra: ~1 factura cada **25 días**
-- Comportamiento de pago: **bueno** (27 días promedio)
+- Frecuencia de compra: ~1 factura cada **32 días**
+- Comportamiento de pago: **normal** (31 días promedio)
 - Producto principal: **Stout Café**
 
 ## Relacionados
@@ -34,10 +34,10 @@ ultima_actualizacion: 2026-08-16
 Clientes que también compran **Stout Café**:
 
 - [[L ART D MANGARE BENE DA NOI SPA]] (76080129-1)
-- [[CAUR BAR SPA]] (78019027-2)
+- [[INVERSIONES FDL SPA]] (76990452-2)
 - [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
 - [[BROTHERS SPA]] (76573828-8)
-- [[RESTAURANT PATRICIO ALBERTO TORO GUTIERREZ E.I.R.L.]] (76524621-0)
+- [[VDT SPA]] (77220069-2)
 
 ## Inconsistencias
 
@@ -45,6 +45,8 @@ Clientes que también compran **Stout Café**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ 2 factura(s) vencida(s) (>30 días): #4529, #4541 por $0.
+- 2026-11-29: 📄 1 factura(s) nueva(s) desde 2026-08-16.
 - 2026-08-16: ⚠️ 2 factura(s) vencida(s) (>30 días): #4529, #4541 por $0.
 - 2026-08-16: 📄 1 factura(s) nueva(s) desde 2026-08-11.
 - 2026-08-16: 📈 Deuda pendiente aumentó en $340.080.

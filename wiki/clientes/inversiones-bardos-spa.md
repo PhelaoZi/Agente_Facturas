@@ -2,7 +2,7 @@
 rut: 76922048-8
 razon_social: "INVERSIONES BARDOS SPA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # INVERSIONES BARDOS SPA
@@ -11,40 +11,40 @@ ultima_actualizacion: 2026-08-11
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $5.976.271 |
-| Facturas emitidas | 11 |
-| Facturas pendientes | 1 ($453.660) |
-| Promedio días de pago | 7 |
-| Último pago | 2026-05-18 |
+| Total vendido | $6.533.331 |
+| Facturas emitidas | 12 |
+| Facturas pendientes | 0 ($0) |
+| Promedio días de pago | 9 |
+| Último pago | 2026-10-27 |
 
 ## Estado de cuenta
 
-- 1 factura(s) pendiente(s) por $453.660
-- Último pago registrado: 2026-05-18
+- Sin facturas pendientes de pago
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-04-23**
-- Frecuencia de compra: ~1 factura cada **76 días**
-- Comportamiento de pago: **rápido** (7 días promedio)
-- Producto principal: **RIS**
+- Frecuencia de compra: ~1 factura cada **79 días**
+- Comportamiento de pago: **rápido** (9 días promedio)
+- Producto principal: **West Coast IPA**
 
 ## Relacionados
 
-Clientes que también compran **RIS**:
+Clientes que también compran **West Coast IPA**:
 
 - [[VDT SPA]] (77220069-2)
 - [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
+- [[RESTOBAR RUBIK LIMITADA]] (76231880-6)
 - [[BAR CERVECERÍA ORIGINAL SPA]] (77042203-5)
-- [[CAUR BAR SPA]] (78019027-2)
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
+- [[SOCIEDAD COMERCIAL Y TURÍSTICA UBUNTU PATAGONIA SPA]] (77650861-6)
 
 ## Inconsistencias
 
-- Producto principal histórico = **RIS**, pero en las últimas 3 facturas predomina **Stout Café**. Posible cambio de patrón de compra.
+- Producto principal histórico = **West Coast IPA**, pero en las últimas 3 facturas predomina **Paint it Black**. Posible cambio de patrón de compra.
 
 ## Notas del agente
 
+- 2026-11-29: 📄 1 factura(s) nueva(s) desde 2026-08-11.
 - 2026-07-20: 📄 1 factura(s) nueva(s) desde 2026-07-07.
 - 2026-07-20: 📈 Deuda pendiente aumentó en $453.660.
 - 2026-07-07: ⚠️ Cliente inactivo — 81 días sin nueva factura (última: 2026-04-17).

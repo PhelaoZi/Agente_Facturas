@@ -2,7 +2,7 @@
 rut: 76177121-3
 razon_social: "MAZACCONE SPA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # MAZACCONE SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-08-11
 ## Patrón de comportamiento
 
 - Cliente desde **2024-04-19**
-- Frecuencia de compra: ~1 factura cada **169 días**
+- Frecuencia de compra: ~1 factura cada **191 días**
 - Comportamiento de pago: **lento** (48 días promedio)
 - Producto principal: **Black IPA**
 
@@ -35,15 +35,16 @@ Clientes que también compran **Black IPA**:
 - [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
 - [[COMERCIAL MONKEY SPA]] (76420926-5)
 - [[VDT SPA]] (77220069-2)
-- [[INVERSIONES BARDOS SPA]] (76922048-8)
 - [[BAR CERVECERÍA ORIGINAL SPA]] (77042203-5)
+- [[INVERSIONES BARDOS SPA]] (76922048-8)
 
 ## Inconsistencias
 
-- Producto principal histórico = **Black IPA**, pero en las últimas 3 facturas predomina **Sour Piña/Lima**. Posible cambio de patrón de compra.
+- Ninguna detectada
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ Cliente inactivo — 382 días sin nueva factura (última: 2025-11-12).
 - 2026-08-11: ⚠️ Cliente inactivo — 272 días sin nueva factura (última: 2025-11-12).
 - 2026-07-07: ⚠️ Cliente inactivo — 237 días sin nueva factura (última: 2025-11-12).
 - 2026-04-12: ⚠️ 5 factura(s) vencida(s) (>30 días): #4011, #4260, #4273, #4325, #4498 por $602.231.

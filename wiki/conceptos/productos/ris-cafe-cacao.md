@@ -1,6 +1,6 @@
 # Producto: RIS Café/Cacao
 
-Actualizado: 2026-08-16
+Actualizado: 2026-11-29
 
 ## Clientes que lo compran
 

@@ -1,12 +1,12 @@
 {
-  "_snapshot_fecha": "2026-08-11",
+  "_snapshot_fecha": "2026-11-29",
   "cliente_desde": "2025-03-15",
   "comuna": "COPIAPO",
-  "deuda_pendiente": 226830.0,
+  "deuda_pendiente": 0,
   "direccion": "INFANTE 631",
   "estado": "activo",
   "facturas_emitidas": 8,
-  "facturas_pendientes": 2,
+  "facturas_pendientes": 1,
   "promedio_dias_pago": 28,
   "razon_social": "CAUR BAR SPA",
   "rut": "78019027-2",
@@ -25,5 +25,5 @@
     }
   ],
   "total_vendido": 1703746.0,
-  "ultimo_pago": "2026-06-03"
+  "ultimo_pago": "2026-08-11"
 }

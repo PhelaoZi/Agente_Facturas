@@ -2,7 +2,7 @@
 rut: 76910858-0
 razon_social: "SOCIEDAD GASTRONOMICA LOS ULMOS LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # SOCIEDAD GASTRONOMICA LOS ULMOS LIMITADA
@@ -35,8 +35,8 @@ Clientes que también compran **Sour Berries**:
 - [[SOCIEDAD CUENCA SUR INVERSIONES LIMITADA]] (76145092-1)
 - [[BROTHERWOOD LA TIENDA SPA]] (77245148-2)
 - [[CERVEZAS DEL MUNDO SPA]] (77098935-3)
+- [[BEBIDA SOCIAL SPA]] (77391728-0)
 - [[SUCESION GERMAN GARCIA GARIN]] (53310722-2)
-- [[THE FLOWERS BROTHERS SPA]] (77127778-0)
 
 ## Inconsistencias
 
@@ -44,6 +44,7 @@ Clientes que también compran **Sour Berries**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ Cliente inactivo — 1033 días sin nueva factura (última: 2024-01-31).
 - 2026-08-11: ⚠️ Cliente inactivo — 923 días sin nueva factura (última: 2024-01-31).
 - 2026-07-07: ⚠️ Cliente inactivo — 888 días sin nueva factura (última: 2024-01-31).
 - 2026-04-12: ⚠️ 1 factura(s) vencida(s) (>30 días): #3955 por $120.390.

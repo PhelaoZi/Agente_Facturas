@@ -2,7 +2,7 @@
 rut: 77166721-K
 razon_social: "NEUROGASTRONOMICA AMADEUS SPA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # NEUROGASTRONOMICA AMADEUS SPA
@@ -11,33 +11,33 @@ ultima_actualizacion: 2026-08-11
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $2.404.215 |
-| Facturas emitidas | 32 |
-| Facturas pendientes | 3 ($280.750) |
-| Promedio días de pago | 38 |
-| Último pago | 2026-06-19 |
+| Total vendido | $2.474.205 |
+| Facturas emitidas | 33 |
+| Facturas pendientes | 1 ($69.990) |
+| Promedio días de pago | 40 |
+| Último pago | 2026-10-22 |
 
 ## Estado de cuenta
 
-- 3 factura(s) pendiente(s) por $280.750
-- Último pago registrado: 2026-06-19
+- 1 factura(s) pendiente(s) por $69.990
+- Último pago registrado: 2026-10-22
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-03**
-- Frecuencia de compra: ~1 factura cada **30 días**
-- Comportamiento de pago: **normal** (38 días promedio)
+- Frecuencia de compra: ~1 factura cada **32 días**
+- Comportamiento de pago: **normal** (40 días promedio)
 - Producto principal: **Scotch Ale**
 
 ## Relacionados
 
 Clientes que también compran **Scotch Ale**:
 
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
-- [[ESPACIOS GASTRONOMICOS OCULTO SPA]] (77290617-K)
-- [[VDT SPA]] (77220069-2)
+- [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[HERMANOS TORRE VILLAR LIMITADA]] (76079927-0)
 
 ## Inconsistencias
 
@@ -45,6 +45,8 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ 1 factura(s) vencida(s) (>30 días): #4824 por $69.990.
+- 2026-11-29: 📄 1 factura(s) nueva(s) desde 2026-08-11.
 - 2026-08-11: ⚠️ 2 factura(s) vencida(s) (>30 días): #4713, #4719 por $186.375.
 - 2026-08-02: ⚠️ 3 factura(s) vencida(s) (>30 días): #4713, #4719, #4685 por $256.365.
 - 2026-08-02: 📄 1 factura(s) nueva(s) desde 2026-07-20.

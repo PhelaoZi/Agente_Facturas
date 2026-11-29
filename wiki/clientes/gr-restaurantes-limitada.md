@@ -2,7 +2,7 @@
 rut: 76081959-K
 razon_social: "GR RESTAURANTES LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # GR RESTAURANTES LIMITADA
@@ -11,21 +11,21 @@ ultima_actualizacion: 2026-08-11
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $312.836 |
-| Facturas emitidas | 6 |
-| Facturas pendientes | 2 ($117.322) |
+| Total vendido | $469.355 |
+| Facturas emitidas | 9 |
+| Facturas pendientes | 1 ($39.130) |
 | Promedio días de pago | 25 |
-| Último pago | 2026-06-15 |
+| Último pago | 2026-10-19 |
 
 ## Estado de cuenta
 
-- 2 factura(s) pendiente(s) por $117.322
-- Último pago registrado: 2026-06-15
+- 1 factura(s) pendiente(s) por $39.130
+- Último pago registrado: 2026-10-19
 
 ## Patrón de comportamiento
 
 - Cliente desde **2026-03-10**
-- Frecuencia de compra: ~1 factura cada **26 días**
+- Frecuencia de compra: ~1 factura cada **29 días**
 - Comportamiento de pago: **bueno** (25 días promedio)
 - Producto principal: **Cream Ale**
 
@@ -45,6 +45,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-11-29: 📄 3 factura(s) nueva(s) desde 2026-08-11.
 - 2026-08-11: ⚠️ 1 factura(s) vencida(s) (>30 días): #4721 por $39.130.
 - 2026-08-02: ⚠️ 1 factura(s) vencida(s) (>30 días): #4721 por $39.130.
 - 2026-08-02: 📄 1 factura(s) nueva(s) desde 2026-07-20.

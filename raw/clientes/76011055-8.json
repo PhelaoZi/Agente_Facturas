@@ -1,13 +1,13 @@
 {
-  "_snapshot_fecha": "2026-08-11",
+  "_snapshot_fecha": "2026-11-29",
   "cliente_desde": "2026-02-04",
   "comuna": "SANTIAGO",
   "deuda_pendiente": 0,
   "direccion": "VERGARA                   65",
   "estado": "activo",
-  "facturas_emitidas": 5,
+  "facturas_emitidas": 6,
   "facturas_pendientes": 1,
-  "promedio_dias_pago": 10,
+  "promedio_dias_pago": 8,
   "razon_social": "SOCIEDAD GASTRONOMICA PRIMOS LIMITADA",
   "rut": "76011055-8",
   "top_productos": [
@@ -16,10 +16,10 @@
       "nombre": "Scotch Ale"
     },
     {
-      "cantidad": 4.0,
+      "cantidad": 5.0,
       "nombre": "Cream Ale"
     }
   ],
-  "total_vendido": 349951.0,
-  "ultimo_pago": "2026-06-15"
+  "total_vendido": 419941.0,
+  "ultimo_pago": "2026-11-27"
 }

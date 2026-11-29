@@ -1,22 +1,22 @@
 {
-  "_snapshot_fecha": "2026-08-16",
+  "_snapshot_fecha": "2026-11-29",
   "cliente_desde": "2024-06-05",
   "comuna": "PROVIDENCIA",
-  "deuda_pendiente": 368530.0,
+  "deuda_pendiente": 69990.0,
   "direccion": "GENERAL SALVO 38",
   "estado": "activo",
-  "facturas_emitidas": 32,
-  "facturas_pendientes": 4,
+  "facturas_emitidas": 35,
+  "facturas_pendientes": 1,
   "promedio_dias_pago": 14,
   "razon_social": "ESPACIOS GASTRONOMICOS OCULTO SPA",
   "rut": "77290617-K",
   "top_productos": [
     {
-      "cantidad": 42.0,
+      "cantidad": 47.0,
       "nombre": "Scotch Ale"
     },
     {
-      "cantidad": 3.0,
+      "cantidad": 4.0,
       "nombre": "Wee Heavy"
     },
     {
@@ -24,6 +24,6 @@
       "nombre": "West Coast IPA"
     }
   ],
-  "total_vendido": 3369857.0,
-  "ultimo_pago": "2026-05-16"
+  "total_vendido": 3719809.0,
+  "ultimo_pago": "2026-11-23"
 }

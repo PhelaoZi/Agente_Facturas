@@ -2,7 +2,7 @@
 rut: 76080129-1
 razon_social: "L ART D MANGARE BENE DA NOI SPA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # L ART D MANGARE BENE DA NOI SPA
@@ -13,30 +13,30 @@ ultima_actualizacion: 2026-08-11
 | --- | --- |
 | Total vendido | $84.888 |
 | Facturas emitidas | 2 |
-| Facturas pendientes | 2 ($84.888) |
-| Promedio días de pago | — |
-| Último pago | — |
+| Facturas pendientes | 0 ($0) |
+| Promedio días de pago | 33 |
+| Último pago | 2026-08-24 |
 
 ## Estado de cuenta
 
-- 2 factura(s) pendiente(s) por $84.888
-- Sin pagos registrados
+- Sin facturas pendientes de pago
 
 ## Patrón de comportamiento
 
 - Cliente desde **2026-06-15**
-- Frecuencia de compra: ~1 factura cada **28 días**
+- Frecuencia de compra: ~1 factura cada **84 días**
+- Comportamiento de pago: **normal** (33 días promedio)
 - Producto principal: **Scotch Ale**
 
 ## Relacionados
 
 Clientes que también compran **Scotch Ale**:
 
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
-- [[ESPACIOS GASTRONOMICOS OCULTO SPA]] (77290617-K)
-- [[VDT SPA]] (77220069-2)
+- [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[HERMANOS TORRE VILLAR LIMITADA]] (76079927-0)
 
 ## Inconsistencias
 
@@ -44,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ Cliente inactivo — 130 días sin nueva factura (última: 2026-07-22).
 - 2026-08-11: ⚠️ 1 factura(s) vencida(s) (>30 días): #4707 por $42.444.
 - 2026-07-26: ⚠️ 1 factura(s) vencida(s) (>30 días): #4707 por $42.444.
 - 2026-07-26: 📄 1 factura(s) nueva(s) desde 2026-07-07.

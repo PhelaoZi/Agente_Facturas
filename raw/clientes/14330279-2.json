@@ -1,0 +1,25 @@
+{
+  "_snapshot_fecha": "2026-11-29",
+  "cliente_desde": "2026-11-26",
+  "comuna": "SANTIAGO",
+  "deuda_pendiente": 0,
+  "direccion": "BRASIL 75",
+  "estado": "activo",
+  "facturas_emitidas": 1,
+  "facturas_pendientes": 0,
+  "promedio_dias_pago": null,
+  "razon_social": "GERMANIA DE LOURDES MORALES ROJAS",
+  "rut": "14330279-2",
+  "top_productos": [
+    {
+      "cantidad": 12.0,
+      "nombre": "Cream Ale"
+    },
+    {
+      "cantidad": 12.0,
+      "nombre": "Scotch Ale"
+    }
+  ],
+  "total_vendido": 39130.0,
+  "ultimo_pago": "2026-11-26"
+}

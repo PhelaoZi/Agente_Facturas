@@ -2,7 +2,7 @@
 rut: 77126823-4
 razon_social: "RESTAURANTE MARINA SPA"
 estado: activo
-ultima_actualizacion: 2026-08-16
+ultima_actualizacion: 2026-11-29
 ---
 
 # RESTAURANTE MARINA SPA
@@ -11,22 +11,22 @@ ultima_actualizacion: 2026-08-16
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $11.208.389 |
-| Facturas emitidas | 88 |
-| Facturas pendientes | 11 ($1.557.638) |
-| Promedio días de pago | 35 |
-| Último pago | 2026-07-03 |
+| Total vendido | $13.583.770 |
+| Facturas emitidas | 101 |
+| Facturas pendientes | 4 ($489.932) |
+| Promedio días de pago | 33 |
+| Último pago | 2026-11-26 |
 
 ## Estado de cuenta
 
-- 11 factura(s) pendiente(s) por $1.557.638
-- Último pago registrado: 2026-07-03
+- 4 factura(s) pendiente(s) por $489.932
+- Último pago registrado: 2026-11-26
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-08-27**
 - Frecuencia de compra: ~1 factura cada **8 días**
-- Comportamiento de pago: **normal** (35 días promedio)
+- Comportamiento de pago: **normal** (33 días promedio)
 - Producto principal: **Cream Ale**
 
 ## Relacionados
@@ -34,8 +34,8 @@ ultima_actualizacion: 2026-08-16
 Clientes que también compran **Cream Ale**:
 
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
 - [[VDT SPA]] (77220069-2)
 
@@ -45,6 +45,9 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ 2 factura(s) vencida(s) (>30 días): #4491, #4568 por $0.
+- 2026-11-29: 💰 Pagó 2 facturas juntas el 2026-11-26.
+- 2026-11-29: 📄 13 factura(s) nueva(s) desde 2026-08-16.
 - 2026-08-16: ⚠️ 8 factura(s) vencida(s) (>30 días): #4706, #4703, #4727, #4712, #4736, #4725, #4491, #4568 por $1.067.705.
 - 2026-08-16: 📄 1 factura(s) nueva(s) desde 2026-08-11.
 - 2026-08-16: 📈 Deuda pendiente aumentó en $209.971.

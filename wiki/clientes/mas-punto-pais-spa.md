@@ -2,7 +2,7 @@
 rut: 77303179-7
 razon_social: "MAS PUNTO PAIS SPA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # MAS PUNTO PAIS SPA
@@ -33,9 +33,9 @@ ultima_actualizacion: 2026-08-11
 Clientes que también compran **Cream Ale**:
 
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
-- [[RESTAURANTE MARINA SPA]] (77126823-4)
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
+- [[RESTAURANTE MARINA SPA]] (77126823-4)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
 
 ## Inconsistencias
@@ -44,6 +44,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ Cliente inactivo — 1047 días sin nueva factura (última: 2024-01-17).
 - 2026-08-11: ⚠️ Cliente inactivo — 937 días sin nueva factura (última: 2024-01-17).
 - 2026-07-07: ⚠️ Cliente inactivo — 902 días sin nueva factura (última: 2024-01-17).
 - 2026-04-12: ⚠️ 1 factura(s) vencida(s) (>30 días): #3939 por $107.340.

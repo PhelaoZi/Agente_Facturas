@@ -2,7 +2,7 @@
 rut: 78121649-6
 razon_social: "JARDIN CERVECERO SPA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # JARDIN CERVECERO SPA
@@ -25,7 +25,7 @@ ultima_actualizacion: 2026-08-11
 ## Patrón de comportamiento
 
 - Cliente desde **2025-12-02**
-- Frecuencia de compra: ~1 factura cada **126 días**
+- Frecuencia de compra: ~1 factura cada **181 días**
 - Comportamiento de pago: **bueno** (30 días promedio)
 - Producto principal: **Sour Piña/Lima**
 
@@ -45,6 +45,8 @@ Clientes que también compran **Sour Piña/Lima**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ 1 factura(s) vencida(s) (>30 días): #4516 por $0.
+- 2026-11-29: ⚠️ Cliente inactivo — 362 días sin nueva factura (última: 2025-12-02).
 - 2026-08-11: ⚠️ 1 factura(s) vencida(s) (>30 días): #4516 por $0.
 - 2026-08-11: ⚠️ Cliente inactivo — 252 días sin nueva factura (última: 2025-12-02).
 - 2026-07-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4516 por $0.

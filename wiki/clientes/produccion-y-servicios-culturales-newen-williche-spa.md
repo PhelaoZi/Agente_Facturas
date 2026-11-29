@@ -2,7 +2,7 @@
 rut: 76883673-6
 razon_social: "PRODUCCIÓN Y SERVICIOS CULTURALES NEWEN WILLICHE SPA"
 estado: activo
-ultima_actualizacion: 2026-08-11
+ultima_actualizacion: 2026-11-29
 ---
 
 # PRODUCCIÓN Y SERVICIOS CULTURALES NEWEN WILLICHE SPA
@@ -32,11 +32,11 @@ ultima_actualizacion: 2026-08-11
 
 Clientes que también compran **Scotch Ale**:
 
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
-- [[ESPACIOS GASTRONOMICOS OCULTO SPA]] (77290617-K)
-- [[VDT SPA]] (77220069-2)
+- [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[HERMANOS TORRE VILLAR LIMITADA]] (76079927-0)
 
 ## Inconsistencias
 
@@ -44,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-11-29: ⚠️ Cliente inactivo — 1018 días sin nueva factura (última: 2024-02-15).
 - 2026-08-11: ⚠️ Cliente inactivo — 908 días sin nueva factura (última: 2024-02-15).
 - 2026-07-07: ⚠️ Cliente inactivo — 873 días sin nueva factura (última: 2024-02-15).
 - 2026-04-12: ⚠️ 1 factura(s) vencida(s) (>30 días): #3972 por $0.
