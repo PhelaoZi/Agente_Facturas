@@ -255,6 +255,43 @@ def aplicar_migraciones_chat(conn_nube):
             cur.execute(SQL_TAREAS.read_text(encoding="utf-8"))
 
 
+# Facturas (y NC) que todavía no tienen su fila en la capa de atribución.
+SQL_FACTURAS_SIN_ATRIBUCION = """
+    SELECT count(*) FROM ventas v
+    WHERE NOT EXISTS (SELECT 1 FROM atribucion_documento a
+                       WHERE a.folio::text = v.folio::text
+                         AND a.tipo_documento::text = v.tipo_documento::text)
+"""
+TIMEOUT_ATRIBUCION_SEG = 300
+
+
+def recalcular_atribucion():
+    """Corre calcular_atribucion.py. Lanza RuntimeError si no terminó bien."""
+    proc = subprocess.run(
+        [sys.executable, str(PROJECT_ROOT / "scripts" / "calcular_atribucion.py")],
+        cwd=str(PROJECT_ROOT), capture_output=True, text=True,
+        timeout=TIMEOUT_ATRIBUCION_SEG, encoding="utf-8", errors="replace")
+    if proc.returncode != 0:
+        detalle = (proc.stdout or proc.stderr or "").strip()[-300:]
+        raise RuntimeError(f"la atribución falló, no se publica: {detalle}")
+
+
+def asegurar_atribucion(conn_local):
+    """Recalcula la atribución si hay facturas sin ella, ANTES de publicar.
+
+    La nube copia `v_ingreso_producto` tal cual: si la atribución quedó atrás
+    (facturas importadas por consola, por otro agente o a mano), publicaría las
+    ventas nuevas con el dinero por cerveza viejo. Pasó entre ago y nov de 2026
+    con 90 facturas. Si el recálculo falla, la excepción corta el sync entero.
+    """
+    with conn_local.cursor() as cur:
+        cur.execute(SQL_FACTURAS_SIN_ATRIBUCION)
+        pendientes = cur.fetchone()[0]
+    if pendientes:
+        log(f"{pendientes} facturas sin atribución: recalculando antes de publicar")
+        recalcular_atribucion()
+
+
 def main(argv=None):
     """argv inyectable para los tests (pytest contamina sys.argv)."""
     inicio = time.monotonic()
@@ -264,15 +301,20 @@ def main(argv=None):
     args = parser.parse_args(argv)
     try:
         conn_local = conectar_local()
-        conn_nube = conectar_nube()
         try:
-            if args.init:
-                aplicar_esquema(conn_nube)
-            aplicar_migraciones_chat(conn_nube)
-            total = sync(conn_local, conn_nube)
+            # Va antes de conectar a la nube: aunque la nube esté caída, la
+            # atribución local queda al día para el dashboard y el chat del PC.
+            asegurar_atribucion(conn_local)
+            conn_nube = conectar_nube()
+            try:
+                if args.init:
+                    aplicar_esquema(conn_nube)
+                aplicar_migraciones_chat(conn_nube)
+                total = sync(conn_local, conn_nube)
+            finally:
+                conn_nube.close()
         finally:
             conn_local.close()
-            conn_nube.close()
         duracion = round(time.monotonic() - inicio, 1)
         resumen = ", ".join(f"{t}={n}" for t, n in total.items())
         log(f"Sync OK en {duracion}s: {resumen}")

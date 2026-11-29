@@ -688,6 +688,31 @@ def main():
     if validated_flag.exists():
         validated_flag.unlink()
 
+    if insertados > 0:
+        recalcular_atribucion()
+
+
+def recalcular_atribucion():
+    """Pone al día el dinero por cerveza tras importar por consola.
+
+    Hasta el 2026-11-29 solo el botón del dashboard lo hacía, y 90 facturas
+    importadas por esta vía quedaron fuera del ranking de cervezas por 3 meses.
+    No es fatal: las facturas ya quedaron guardadas, y el sync diario a la nube
+    vuelve a intentarlo antes de publicar.
+    """
+    import subprocess
+    script = Path(__file__).resolve().parent / "calcular_atribucion.py"
+    print("\n→ Recalculando dinero por cerveza (calcular_atribucion.py)...")
+    try:
+        proc = subprocess.run([sys.executable, str(script)], capture_output=True,
+                              text=True, timeout=300, encoding="utf-8", errors="replace")
+    except (subprocess.TimeoutExpired, OSError) as e:
+        print(f"⚠  No se pudo recalcular la atribución: {e}")
+        return
+    salida = (proc.stdout or proc.stderr or "").strip().splitlines()
+    marca = "✅" if proc.returncode == 0 else "⚠ "
+    print(f"{marca} {salida[-1] if salida else 'sin salida'}")
+
 
 if __name__ == "__main__":
     main()

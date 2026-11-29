@@ -47,6 +47,9 @@ class ConexionFalsa:
             self.commits += 1
         return False
 
+    def close(self):
+        pass
+
 
 def test_orden_de_tablas_respeta_fks():
     orden = sync_nube.TABLAS_ORDEN
@@ -278,3 +281,56 @@ def test_la_nube_expone_la_atribucion_con_el_mismo_nombre_que_el_pc():
     sql = (_RAIZ / "scripts" / "migrate_nube_views.sql").read_text(encoding="utf-8")
     assert "CREATE TABLE IF NOT EXISTS ingreso_producto" in sql
     assert "CREATE OR REPLACE VIEW v_ingreso_producto" in sql
+
+
+# ─── La atribución se pone al día antes de publicar ───────────────────────────
+# Entre ago y nov de 2026 se importaron 90 facturas por consola, camino que no
+# recalculaba la atribución, y la nube habría publicado ventas nuevas con el
+# dinero por cerveza viejo. El sync diario es el punto por donde pasa todo, así
+# que es ahí donde se garantiza que la atribución esté al día.
+
+class CursorConteo(CursorFalso):
+    def __init__(self, pendientes):
+        super().__init__()
+        self.pendientes = pendientes
+
+    def fetchone(self):
+        return (self.pendientes,)
+
+
+def test_sin_facturas_pendientes_no_recalcula(monkeypatch):
+    llamadas = []
+    monkeypatch.setattr(sync_nube, "recalcular_atribucion", lambda: llamadas.append(1))
+    monkeypatch.setattr(sync_nube, "log", lambda m: None)
+
+    sync_nube.asegurar_atribucion(ConexionFalsa(CursorConteo(0)))
+
+    assert llamadas == []
+
+
+def test_con_facturas_pendientes_recalcula_antes_de_publicar(monkeypatch):
+    llamadas = []
+    monkeypatch.setattr(sync_nube, "recalcular_atribucion", lambda: llamadas.append(1))
+    monkeypatch.setattr(sync_nube, "log", lambda m: None)
+
+    sync_nube.asegurar_atribucion(ConexionFalsa(CursorConteo(90)))
+
+    assert llamadas == [1]
+
+
+def test_si_la_atribucion_falla_no_se_publica_nada(monkeypatch):
+    """Mismo criterio que el dashboard: mejor el teléfono una versión atrás
+    completo que con las ventas nuevas y el dinero por cerveza viejo."""
+    publicado = []
+
+    def falla():
+        raise RuntimeError("la atribución no cuadró")
+
+    monkeypatch.setattr(sync_nube, "log", lambda m: None)
+    monkeypatch.setattr(sync_nube, "conectar_local",
+                        lambda: ConexionFalsa(CursorConteo(5)))
+    monkeypatch.setattr(sync_nube, "recalcular_atribucion", falla)
+    monkeypatch.setattr(sync_nube, "conectar_nube", lambda: publicado.append(1))
+
+    assert sync_nube.main([]) == 1
+    assert publicado == [], "no debe ni conectarse a la nube"
