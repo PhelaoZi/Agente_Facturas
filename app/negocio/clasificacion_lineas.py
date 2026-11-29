@@ -93,6 +93,11 @@ CERVEZAS = {
     "sour p/l": "Sour Piña/Lima",
     "sour f/l": "Sour Frambuesa/Lima",
     "sour fl": "Sour Frambuesa/Lima",
+
+    # Cerveza nueva, primera venta el 2026-11-18 (confirmada por el productor
+    # el 2026-11-29). "Witbear" es la errata del folio del 19-nov.
+    "witbier": "Witbier",
+    "witbear": "Witbier",
     # OJO: "sour" a secas NO está mapeado a propósito. Hay seis sours distintos
     # y la factura no dice cuál: atribuirlo a una sería inventar. Ver
     # RESOLUCIONES_HISTORICAS, que lo resuelve solo donde hay certeza.
@@ -110,7 +115,9 @@ RESOLUCIONES_HISTORICAS = (
 )
 
 # ─── Servicios e insumos: no son productos del catálogo ───────────────────────
-SERVICIOS = ("arriendo",)
+# "maquila": elaborar cerveza para un tercero (desde sep-2026). Se cobra el
+# servicio, no es cerveza propia, así que no entra al dinero por cerveza.
+SERVICIOS = ("arriendo", "maquila")
 INSUMOS = ("malta", "lupulo", "levadura")
 
 # ─── Formatos ─────────────────────────────────────────────────────────────────

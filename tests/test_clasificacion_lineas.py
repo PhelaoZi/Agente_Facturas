@@ -34,6 +34,9 @@ def _clase(nombre):
 @pytest.mark.parametrize("nombre, clase_esperada", [
     ("Arriendo maquina schopera", "servicio"),      # $59.000, folio 4354
     ("Malta.Boortmalt.Pilsen 25", "insumo"),        # $162.918, folio 4447
+    # Maquila a terceros (sep-2026): se cobra el servicio de elaborar, no es
+    # cerveza propia ni puede entrar al ranking de cervezas.
+    ("Servicio de Maquila", "servicio"),
 ])
 def test_los_dos_casos_que_encontro_la_auditoria_no_son_cerveza(nombre, clase_esperada):
     """Ambos son exactamente las dos únicas facturas con ILA = 0, así que el
@@ -71,6 +74,8 @@ def test_la_logistica_con_nombre_de_cerveza_sigue_siendo_logistica():
     ("Barril 30L IPA W.C",        "West Coast IPA",  30),   # orden invertido
     ("Barril 30L West Coast IPA", "West Coast IPA",  30),
     ("30L Sour Berries",          "Sour Berries",    30),   # sin "Barril"
+    ("Barril 30L Witbier",        "Witbier",         30),   # cerveza nueva, nov-2026
+    ("Barril 30L Witbear",        "Witbier",         30),   # errata, 19-nov-2026
 ])
 def test_reconoce_las_cervezas_pese_a_las_erratas(nombre, cerveza, litros):
     resultado = cl.clasificar(nombre)
@@ -79,6 +84,11 @@ def test_reconoce_las_cervezas_pese_a_las_erratas(nombre, cerveza, litros):
     assert resultado["cerveza"] == cerveza
     assert resultado["litros"] == litros
     assert resultado["formato"] == "barril"
+
+
+def test_la_logistica_desglosada_de_la_witbier_apunta_a_ella():
+    resultado = cl.clasificar("Logistica Witbier")
+    assert (resultado["clase"], resultado["cerveza"]) == ("logistica", "Witbier")
 
 
 def test_reconoce_botellas_y_latas():
