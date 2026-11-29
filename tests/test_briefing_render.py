@@ -41,3 +41,23 @@ def test_render_sin_deuda_muestra_mensaje_amable():
     md = render.render_markdown(brief, hoy=date(2026, 6, 18))
     assert "Sin deuda pendiente" in md
     assert "Ninguna factura vencida" in md
+
+
+# ─── Semáforo de salud ────────────────────────────────────────────────────────
+
+def test_la_salud_va_al_inicio_con_su_icono():
+    brief = _brief_ejemplo()
+    brief["salud"] = [
+        {"nombre": "Backup BD", "nivel": "ok", "detalle": "último 2026-11-28 22:00"},
+        {"nombre": "Nube (teléfono)", "nivel": "falla", "detalle": "sin sync desde 2026-09-09"},
+    ]
+    md = render.render_markdown(brief, hoy=date(2026, 11, 29))
+
+    assert md.index("## Salud del sistema") < md.index("## Cobranza")
+    assert "- ✅ **Backup BD:** último 2026-11-28 22:00" in md
+    assert "- ❌ **Nube (teléfono):** sin sync desde 2026-09-09" in md
+
+
+def test_un_brief_sin_salud_se_renderiza_igual():
+    md = render.render_markdown(_brief_ejemplo(), hoy=date(2026, 11, 29))
+    assert "Salud del sistema" not in md

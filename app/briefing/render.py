@@ -1,6 +1,8 @@
 """Renderiza el dict del brief a Markdown. Función pura, sin BD."""
 from datetime import date
 
+from app.briefing.salud import ICONOS
+
 
 def _pesos(n):
     """Formato peso chileno: $1.234.567."""
@@ -10,10 +12,26 @@ def _pesos(n):
     return f"{signo}${abs(int(round(n))):,}".replace(",", ".")
 
 
+def _seccion_salud(chequeos):
+    """Semáforo al inicio: si algo del sistema se quedó atrás, se ve primero.
+
+    Va antes que la cobranza porque una falla acá hace que las cifras de abajo
+    (o las del teléfono) estén incompletas.
+    """
+    if not chequeos:
+        return []
+    L = ["## Salud del sistema"]
+    for c in chequeos:
+        L.append(f"- {ICONOS.get(c['nivel'], '•')} **{c['nombre']}:** {c['detalle']}")
+    L.append("")
+    return L
+
+
 def render_markdown(brief, hoy=None):
     """Convierte el dict del brief en un documento Markdown legible."""
     hoy = hoy or date.today()
     L = [f"# Brief diario Zigurat — {hoy.strftime('%d/%m/%Y')}", ""]
+    L += _seccion_salud(brief.get("salud"))
 
     cob = brief["cobranza"]
     b = cob["buckets"]

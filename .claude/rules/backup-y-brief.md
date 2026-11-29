@@ -11,10 +11,10 @@ paths:
 # Backup de la base de datos
 
 Backup diario automatizado (Tarea Programada de Windows "Zigurat - Backup BD",
-23:00, corre al encender si el notebook estaba apagado):
+22:00, corre al encender si el notebook estaba apagado):
 
 - **Cuándo corre:** la tarea es `LogonType: Interactive` + `StartWhenAvailable`.
-  Corre a las 23:00 si hay sesión iniciada; si el notebook estaba apagado o sin
+  Corre a las 22:00 si hay sesión iniciada; si el notebook estaba apagado o sin
   sesión, corre apenas inicias sesión ese día. Es decir: **basta con que
   prendas el notebook e inicies sesión en el día para tener backup.** No corre
   con la sesión cerrada (aceptable para un equipo mono-usuario).
@@ -38,9 +38,17 @@ El spec completo está en `docs/superpowers/specs/2026-06-11-backup-bd-design.md
 # Brief diario automático
 
 Reporte de negocio generado cada mañana (Tarea Programada de Windows
-"Zigurat - Brief Diario", 08:00, `StartWhenAvailable` igual que el backup):
+"Zigurat - Brief Diario", 07:00, `StartWhenAvailable` igual que el backup;
+el sync a la nube corre después, a las 07:15):
 
-- **Qué incluye:** deuda total con desglose por antigüedad, top 5 deudores,
+- **Salud del sistema (primera sección, desde 2026-11-29):** semáforo de
+  backup (`_estado.json`), nube (último `Sync OK` en `logs/sync_nube.log`),
+  facturas sin atribución y archivos sin commitear (excluye `briefs/`). Lógica
+  pura en `app/briefing/salud.py`. Existe porque la nube estuvo caída 80 días y
+  la atribución 3 meses atrás sin que nada avisara: los errores "no fatales"
+  quedaban en logs que nadie lee. **Si agregas un proceso que falla en
+  silencio, su chequeo va aquí.**
+- **Qué incluye además:** deuda total con desglose por antigüedad, top 5 deudores,
   facturas vencidas (+30 días), cobrado y ventas de los últimos 7 días,
   clientes inactivos (+60 días).
 - **Solo lectura:** no modifica la BD. Reutiliza las reglas canónicas de
