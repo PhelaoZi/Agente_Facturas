@@ -61,6 +61,7 @@ PROVEEDORES_INSUMOS = {
     "76069212-3": "Gourmet Select",       # adjuntos especiales (nibs cacao, etc.)
     "76013386-8": "Clean Ice SA",         # CO2
     "77380521-0": "Lúdico",               # café en grano para la Stout Café/Cacao
+    "77834206-5": "Distribuidora Bali",   # CO2, alternativa a Clean Ice (desde ago-2026)
 }
 
 # RUT → (nombre legible, categoría). Sus documentos van a gastos_operativos.
@@ -81,6 +82,15 @@ PROVEEDORES_GASTOS = {
     # Retail variado (ferretería, repuestos, seguridad): sin categoría propia
     # porque lo que se compra ahí cambia en cada factura.
     "76568660-1": ("Easy Retail",                   "otros"),
+    # Proveedores nuevos de ago-nov 2026, clasificados por los ítems de sus
+    # facturas al cargar ese período (2026-11-29).
+    "76199121-3": ("Distribuidora Río Serrano",     "combustible"),   # diésel
+    "96875230-8": ("Ruta del Maipo",                "transporte"),    # peajes TAG
+    "77436157-K": ("Sergfrío",                      "servicios"),     # reparación del chiller
+    "77953990-3": ("Comercial Grantech",            "otros"),         # balanza de 200 kg
+    # Cáscara de arroz (ayuda de filtrado en la maceración): no está en
+    # maestro_insumos, así que va como insumo varios hasta que entre a una receta.
+    "76116573-9": ("Lombrichile",                   "insumos varios"),
 }
 
 # Substring del NmbItem (lowercase) → (nombre en maestro_insumos, unidades_por_paquete)
