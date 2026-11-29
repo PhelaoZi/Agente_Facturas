@@ -44,6 +44,37 @@ Solo cabeceras: sin líneas de detalle. Para actualizar precios de insumos
 bajan por otro servicio del SII. El RCV sirve para saber **qué falta cargar**,
 no para cargarlo.
 
+## Descargar los XML de compras (documentos recibidos)
+
+Es de donde salen los `DTE_DOWN76308012…xml` de `facturas-compras/`.
+
+1. `https://www.sii.cl/servicios_online/1039-1183.html` (Sistema de facturación
+   gratuito) → *Historial de DTE y respuesta a documentos recibidos* →
+   **Ver documentos recibidos - Generar respuesta al emisor**.
+2. Llega a `https://www1.sii.cl/cgi-bin/Portal001/mipeAdminDocsRcp.cgi`, ya en la
+   empresa 76.308.012-9. Esta lista **sí trae la razón social**.
+3. *SELECCIÓN DE DOCUMENTOS*: filtros `FEC_DESDE`, `FEC_HASTA` (AAAA-MM-DD),
+   `TPO_DOC`, `RUT_EMI`, `ESTADO`. Los filtros viajan en la URL, así que una
+   búsqueda se puede abrir directo:
+   `mipeAdminDocsRcp.cgi?NUM_PAG=1&FEC_DESDE=2026-07-24&FEC_HASTA=2026-11-29&TPO_DOC=33`
+   (100 documentos por página).
+4. Botón **Archivo Respaldo** (`new_win_down('XML')`): descarga UN XML con todos
+   los documentos filtrados. Es una descarga: pedir permiso.
+
+**⚠ En esta misma página se responde al emisor** (acuse de recibo, aceptar o
+reclamar la factura, Ley 19.983): el lápiz de cada fila lleva ahí. Esas
+respuestas tienen efecto tributario y comercial. Solo leer y descargar.
+
+**⚠ Guías de despacho (tipo 52):** `sync_compras.py` no filtra por tipo. Si un
+proveedor manda guía y después factura por la misma compra, el gasto se cuenta
+dos veces. Descargar por tipo (`TPO_DOC=33` y `TPO_DOC=34`), no "Todos".
+
+Entre el 24-jul y el 29-nov de 2026 hay 129 recibidos: 100 facturas (33), 15
+exentas (34) y 14 guías (52).
+
+El campo oculto `recaptcha-response` indica que el SII puede pedir un captcha:
+si aparece, lo resuelve Christian, no el agente.
+
 ## Lo encontrado el 2026-11-29
 
 Últimas 10 facturas de compra (tipo 33) de noviembre: ninguna está en
