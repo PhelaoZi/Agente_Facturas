@@ -3,6 +3,8 @@
 from calendar import monthrange
 from datetime import date, timedelta
 
+from app.negocio import flujo
+
 
 NIVELES = {"alta", "media", "baja", "revisar"}
 PLAZO_COBRO = 30
@@ -150,34 +152,41 @@ def _leer_saldo(cur, hoy):
     return {**banco, "fuente": "Cartola en la base"} if banco else None
 
 
+def _con_historial(factura, promedios):
+    """Agrega cuándo pagaría según su historial, o None si no hay suficiente."""
+    dias = promedios.get(factura["rut_cliente"])
+    dias = round(dias) if dias is not None else None
+    return {**factura, "dias_historial": dias,
+            "fecha_historial": factura["fecha"] + timedelta(days=dias) if dias is not None else None}
+
+
 def _leer_facturas(cur, hoy):
+    """Facturas pendientes con su saldo y su historial de pago.
+
+    `conciliaciones` se usa SOLO para restar abonos parciales al saldo. El
+    historial de días de pago sale de `ventas.dias_pago` (derivado de
+    `fecha_pago`, la fuente de verdad del cobro), igual que en `flujo.py`.
+    Hasta el 2026-11-29 salía de `conciliaciones`, que no tiene los pagos
+    importados del Excel: 4 clientes con 10 pagos salían "sin historial".
+    """
     cur.execute("""
         WITH abonos AS (
-            SELECT c.folio_venta, sum(c.monto_aplicado) aplicado, max(m.fecha) ultimo
-            FROM conciliaciones c JOIN movimientos_banco m ON m.id=c.movimiento_banco_id
-            GROUP BY c.folio_venta
-        ), pagos AS (
-            SELECT v.rut_cliente, a.ultimo-v.fecha dias,
-                   row_number() OVER(PARTITION BY v.rut_cliente ORDER BY v.fecha DESC,v.folio DESC) n
-            FROM ventas v JOIN abonos a ON a.folio_venta=v.folio
-            WHERE v.tipo_documento=33 AND v.fecha_pago IS NOT NULL AND a.ultimo>=v.fecha
-              AND a.ultimo BETWEEN %(desde)s AND %(hoy)s
-              AND a.aplicado=COALESCE(v.monto_total_ajustado,v.monto_total) AND a.aplicado>0
-        ), promedio AS (
-            SELECT rut_cliente,round(avg(dias))::int dias FROM pagos WHERE n<=10
-            GROUP BY rut_cliente HAVING count(*)>=3
+            SELECT c.folio_venta, sum(c.monto_aplicado) aplicado
+            FROM conciliaciones c GROUP BY c.folio_venta
         )
-        SELECT p.folio,p.razon_social cliente,p.fecha,(p.total-COALESCE(a.aplicado,0))::bigint saldo,
-               p.fecha+h.dias AS fecha_historial,h.dias AS dias_historial,
+        SELECT p.folio,p.rut_cliente,p.razon_social cliente,p.fecha,
+               (p.total-COALESCE(a.aplicado,0))::bigint saldo,
                c.nivel,c.semana,c.fecha_cobro
         FROM v_pendientes p JOIN ventas v ON v.folio=p.folio AND v.rut_cliente=p.rut_cliente
           AND v.tipo_documento=33
-        LEFT JOIN abonos a ON a.folio_venta=p.folio LEFT JOIN promedio h ON h.rut_cliente=p.rut_cliente
+        LEFT JOIN abonos a ON a.folio_venta=p.folio
         LEFT JOIN caja_plan_cobro c ON c.folio=p.folio
         WHERE p.total>COALESCE(a.aplicado,0)
         ORDER BY p.fecha,p.folio
-    """, {"desde": hoy - timedelta(days=365), "hoy": hoy})
-    return cur.fetchall()
+    """)
+    facturas = cur.fetchall()
+    promedios = flujo.obtener_avg_dias_por_cliente(cur)
+    return [_con_historial(f, promedios) for f in facturas]
 
 
 def _pagos_mensuales(gasto, inicio, fin):

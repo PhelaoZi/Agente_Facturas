@@ -211,6 +211,24 @@ Endpoint: acciones.validar(tipo, params)        (ValueError → 400, sin tocar B
   (`2026-06-21-registrar-gasto-confirmacion`,
   `2026-06-22-acciones-gasto-mecanismo-generico`).
 
+### Caja a dos semanas (sección "📅 Caja")
+
+Hecha por Codex (2026-11-29), `app/negocio/caja_semanal.py` +
+`app/caja_semanal_ui.js`. Saldo del banco (confirmado a mano en
+`caja_saldo_observado`, o el último de la cartola) − pagos de
+`cuentas_por_pagar` + **solo los cobros que Christian marca con probabilidad
+"alta"** en `caja_plan_cobro`. No adivina cobros: decide él, factura por factura.
+Escribe por `/api/ejecutar-accion` (`guardar_plan_cobro`, `guardar_saldo_caja`).
+
+- Pendientes: `v_pendientes` (o sea `fecha_pago`). `conciliaciones` se usa
+  **solo** para restar abonos parciales al saldo de una factura.
+- **Historial de pago = `flujo.obtener_avg_dias_por_cliente`**, el mismo del
+  flujo de caja. La versión original lo sacaba de `conciliaciones`, que no
+  tiene los pagos del Excel, y dejaba a 4 clientes con 10 pagos "sin
+  historial". No volver a calcularlo aparte.
+- Convive con la proyección a 4 semanas de `flujo.py` (`/flujo-caja`, sección
+  Cobranza & caja). Son dos vistas de lo mismo: a la larga, una sola.
+
 ### Importación de XMLs DTE (sección "📥 Importar DTE")
 
 El usuario suelta los XML del SII en el dashboard y quedan cargados sin pasar

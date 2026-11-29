@@ -43,3 +43,54 @@ def test_plan_rechaza_fecha_ajena_a_la_semana():
     with pytest.raises(ValueError, match="semana"):
         caja.validar_plan({"folio": 4805, "nivel": "alta", "semana": "2026-11-30",
                           "fecha_cobro": "2026-12-07"})
+
+
+# ─── Historial de pago: misma fuente que el flujo de caja ─────────────────────
+# Hasta el 2026-11-29 el historial salía de `conciliaciones`, que es incompleta
+# por diseño (los pagos importados del Excel no generan fila ahí). Resultado:
+# Brothers, Toro, Amadeus y Fylgja, con 10 pagos registrados cada uno, salían
+# como "Historial insuficiente", y a otros les faltaban 6 a 8 días.
+
+class CursorFacturas:
+    """Devuelve una factura pendiente; registra el SQL ejecutado."""
+    def __init__(self, filas):
+        self.filas, self.sql = filas, []
+
+    def execute(self, sql, params=None):
+        self.sql.append(sql)
+
+    def fetchall(self):
+        return self.filas
+
+
+def test_el_historial_sale_de_los_dias_de_pago_oficiales(monkeypatch):
+    emision = date(2026, 11, 2)
+    cur = CursorFacturas([dict(folio=4819, rut_cliente="1-9", cliente="Brothers",
+                               fecha=emision, saldo=188_750, nivel=None,
+                               semana=None, fecha_cobro=None)])
+    monkeypatch.setattr(caja.flujo, "obtener_avg_dias_por_cliente",
+                        lambda c: {"1-9": 42.6})
+
+    [f] = caja._leer_facturas(cur, date(2026, 11, 29))
+
+    assert f["dias_historial"] == 43
+    assert f["fecha_historial"] == date(2026, 12, 15)
+
+
+def test_sin_historial_suficiente_no_se_inventa_una_fecha(monkeypatch):
+    cur = CursorFacturas([dict(folio=1, rut_cliente="2-7", cliente="Nuevo",
+                               fecha=date(2026, 11, 2), saldo=100, nivel=None,
+                               semana=None, fecha_cobro=None)])
+    monkeypatch.setattr(caja.flujo, "obtener_avg_dias_por_cliente", lambda c: {})
+
+    [f] = caja._leer_facturas(cur, date(2026, 11, 29))
+
+    assert f["dias_historial"] is None and f["fecha_historial"] is None
+
+
+def test_conciliaciones_ya_no_decide_cuanto_demora_un_cliente(monkeypatch):
+    """Sigue sirviendo para restar abonos parciales, no para el historial."""
+    cur = CursorFacturas([])
+    monkeypatch.setattr(caja.flujo, "obtener_avg_dias_por_cliente", lambda c: {})
+    caja._leer_facturas(cur, date(2026, 11, 29))
+    assert "dias_historial" not in cur.sql[0]
