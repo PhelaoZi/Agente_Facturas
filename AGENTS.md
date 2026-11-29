@@ -2,11 +2,12 @@
 
 ## Trabajo en paralelo — protocolo de coordinación (LEER PRIMERO)
 
-En este repo trabajan **dos agentes distintos**, alternándose según los créditos
-disponibles: **Claude Code** y **Antigravity**. Nunca asumas que el estado del
-repositorio es solo obra tuya: puede haber trabajo ajeno, incluso sin commitear.
+En este repo trabajan **varios agentes distintos**, alternándose según los
+créditos disponibles: **Claude Code**, **Antigravity** y **Codex**. Nunca asumas
+que el estado del repositorio es solo obra tuya: puede haber trabajo ajeno,
+incluso sin commitear.
 
-**No hay reparto de carpetas: los dos agentes pueden trabajar en cualquier
+**No hay reparto de carpetas: todos los agentes pueden trabajar en cualquier
 parte del proyecto** (app de escritorio, app del teléfono, scripts, lo que sea).
 Christian decide quién hace qué según los créditos que tenga disponibles. Por eso
 la coordinación depende de git, no de territorios.
@@ -50,8 +51,12 @@ Antes de mergear a `master`: `python -m pytest -q` en verde (y
 - **El agente del chat NUNCA escribe en la BD.** Las lecturas SQL van en sesión
   `readonly`; las escrituras solo por propose/confirm/execute (ver `app/CLAUDE.md`).
 - **El pipeline DTE es secuencial:** `parse_dte` → `validate_changes` → `sync_db`.
-  Nunca correr `sync_db.py` sin validar antes.
-- **Credenciales solo en `.env`** (nunca en el código ni en commits).
+  Nunca correr `sync_db.py` sin validar antes. Al terminar, `sync_db.py` recalcula
+  solo el dinero por cerveza (`calcular_atribucion.py`); si importas por otro
+  camino, córrelo tú. El brief diario avisa si quedó atrás.
+- **Credenciales solo en `.env`** (nunca en el código ni en commits). Tampoco en
+  la config de tu propio agente (`.codex/config.toml` tenía la clave en texto
+  plano): está fuera de git, pero OneDrive la sube igual.
 - **La BD local es la fuente de verdad**; la nube es una réplica de solo lectura.
 
 <!-- INSFORGE:START -->
