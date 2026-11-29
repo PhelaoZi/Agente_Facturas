@@ -261,6 +261,27 @@ def test_la_logistica_con_nombre_va_a_su_cerveza_y_no_a_prorrata():
     assert all(l["calidad"] == "deterministica" for l in r["lineas"])
 
 
+def test_la_logistica_nombrada_de_una_cerveza_en_dos_barriles_no_se_cuenta_dos_veces():
+    """Folio 4785 (sep-2026): Cream Ale en barril de 30L y de 20L, con la
+    logística nombrada por estilo y formato. Antes cada línea de Cream Ale se
+    llevaba la logística ENTERA de la cerveza, la suma pasaba el neto y el
+    documento caía en `no_cuadra`. Se reparte por litros entre sus barriles,
+    que es como el productor la calcula (dividir por 30 y multiplicar)."""
+    doc = _documento([
+        _linea("Barril 30L Cream Ale", 40_000, cantidad=2),
+        _linea("Logistica Cream Ale 20L", 23_580),
+        _linea("Logistica Cream Ale 30L", 70_740, cantidad=2),
+        _linea("Barril 20L Cream Ale", 13_333),
+    ], neto=147_653, ila=10_933)
+
+    r = ai.atribuir(doc)
+    por_litros = {l["litros"]: l for l in r["lineas"]}
+
+    assert r["estado"] == "atribuido"
+    assert por_litros[30]["ingreso_neto_atribuido"] == 40_000 + 70_740
+    assert por_litros[20]["ingreso_neto_atribuido"] == 13_333 + 23_580
+
+
 # ─── Lo que NO se atribuye ───────────────────────────────────────────────────
 
 def test_un_documento_con_descuento_global_queda_sin_atribuir():

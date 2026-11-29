@@ -30,7 +30,9 @@ from app.negocio import clasificacion_lineas as cl
 # 1.1 (2026-08-14): el redondeo del reparto conserva el total. Antes cada línea
 # redondeaba por su cuenta y la suma se pasaba en un peso, lo que hacía fallar la
 # invariante y botaba el documento entero: 9 documentos por $1.732.185.
-VERSION_ALGORITMO = "1.1"
+# 1.2 (2026-11-29): la logística nombrada de una cerveza que viene en varias
+# líneas (30L + 20L) se reparte entre ellas en vez de darse entera a cada una.
+VERSION_ALGORITMO = "1.2"
 
 CALIDADES = frozenset({
     "deterministica",   # no hubo nada que repartir
@@ -310,6 +312,28 @@ def _cerveza_por_contexto(nombre_logistica, cervezas_del_documento):
     return candidatas.pop() if len(candidatas) == 1 else None
 
 
+def _parte_nombrada(nombradas, cervezas, indice):
+    """Logística nombrada que le toca a UNA línea de cerveza.
+
+    La logística nombrada se acumula por cerveza, pero una cerveza puede venir
+    en varias líneas (Cream Ale en barril de 30L y de 20L, folio 4785). Darle
+    el total a cada línea la contaba dos veces y el documento no cuadraba. Se
+    reparte entre las líneas de esa cerveza con el mismo criterio que la
+    logística sin nombrar (litros en barriles, unidades en botellas); si la
+    cerveza mezcla familias, a prorrata del monto de cada línea.
+    """
+    cerveza = cervezas[indice][1]["cerveza"]
+    total = nombradas.get(cerveza, Decimal(0))
+    propias = [i for i, (_, info) in enumerate(cervezas) if info["cerveza"] == cerveza]
+    if not total or len(propias) == 1:
+        return total
+
+    pesos, _ = _base_reparto([cervezas[i] for i in propias])
+    if pesos is None or not sum(pesos):
+        pesos = [Decimal(str(cervezas[i][0]["total_linea"])) for i in propias]
+    return total * pesos[propias.index(indice)] / sum(pesos)
+
+
 def _repartir(grupos, cervezas, signo, residual=Decimal(0), descontado=False):
     """Reparte la logística entre las cervezas. None si no hay forma de hacerlo.
 
@@ -362,7 +386,7 @@ def _repartir(grupos, cervezas, signo, residual=Decimal(0), descontado=False):
     # compara contra el neto— y no cada parte por su lado.
     montos_exactos, logisticas_exactas, metodos = [], [], []
     for indice, (linea, info) in enumerate(cervezas):
-        logistica = nombradas.get(info["cerveza"], Decimal(0))
+        logistica = _parte_nombrada(nombradas, cervezas, indice)
         metodo = "logistica_nombrada" if logistica else "cerveza_unica"
         if a_repartir:
             logistica += a_repartir * pesos[indice] / sum(pesos)
