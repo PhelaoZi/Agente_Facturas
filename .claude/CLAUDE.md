@@ -212,7 +212,11 @@ facturas pendientes (ventas sin fecha_pago) ← conciliar_banco.py → conciliac
 | Usuario | `postgres` |
 | Conexión | Credenciales en `.env`, cargadas por `_load_env()` en cada script |
 
-MCP server configurado en `.mcp.json` para queries ad-hoc via `@modelcontextprotocol/server-postgres`.
+MCP server `postgres` en `.mcp.json` para queries ad-hoc: es **propio**
+(`scripts/mcp_postgres.py`, solo lectura, lee la clave de `.env`). Reemplazó el
+2026-11-29 a `@modelcontextprotocol/server-postgres`, que está archivado, se
+bajaba de npm en cada sesión y obligaba a escribir la clave en `.mcp.json`. No
+volver a ponerlo.
 
 ---
 

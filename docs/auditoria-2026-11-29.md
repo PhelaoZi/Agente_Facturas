@@ -105,7 +105,7 @@ para que no dependa de por dónde entró la factura (ver M1).
 
 | # | Hallazgo | Por qué importa | Propuesta |
 |---|---|---|---|
-| D1 | `@modelcontextprotocol/server-postgres` | El proyecto MCP lo archivó: ya no recibe mantenimiento ni parches. Además lleva la conexión con clave en `args` de `.mcp.json` | Reemplazar por un servidor Postgres mantenido, o exponer una tool propia de solo lectura (ya existe la lógica en `ejecutar_sql_local`) |
+| D1 | `@modelcontextprotocol/server-postgres` | El proyecto MCP lo archivó: ya no recibe mantenimiento ni parches. Además lleva la conexión con clave en `args` de `.mcp.json` | **Hecho (29-nov):** servidor propio `scripts/mcp_postgres.py` sobre `ejecutar_sql_local`; clave fuera de `.mcp.json` |
 | D2 | 241 permisos sueltos en `settings.local.json` | Muchos son comandos de un solo uso (rutas de XML de abril). Ruido y superficie | Limpiar; con *auto mode* (ahora default) la mayoría sobra |
 | D3 | 16 skills, 9 nunca probadas; el menú excede su presupuesto y trunca entradas | Una skill truncada no se activa y no avisa | `/skill-doctor` para medir; `claude plugin eval` para probarlas |
 | D4 | Modelo del chat del teléfono: `gemini-2.5-flash` ($0,30/$2,50 por MTok) | Hoy existe **Claude Haiku 5.5 a $0,10/$0,50** — 3 a 5 veces más barato — y `functions/_shared/chat_loop.ts` ya tiene el camino directo a Anthropic | Comparar con un set de evaluación (M2) antes de cambiar; no por fe |
