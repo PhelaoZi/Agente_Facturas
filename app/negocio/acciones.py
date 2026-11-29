@@ -7,6 +7,7 @@ Cada acción es un par (validar, ejecutar) de interfaz uniforme:
 El endpoint determinista usa `validar` (sin BD → 400) y `ejecutar` (con BD →
 500/400). El agente nunca escribe: solo propone artefactos `accion`.
 """
+from app.negocio import caja_semanal
 from app.negocio import cobranza
 from app.negocio import gastos
 from app.negocio import seguimiento
@@ -62,6 +63,8 @@ def _ejecutar_reactivar_cliente(cur, clean):
 
 
 ACCIONES = {
+    "guardar_plan_cobro":  (caja_semanal.validar_plan, caja_semanal.guardar_plan),
+    "guardar_saldo_caja":  (caja_semanal.validar_saldo, caja_semanal.guardar_saldo),
     "registrar_gasto":     (_validar_registrar, _ejecutar_registrar),
     "borrar_gasto":        (gastos.validar_borrar, _ejecutar_borrar),
     "editar_gasto":        (gastos.validar_editar, _ejecutar_editar),

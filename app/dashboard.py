@@ -1346,6 +1346,25 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _leer_caja(self):
+        from app.negocio import caja_semanal
+
+        try:
+            conn = get_conn()
+            try:
+                conn.set_session(readonly=True)
+                with conn, conn.cursor() as cur:
+                    resultado = caja_semanal.leer(cur)
+            finally:
+                conn.close()
+            self._send(200, json.dumps(resultado, default=_json_default, ensure_ascii=False))
+        except Exception as error:
+            if getattr(error, "pgcode", None) == "42P01":
+                mensaje = "Falta preparar las tablas de Caja en la base local."
+            else:
+                mensaje = "No pude consultar Caja. Revisa la conexión a PostgreSQL."
+            self._send(503, json.dumps({"error": mensaje}, ensure_ascii=False))
+
     def do_GET(self):
         path = self.path.split("?")[0]
         if path in ("/", "/index.html"):
@@ -1356,6 +1375,11 @@ class Handler(BaseHTTPRequestHandler):
             except Exception as e:
                 self._send(500, f"<h1>Error cargando UI</h1><pre>{e}</pre>",
                            "text/html; charset=utf-8")
+        elif path == "/api/caja-semanal":
+            self._leer_caja()
+        elif path == "/caja-semanal.js":
+            self._send(200, (HERE / "caja_semanal_ui.js").read_text(encoding="utf-8"),
+                       "text/javascript; charset=utf-8")
         elif path == "/api/data":
             try:
                 payload = build_payload()

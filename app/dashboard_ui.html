@@ -278,6 +278,33 @@
   details.imp-dup{margin-top:14px; border:1px solid var(--border); border-radius:11px; padding:11px 14px; background:var(--panel2)}
   details.imp-dup summary{cursor:pointer; font-size:12.5px; font-weight:600; color:var(--yellow)}
   details.imp-dup table{margin-top:10px}
+.caja-panel { display: grid; gap: 16px; }
+.caja-banco, .caja-semana { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.caja-banco, .caja-controles { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.caja-banco { justify-content: space-between; }
+.caja-banco strong, .caja-semana .caja-cierre { font-size: 1.45rem; display: block; }
+.caja-banco input, .caja-controles input, .caja-controles select {
+  font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 6px;
+}
+.caja-panel button { font: inherit; cursor: pointer; padding: 6px 10px; color: inherit; background: var(--panel2); border: 1px solid var(--border); border-radius: 6px; }
+.caja-panel button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+.caja-semanas { display: grid; grid-template-columns: repeat(auto-fit, minmax(215px, 1fr)); gap: 12px; }
+.caja-semana h3 { margin: 0 0 10px; }
+.caja-semana dl { margin: 8px 0 0; }
+.caja-semana dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.caja-semana dt { color: var(--muted); }
+.caja-semana dd { margin: 0; font-variant-numeric: tabular-nums; }
+.caja-grupo h3 { margin: 6px 0; }
+.caja-grupo summary, .caja-panel details summary { cursor: pointer; }
+.caja-tabla { overflow-x: auto; }
+.caja-tabla table { width: 100%; }
+.caja-tabla th, .caja-tabla td { text-align: left; }
+.caja-tabla td.num, .caja-tabla th.num { text-align: right; white-space: nowrap; }
+.caja-plazo { display: inline-block; border-left: 3px solid currentColor; padding: 2px 5px; }
+.caja-vence, .caja-nota { color: var(--accent); }
+.caja-ayuda { color: var(--muted); }
+.caja-panel .caja-estado { min-height: 1.4em; margin: 0; }
+.caja-panel .caja-control-label { display: grid; gap: 3px; font-size: .8rem; }
 </style>
 </head>
 <body>
@@ -293,6 +320,7 @@
     <button data-sec="ventas"><span class="ico">📈</span> Ventas</button>
     <button data-sec="clientes"><span class="ico">👥</span> Clientes</button>
     <button data-sec="cobranza"><span class="ico">💰</span> Cobranza</button>
+    <button data-sec="caja"><span class="ico">📅</span> Caja</button>
     <button data-sec="costos"><span class="ico">🏭</span> Costos &amp; Márgenes</button>
     <button data-sec="importar"><span class="ico">📥</span> Importar DTE</button>
   </nav>
@@ -319,6 +347,11 @@
   <div id="global-err"></div>
 
   <!-- ============ RESUMEN ============ -->
+  <section class="sec hidden caja-panel" id="sec-caja" aria-label="Caja a dos semanas">
+    <div id="caja-contenido"></div>
+    <p id="caja-estado" class="caja-estado" aria-live="polite"></p>
+  </section>
+
   <section class="sec" id="sec-resumen">
     <div class="brief" id="brief-card"></div>
     <div class="grid kpis" id="kpi-grid"></div>
@@ -757,6 +790,7 @@ const SEC_META={
   ventas:['Ventas','Evolución de ingresos y productos más vendidos.'],
   clientes:['Clientes','Tu cartera: mejores compradores, estado y reactivación.'],
   cobranza:['Cobranza & caja','Lo que te deben, lo que debes y tu liquidez.'],
+  caja:['Caja a dos semanas','Decide qué cobros contar en el saldo previsto.'],
   costos:['Costos & márgenes','Cuánto cuesta producir y cuánto ganas por producto.'],
   importar:['Importar DTE','Carga los XML del SII sin pasar por la consola.'],
 };
@@ -766,6 +800,7 @@ function showSection(sec){
   document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.sec===sec));
   document.getElementById('sec-title').textContent=SEC_META[sec][0];
   document.getElementById('sec-desc').textContent=SEC_META[sec][1];
+  if(sec==='caja') window.cargarCajaSemanal?.();
   // (re)dibujar charts de la sección visible
   requestAnimationFrame(()=>drawCharts(sec));
 }
@@ -1119,6 +1154,7 @@ async function load(){
     } else { err.innerHTML=''; }
     renderKPIs(); renderTables(); miniMorosos(); miniProductos(); renderBrief(); renderCobranza();
     const active=document.querySelector('#nav button.active').dataset.sec;
+    if(active==='caja') window.cargarCajaSemanal?.();
     drawCharts(active);
     const now=new Date();
     document.getElementById('updated-pill').textContent='Actualizado: '+now.toLocaleString('es-CL',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
@@ -1133,5 +1169,6 @@ document.getElementById('refresh').addEventListener('click',load);
 window.addEventListener('resize',()=>{ const s=document.querySelector('#nav button.active').dataset.sec; drawCharts(s); });
 load();
 </script>
+<script src="/caja-semanal.js"></script>
 </body>
 </html>
