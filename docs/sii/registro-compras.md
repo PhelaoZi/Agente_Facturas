@@ -62,7 +62,7 @@ Es de donde salen los `DTE_DOWN76308012…xml` de `facturas-compras/`.
    `mipeAdminDocsRcp.cgi?NUM_PAG=1&FEC_DESDE=2026-07-24&FEC_HASTA=2026-11-29&TPO_DOC=33`
    (100 documentos por página).
 4. Botón **Archivo Respaldo** (`new_win_down('XML')`): descarga UN XML con todos
-   los documentos filtrados. Es una descarga: pedir permiso.
+   los documentos filtrados. La skill descarga los XML directamente cuando la ejecutas.
 
 **⚠ En esta misma página se responde al emisor** (acuse de recibo, aceptar o
 reclamar la factura, Ley 19.983): el lápiz de cada fila lleva ahí. Esas
