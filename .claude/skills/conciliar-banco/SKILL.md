@@ -28,6 +28,9 @@ Muestra un reporte completo y pide confirmacion antes de guardar.
 python scripts/conciliar_banco.py
 ```
 
+Si el usuario quiere ver antes qué cambiaria sin tocar la base:
+`python scripts/conciliar_banco.py --simular`.
+
 El script se encarga de:
 1. Analizar los movimientos sin conciliar
 2. Mostrar el reporte completo (matches, sin match, sin cliente)
