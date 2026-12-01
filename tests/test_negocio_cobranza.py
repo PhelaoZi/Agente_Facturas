@@ -148,7 +148,8 @@ def test_corregir_fecha_pago_actualiza_y_muestra_anterior():
     assert "2026-06-09" in r["mensaje"] and "2026-06-30" in r["mensaje"]
     update_sql = cur.sqls[1]
     assert "UPDATE ventas" in update_sql and "!= 61" in update_sql
-    assert cur.params_list[1] == ("2026-06-30", 4664)
+    assert "dias_pago = %s::date - fecha" in update_sql
+    assert cur.params_list[1] == ("2026-06-30", "2026-06-30", 4664)
 
 
 def test_corregir_factura_no_pagada_lanza_valueerror():

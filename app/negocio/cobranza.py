@@ -237,8 +237,9 @@ def corregir_fecha_pago(cur, folio, fecha_pago):
     if anterior == fecha_pago:
         raise ValueError(f"La factura {folio} ya tiene fecha de pago {anterior}.")
     cur.execute(
-        "UPDATE ventas SET fecha_pago = %s WHERE folio = %s AND tipo_documento != 61",
-        (fecha_pago, folio),
+        """UPDATE ventas SET fecha_pago = %s, dias_pago = %s::date - fecha
+           WHERE folio = %s AND tipo_documento != 61""",
+        (fecha_pago, fecha_pago, folio),
     )
     return {
         "folio": folio,
