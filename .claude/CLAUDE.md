@@ -108,6 +108,31 @@ Dos cosas que valen al consultar:
   `impuesto_adicional` de la cabecera. Cuadra en 815 de 822 facturas, y los 7
   que no son exactamente los que traen descuento.
 
+#### La cobranza de la semana — `scripts/cobranza_semanal.py`
+
+`python -m scripts.cobranza_semanal` hace el lunes entero: carga los XML que
+estén en `facturas-ventas/` y no estén en la base, genera el PDF de cada
+factura vencida, arma la página de cobranza con los datos del día y la deja
+junto a los PDF en `Escritorio/Cobranza <lunes>/`.
+
+**El plazo y el ritmo son cosas distintas y se usan en listas distintas.** La
+lista del lunes sale del plazo comercial de 30 días: es lo acordado y lo que se
+puede reclamar. La cartera se ordena por cuánto se pasó cada cliente de *su*
+promedio (`flujo.obtener_avg_dias_por_cliente`), que es lo que anticipa el
+problema. Brothers paga a 33 días, así que a los 31 cruzó el plazo pero no se
+atrasó; Ébano paga a 12, así que a los 31 lleva tres semanas de más. Mezclarlos
+devuelve a la lista gente que iba a pagar sola, y cada nombre de más es un
+WhatsApp de más para el socio, que cobra un día a la semana.
+
+**No corre solo a propósito.** El paso que falta —bajar los XML nuevos del
+SII— necesita la sesión abierta en el navegador y su cortafuegos corta el
+patrón automatizado. Una tarea programada prometería algo que un domingo
+cualquiera no va a funcionar; el comando, en cambio, lista los folios cuyo XML
+falta y termina en 1.
+
+La página se publica aparte, con la herramienta de artifacts, cuando Christian
+la quiere en el teléfono.
+
 #### La copia para el cliente se arma del XML, no se baja del SII
 
 `python -m scripts.generar_pdf_dte --vencidas` escribe el PDF de cada factura

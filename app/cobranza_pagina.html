@@ -1,0 +1,466 @@
+<title>Cobranza Zigurat</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Oswald:wght@400;500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Tres vistas en una columna, conmutadas por una barra fija: el trabajo del
+   lunes, la cartera completa y la proyeccion. Tokens del Zigurat DS. */
+:root{
+  --obsidian:#0B0B0C; --ink:#1A1614; --charcoal:#2A2420; --stone:#4A423C;
+  --bone:#F4EDE0; --paper:#FBF7EE; --parchment:#EADFC8;
+  --red:#B4171B; --blood:#8C1610; --gold:#C89B3C; --honey:#F2C66B;
+  --bg-1:var(--paper); --bg-2:var(--parchment); --fg-1:var(--ink);
+  --fg-2:var(--stone); --fg-3:#6B625A;
+  --border:rgba(26,22,20,.22); --divider:rgba(26,22,20,.10);
+  --hard:4px 4px 0 var(--ink);
+  --alta-bg:var(--blood); --alta-fg:var(--bone);
+  --media-bg:var(--gold); --media-fg:var(--ink);
+  --barra-bg:var(--ink); --barra-fg:var(--bone);
+  --pista:rgba(26,22,20,.12);
+  --display:'Zilla Slab','Rockwell',Georgia,serif;
+  --condensed:'Oswald','Haettenschweiler',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]){
+  --bg-1:var(--obsidian); --bg-2:var(--charcoal); --fg-1:var(--bone);
+  --fg-2:rgba(244,237,224,.74); --fg-3:rgba(244,237,224,.55);
+  --border:rgba(244,237,224,.18); --divider:rgba(244,237,224,.10);
+  --hard:4px 4px 0 var(--red); --media-bg:var(--honey);
+  --barra-bg:#141211; --pista:rgba(244,237,224,.14); color-scheme:dark; } }
+:root[data-theme="dark"]{
+  --bg-1:var(--obsidian); --bg-2:var(--charcoal); --fg-1:var(--bone);
+  --fg-2:rgba(244,237,224,.74); --fg-3:rgba(244,237,224,.55);
+  --border:rgba(244,237,224,.18); --divider:rgba(244,237,224,.10);
+  --hard:4px 4px 0 var(--red); --media-bg:var(--honey);
+  --barra-bg:#141211; --pista:rgba(244,237,224,.14); color-scheme:dark; }
+
+*{box-sizing:border-box}
+body{background:var(--bg-1); color:var(--fg-1); font-family:var(--body);
+  font-size:16px; line-height:1.5; -webkit-text-size-adjust:100%}
+body::before{content:""; position:fixed; inset:0 0 auto;
+  height:env(safe-area-inset-top,0px); background:var(--ink); z-index:20}
+.wrap{max-width:780px; margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px)); padding-block:0 60px}
+h1,h2,h3{font-family:var(--display); text-wrap:balance; margin:0}
+.num{font-variant-numeric:tabular-nums}
+.sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+
+.tope{background:var(--ink); color:var(--bone);
+  margin-top:calc(-1 * env(safe-area-inset-top,0px));
+  padding-top:calc(env(safe-area-inset-top,0px) + 20px); padding-bottom:18px}
+.tope .wrap{padding-block:0}
+.marca{font-family:var(--condensed); font-size:12px; letter-spacing:.18em;
+  text-transform:uppercase; color:rgba(244,237,224,.66); margin:0 0 5px}
+.tope h1{font-size:36px; line-height:.98; text-transform:uppercase; font-weight:700}
+.tope .fecha{font-family:var(--condensed); font-size:13px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--gold); margin:7px 0 0}
+
+/* Conmutador */
+.tabs{position:sticky; top:env(safe-area-inset-top,0px); z-index:15;
+  background:var(--barra-bg); border-bottom:1px solid rgba(244,237,224,.14)}
+.tabs .wrap{padding-block:0; display:flex; gap:0}
+.tabs button{flex:1 1 0; min-width:0; appearance:none; background:none;
+  border:0; border-bottom:3px solid transparent; color:rgba(244,237,224,.6);
+  font-family:var(--condensed); font-size:13px; letter-spacing:.1em;
+  text-transform:uppercase; padding:13px 4px; cursor:pointer}
+.tabs button[aria-selected="true"]{color:var(--bone); border-bottom-color:var(--red)}
+.tabs button:focus-visible{outline:2px solid var(--bone); outline-offset:-4px}
+
+.intro{margin:22px 0 0}
+.intro h2{font-size:24px; text-transform:uppercase}
+.intro p{margin:8px 0 0; color:var(--fg-2); font-size:15px; max-width:62ch}
+.cifras{display:flex; flex-wrap:wrap; gap:6px 26px; margin:14px 0 0;
+  padding:14px 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border)}
+.cifras dt{font-family:var(--condensed); font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--fg-2)}
+.cifras dd{margin:2px 0 0; font-family:var(--display); font-size:26px;
+  font-weight:700; line-height:1}
+
+.lista{display:grid; gap:14px; margin:18px 0 0; padding:0; list-style:none}
+.cli{background:var(--bg-2); border:1px solid var(--border); border-radius:4px;
+  padding:15px; min-width:0}
+.cli.urge{box-shadow:var(--hard)}
+.cli.listo{opacity:.52}
+.cli h3{font-size:18px; line-height:1.18; text-transform:uppercase;
+  overflow-wrap:anywhere}
+.rut{font-family:var(--condensed); font-size:12px; letter-spacing:.1em;
+  color:var(--fg-3); margin-top:2px}
+.plata{font-family:var(--display); font-size:23px; font-weight:700; white-space:nowrap}
+.fila-top{display:flex; gap:12px; align-items:flex-start; justify-content:space-between}
+.meta{font-family:var(--condensed); font-size:12.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--fg-2); margin:9px 0 0;
+  display:flex; flex-wrap:wrap; gap:6px 10px; align-items:center}
+.chip{font-family:var(--condensed); font-size:12px; letter-spacing:.1em;
+  text-transform:uppercase; padding:2px 8px; border-radius:999px; white-space:nowrap}
+.chip.alta{background:var(--alta-bg); color:var(--alta-fg)}
+.chip.media{background:var(--media-bg); color:var(--media-fg)}
+.chip.ok{border:1px solid var(--border); color:var(--fg-2)}
+
+.folios{margin:11px 0 0; padding:0; list-style:none}
+.folios li{display:flex; gap:10px; align-items:baseline; justify-content:space-between;
+  padding:8px 0; border-top:1px dashed var(--divider); font-size:14px; min-width:0}
+.folios .ref{font-family:var(--condensed); letter-spacing:.08em; min-width:0}
+.folios .d{color:var(--fg-3); font-size:12.5px; display:block;
+  font-family:var(--body); letter-spacing:0}
+.folios .m{white-space:nowrap; font-weight:500}
+.folios label{display:flex; gap:8px; align-items:flex-start; cursor:pointer; min-width:0}
+.folios input{width:18px; height:18px; margin:2px 0 0; flex:none;
+  accent-color:var(--red); cursor:pointer}
+.folios input:focus-visible{outline:2px solid var(--fg-1); outline-offset:2px}
+.folios li.ok .ref{text-decoration:line-through; color:var(--fg-3)}
+.folios a.sii{display:inline-block; margin-top:5px; font-family:var(--condensed);
+  font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--red);
+  text-decoration:none; border-bottom:1px solid var(--red); padding-bottom:1px}
+.folios li.ok a.sii{display:none}
+@media (prefers-color-scheme:dark){ :root:not([data-theme="light"]) .folios a.sii{
+  color:var(--honey); border-bottom-color:var(--honey)} }
+:root[data-theme="dark"] .folios a.sii{color:var(--honey); border-bottom-color:var(--honey)}
+
+.acciones{display:flex; gap:8px; flex-wrap:wrap; margin:12px 0 0}
+.acciones button{font-family:var(--condensed); font-size:12.5px; letter-spacing:.1em;
+  text-transform:uppercase; padding:8px 12px; border-radius:2px; cursor:pointer;
+  border:1px solid var(--fg-1); background:none; color:var(--fg-1)}
+.acciones button.primario{background:var(--red); border-color:var(--red); color:var(--bone)}
+.acciones button:focus-visible{outline:2px solid var(--fg-1); outline-offset:2px}
+
+.nota{margin:11px 0 0; padding:10px 12px; border:1px solid var(--red);
+  border-radius:2px; font-size:13.5px; line-height:1.5}
+.nota b{font-family:var(--condensed); letter-spacing:.12em; text-transform:uppercase;
+  font-size:11.5px; color:var(--red); display:block; margin-bottom:3px}
+
+.avance{margin:16px 0 0; font-family:var(--condensed); font-size:13px;
+  letter-spacing:.1em; text-transform:uppercase; color:var(--fg-2)}
+.avance .pista{height:6px; background:var(--pista); border-radius:999px;
+  margin-top:7px; overflow:hidden}
+.avance .pista i{display:block; height:100%; background:var(--red); width:0}
+
+/* Semanas */
+.sem{display:grid; gap:10px; margin:18px 0 0; padding:0; list-style:none}
+.sem li{background:var(--bg-2); border:1px solid var(--border); border-radius:4px;
+  padding:14px 15px}
+.sem .cab{display:flex; justify-content:space-between; align-items:baseline; gap:10px}
+.sem .nom{font-family:var(--display); font-size:17px; text-transform:uppercase}
+.sem .rango{font-family:var(--condensed); font-size:12px; letter-spacing:.1em;
+  color:var(--fg-3); text-transform:uppercase}
+.sem .tot{font-family:var(--display); font-size:21px; font-weight:700; white-space:nowrap}
+.barra{height:10px; background:var(--pista); border-radius:2px; margin:10px 0 0;
+  overflow:hidden; display:flex}
+.barra i{display:block; height:100%}
+.barra .atr{background:var(--blood)}
+.barra .esp{background:var(--gold)}
+.sem .pie{font-family:var(--condensed); font-size:12px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--fg-2); margin:8px 0 0}
+.leyenda{display:flex; gap:16px; flex-wrap:wrap; margin:12px 0 0;
+  font-family:var(--condensed); font-size:12px; letter-spacing:.08em;
+  text-transform:uppercase; color:var(--fg-2)}
+.leyenda span{display:flex; gap:6px; align-items:center}
+.leyenda i{width:12px; height:12px; border-radius:2px; display:block}
+
+details{margin:30px 0 0; border-top:1px solid var(--border); padding-top:14px}
+summary{cursor:pointer; font-family:var(--condensed); font-size:13px;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--fg-2)}
+summary:focus-visible{outline:2px solid var(--fg-1); outline-offset:2px}
+.pie-pag{margin:32px 0 0; padding-top:14px; border-top:1px solid var(--border);
+  font-family:var(--condensed); font-size:11px; letter-spacing:.16em;
+  text-transform:uppercase; color:var(--fg-3); text-align:center}
+.aviso{margin:14px 0 0; font-size:13.5px; color:var(--fg-2); min-height:1.3em}
+@media (max-width:430px){
+  .tope h1{font-size:30px}
+  .fila-top{flex-direction:column; gap:5px}
+  .plata{font-size:21px}
+  .tabs button{font-size:12px; letter-spacing:.06em}
+}
+@media (prefers-reduced-motion:no-preference){
+  .cli,.avance .pista i{transition:opacity 240ms cubic-bezier(.2,0,0,1),
+    width 360ms cubic-bezier(.2,0,0,1)}
+}
+</style>
+
+<header class="tope">
+  <div class="wrap">
+    <p class="marca">Zigurat • Cerveza Artesanal</p>
+    <h1>Cobranza</h1>
+    <p class="fecha" id="fecha"></p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Secciones">
+  <div class="wrap" role="tablist">
+    <button role="tab" data-vista="cobrar" aria-selected="true">Cobrar</button>
+    <button role="tab" data-vista="cartera" aria-selected="false">Cartera</button>
+    <button role="tab" data-vista="semanas" aria-selected="false">4 semanas</button>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section id="v-cobrar"></section>
+  <section id="v-cartera" hidden></section>
+  <section id="v-semanas" hidden></section>
+  <p class="aviso" id="aviso" aria-live="polite"></p>
+  <p class="pie-pag">Zigurat • Elaboradora y Comercializadora Vintage SPA</p>
+</main>
+
+<script>
+const D = /*__DATOS__*/{};
+
+const clp = n => '$' + Math.round(n).toLocaleString('es-CL');
+const esc = s => String(s ?? '').replace(/[&<>]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const fec = iso => { const [a,m,d] = iso.split('-'); return `${d}-${m}-${a}`; };
+const corto = iso => { const [,m,d] = iso.split('-'); return `${d}-${m}`; };
+const plural = (n, s, p) => `${n} ${n === 1 ? s : p}`;
+
+// Lo que el socio manda por WhatsApp. Solo hechos: folios, fechas y montos.
+function mensaje(c) {
+  const lineas = c.facturas.map(f =>
+    `• Factura ${f.folio} del ${fec(f.fecha)} · ${clp(f.monto)} · venció el ${fec(f.vence)}`);
+  return `Hola, te escribimos de Zigurat.\n\n` +
+    `Quedan pendientes ${plural(c.facturas.length, 'factura', 'facturas')} ` +
+    `por un total de ${clp(c.total)}:\n\n${lineas.join('\n')}\n\n` +
+    `Te adjuntamos ${c.facturas.length === 1 ? 'la copia' : 'las copias'} en PDF. ` +
+    `Cualquier cosa nos avisas. ¡Gracias!`;
+}
+
+const NOTAS = {
+  '77352780-6': ['Antes de citar el folio, pregunta por el pago del 31 de agosto',
+    'Ese día entró un solo pago de $188.750 y hay dos facturas por ese monto: la 4730 (8 de julio) y la 4776 (26 de agosto). El sistema se la asignó a la 4730 por ser la más antigua, pero Ébano paga a 6-9 días, así que lo más probable es que haya pagado la 4776 y deba la de julio.'],
+  '76358171-3': ['Cliente nuevo, sin historial de pago',
+    'Son sus dos primeras facturas. Vale la pena acordar el plazo ahora.'],
+};
+
+// El listado del SII se filtra por folio desde la URL: deja esa factura sola
+// en pantalla. Sirve de respaldo para ver el original cuando haga falta; el
+// PDF que se manda al cliente sale del XML, no de acá.
+const SII = f => 'https://www1.sii.cl/cgi-bin/Portal001/mipeAdminDocsEmi.cgi'
+  + `?RUT_RECP=&FOLIO=${f}&RZN_SOC=&FEC_DESDE=&FEC_HASTA=&TPO_DOC=33&ESTADO=&ORDEN=&NUM_PAG=1`;
+
+function folioCobro(c, f) {
+  const id = `pdf-${f.folio}`;
+  return `<li data-folio="${f.folio}">
+    <label for="${id}"><input type="checkbox" id="${id}">
+      <span class="ref">Folio ${f.folio}
+        <span class="d">Emitida ${fec(f.fecha)} · venció ${fec(f.vence)} · ${plural(f.atraso, 'día', 'días')} de atraso</span>
+        <a class="sii" href="${SII(f.folio)}" target="_blank" rel="noopener">Ver original en el SII ↗</a>
+      </span></label>
+    <span class="m num">${clp(f.monto)}</span></li>`;
+}
+
+function tarjetaCobro(c) {
+  const nota = NOTAS[c.rut];
+  return `<li class="cli urge" data-rut="${esc(c.rut)}">
+    <div class="fila-top">
+      <div><h3>${esc(c.nombre)}</h3><div class="rut num">${esc(c.rut)}</div></div>
+      <div class="plata num">${clp(c.total)}</div>
+    </div>
+    <div class="meta"><span class="chip alta">${plural(c.atraso_max, 'día', 'días')} de atraso</span>
+      <span>${plural(c.facturas.length, 'PDF por enviar', 'PDF por enviar')}</span>
+      ${c.ritmo ? `<span>· paga a ${c.ritmo} días</span>` : '<span>· sin historial</span>'}</div>
+    <ul class="folios">${c.facturas.map(f => folioCobro(c, f)).join('')}</ul>
+    ${nota ? `<p class="nota"><b>${esc(nota[0])}</b>${esc(nota[1])}</p>` : ''}
+    <div class="acciones">
+      <button type="button" class="primario" data-copiar="${esc(c.rut)}">Copiar mensaje</button>
+      <button type="button" data-folios="${esc(c.rut)}">Copiar folios</button>
+    </div></li>`;
+}
+
+function tarjetaCartera(c) {
+  const chip = c.ritmo == null
+    ? '<span class="chip ok">Sin historial</span>'
+    : c.exceso > 0 ? `<span class="chip alta">${c.exceso} días sobre su ritmo</span>`
+    : c.exceso === 0 ? '<span class="chip media">Le toca hoy</span>'
+    : `<span class="chip ok">Le quedan ${-c.exceso} días</span>`;
+  return `<li class="cli">
+    <div class="fila-top">
+      <div><h3>${esc(c.nombre)}</h3><div class="rut num">${esc(c.rut)}</div></div>
+      <div class="plata num">${clp(c.total)}</div>
+    </div>
+    <div class="meta">${chip}
+      <span>${c.ritmo == null ? 'Sin ritmo conocido' : `Paga a ${c.ritmo} días`}</span>
+      <span>· ${plural(c.facturas.length, 'factura', 'facturas')}</span>
+      ${c.en_cobro ? '<span class="chip media">En cobro</span>' : ''}</div>
+    <ul class="folios">${c.facturas.map(f => `<li>
+      <span class="ref">Folio ${f.folio}
+        <span class="d">${fec(f.fecha)} · ${f.atraso > 0
+          ? `venció hace ${plural(f.atraso, 'día', 'días')}`
+          : `vence en ${plural(-f.atraso, 'día', 'días')}`}</span></span>
+      <span class="m num">${clp(f.monto)}</span></li>`).join('')}</ul></li>`;
+}
+
+function vistaCobrar() {
+  if (!D.cobro.length) return `<div class="intro"><h2>Nada vencido</h2>
+    <p>Ninguna factura pasó los ${D.plazo} días de plazo. Esta semana no hay que cobrar.</p></div>`;
+  return `<div class="intro">
+      <h2>El cobro de esta semana</h2>
+      <p>Solo las facturas que ya pasaron los ${D.plazo} días de plazo. Las que todavía
+         están en plazo no se cobran, se esperan.</p>
+      ${D.carpeta_pdf ? `<p><strong>Los PDF ya están generados</strong>, uno por factura,
+         en <code>${esc(D.carpeta_pdf)}</code> del computador. Queda mandarlos por
+         WhatsApp: un mensaje por cliente, con sus facturas adjuntas.</p>` : ''}
+      <dl class="cifras">
+        <div><dt>Por cobrar</dt><dd class="num">${clp(D.cobro_total)}</dd></div>
+        <div><dt>Facturas</dt><dd class="num">${D.cobro_facturas}</dd></div>
+        <div><dt>Clientes</dt><dd class="num">${D.cobro.length}</dd></div>
+      </dl>
+      <div class="avance"><span id="avance-txt"></span>
+        <span class="pista"><i id="avance-barra"></i></span></div>
+    </div>
+    <div class="acciones" style="margin-top:14px">
+      <button type="button" id="copiar-todos">Copiar lista de folios</button></div>
+    <ul class="lista">${D.cobro.map(tarjetaCobro).join('')}</ul>`;
+}
+
+function vistaCartera() {
+  return `<div class="intro"><h2>Toda la cartera</h2>
+      <p>Las ${D.cartera_facturas} facturas por cobrar, ordenadas por cuánto se pasó cada cliente
+         de su propio ritmo de pago. Las que están dentro de su plazo no necesitan llamada.</p>
+      <dl class="cifras">
+        <div><dt>Por cobrar</dt><dd class="num">${clp(D.cartera_total)}</dd></div>
+        <div><dt>Facturas</dt><dd class="num">${D.cartera_facturas}</dd></div>
+        <div><dt>Clientes</dt><dd class="num">${D.cartera.length}</dd></div>
+      </dl></div>
+    <ul class="lista">${D.cartera.map(tarjetaCartera).join('')}</ul>
+    ${D.incobrables.length ? `<details>
+      <summary>Castigadas como incobrables · ${D.incobrable_facturas} facturas · ${clp(D.incobrable_total)}</summary>
+      <p style="color:var(--fg-2);font-size:14px;margin:10px 0 0;max-width:60ch">
+        Fuera de la cobranza normal. La deuda sigue registrada, pero no suma al por cobrar
+        ni al promedio de días de pago.</p>
+      <ul class="lista">${D.incobrables.map(c => `<li class="cli">
+        <div class="fila-top"><div><h3>${esc(c.nombre)}</h3>
+          <div class="rut num">${esc(c.rut)}</div></div>
+          <div class="plata num">${clp(c.total)}</div></div>
+        <ul class="folios">${c.facturas.map(f => `<li>
+          <span class="ref">Folio ${f.folio} <span class="d">${fec(f.fecha)}</span></span>
+          <span class="m num">${clp(f.monto)}</span></li>`).join('')}</ul></li>`).join('')}</ul>
+    </details>` : ''}`;
+}
+
+function vistaSemanas() {
+  const tope = Math.max(...D.semanas.map(s => s.monto), 1);
+  const total = D.semanas.reduce((a, s) => a + s.monto, 0);
+  const nombres = ['Esta semana', 'Próxima semana', 'En dos semanas', 'En tres semanas'];
+  return `<div class="intro"><h2>Lo que debería entrar</h2>
+      <p>Cada factura cae en la semana en que ese cliente suele pagar, según su propio promedio.
+         Lo que ya pasó su fecha estimada se arrastra a esta semana. No es una promesa:
+         es lo que el historial dice que pasaría si se portan como siempre.</p>
+      <dl class="cifras">
+        <div><dt>Cuatro semanas</dt><dd class="num">${clp(total)}</dd></div>
+        <div><dt>Ya atrasado</dt><dd class="num">${clp(D.semanas.reduce((a, s) => a + s.atrasado, 0))}</dd></div>
+      </dl></div>
+    <ul class="sem">${D.semanas.map((s, i) => {
+      const fin = new Date(Date.parse(s.inicio + 'T12:00:00') + 6 * 864e5)
+        .toISOString().slice(0, 10);
+      return `<li><div class="cab">
+          <div><div class="nom">${nombres[i]}</div>
+            <div class="rango num">${corto(s.inicio)} al ${corto(fin)}</div></div>
+          <div class="tot num">${clp(s.monto)}</div></div>
+        <div class="barra" role="img" aria-label="${clp(s.monto)} esperado">
+          <i class="atr" style="width:${(s.atrasado / tope * 100).toFixed(1)}%"></i>
+          <i class="esp" style="width:${((s.monto - s.atrasado) / tope * 100).toFixed(1)}%"></i></div>
+        <div class="pie">${plural(s.n, 'factura', 'facturas')}${
+          s.atrasado ? ` · ${clp(s.atrasado)} viene atrasado` : ''}</div></li>`;
+    }).join('')}</ul>
+    <div class="leyenda">
+      <span><i style="background:var(--blood)"></i> Atrasado</span>
+      <span><i style="background:var(--gold)"></i> Esperado en plazo</span></div>
+    ${D.mas_alla.n ? `<p class="aviso">Más allá de cuatro semanas quedan
+      ${plural(D.mas_alla.n, 'factura', 'facturas')} por ${clp(D.mas_alla.monto)}:
+      clientes que pagan a 40 días o más, con facturas recién emitidas.</p>` : ''}`;
+}
+
+document.getElementById('fecha').textContent =
+  `Semana del ${fec(D.lunes)} · al ${fec(D.hoy)}`;
+document.getElementById('v-cobrar').innerHTML = vistaCobrar();
+document.getElementById('v-cartera').innerHTML = vistaCartera();
+document.getElementById('v-semanas').innerHTML = vistaSemanas();
+
+// ─── Vistas ──────────────────────────────────────────────────────────────────
+const VISTAS = ['cobrar', 'cartera', 'semanas'];
+function mostrar(v, conHash) {
+  if (!VISTAS.includes(v)) v = 'cobrar';
+  for (const x of VISTAS) document.getElementById('v-' + x).hidden = x !== v;
+  for (const b of document.querySelectorAll('.tabs button'))
+    b.setAttribute('aria-selected', String(b.dataset.vista === v));
+  if (conHash && location.hash.slice(1) !== v) location.hash = v;
+}
+document.querySelector('.tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-vista]');
+  if (b) { mostrar(b.dataset.vista, true); scrollTo({ top: 0 }); }
+});
+addEventListener('hashchange', () => mostrar(location.hash.slice(1), false));
+mostrar(location.hash.slice(1) || 'cobrar', false);
+
+// ─── PDF marcados ────────────────────────────────────────────────────────────
+// Vive solo en este teléfono: sirve para no perder el hilo, no es un registro.
+const CLAVE = 'zigurat-cobro-' + D.lunes;
+let hechos = {};
+try { hechos = JSON.parse(localStorage.getItem(CLAVE) || '{}'); } catch (e) { hechos = {}; }
+
+function avance() {
+  const total = D.cobro_facturas;
+  const n = D.cobro.reduce((a, c) =>
+    a + c.facturas.filter(f => hechos[f.folio]).length, 0);
+  const txt = document.getElementById('avance-txt');
+  const barra = document.getElementById('avance-barra');
+  if (txt) txt.textContent = `${n} de ${total} PDF listos`;
+  if (barra) barra.style.width = total ? (n / total * 100) + '%' : '0';
+  for (const c of D.cobro) {
+    const li = document.querySelector(`.cli[data-rut="${CSS.escape(c.rut)}"]`);
+    if (li) li.classList.toggle('listo', c.facturas.every(f => hechos[f.folio]));
+  }
+}
+for (const [folio, on] of Object.entries(hechos)) {
+  if (!on) continue;
+  const caja = document.getElementById('pdf-' + folio);
+  if (caja) { caja.checked = true; caja.closest('li').classList.add('ok'); }
+}
+avance();
+
+document.getElementById('v-cobrar').addEventListener('change', e => {
+  if (!e.target.matches('.folios input')) return;
+  const li = e.target.closest('li[data-folio]');
+  hechos[li.dataset.folio] = e.target.checked;
+  li.classList.toggle('ok', e.target.checked);
+  avance();
+  try { localStorage.setItem(CLAVE, JSON.stringify(hechos)); } catch (err) { /* modo privado */ }
+});
+
+// ─── Copiar ──────────────────────────────────────────────────────────────────
+const aviso = document.getElementById('aviso');
+function decir(t) { aviso.textContent = t; clearTimeout(decir.t);
+  decir.t = setTimeout(() => { aviso.textContent = ''; }, 4000); }
+
+async function copiar(texto, queDice) {
+  try {
+    await navigator.clipboard.writeText(texto);
+    decir(queDice);
+  } catch (err) {
+    // Algunas vistas no dejan escribir el portapapeles: queda seleccionado.
+    const ta = document.createElement('textarea');
+    ta.value = texto;
+    ta.style.cssText = 'position:fixed;left:0;bottom:0;width:100%;height:120px;z-index:30';
+    document.body.append(ta);
+    ta.select();
+    decir('No pude copiar solo. Está seleccionado abajo: cópialo y toca fuera.');
+    ta.addEventListener('blur', () => ta.remove(), { once: true });
+  }
+}
+
+document.getElementById('v-cobrar').addEventListener('click', e => {
+  const copiarBtn = e.target.closest('[data-copiar]');
+  if (copiarBtn) {
+    const c = D.cobro.find(x => x.rut === copiarBtn.dataset.copiar);
+    return copiar(mensaje(c), `Mensaje de ${c.nombre} copiado.`);
+  }
+  const foliosBtn = e.target.closest('[data-folios]');
+  if (foliosBtn) {
+    const c = D.cobro.find(x => x.rut === foliosBtn.dataset.folios);
+    return copiar(c.facturas.map(f => f.folio).join(', '),
+      `Folios de ${c.nombre} copiados.`);
+  }
+  if (e.target.id === 'copiar-todos') {
+    const t = D.cobro.map(c =>
+      `${c.nombre}: ${c.facturas.map(f => f.folio).join(', ')}`).join('\n');
+    return copiar(t, 'Lista de folios copiada.');
+  }
+});
+</script>
