@@ -126,9 +126,22 @@ eso se recorta del texto del XML con una expresión regular en vez de
 reserializar el árbol, que normalizaría atributos y espacios. Hay un test que lo
 fija.
 
+**El PDF se verifica solo, y si no cuadra no se entrega.** Después de
+escribirlo se vuelve a leer y se contrasta contra el XML campo por campo:
+folio, ambos RUT, razones sociales, fecha, cada línea de detalle con su monto,
+neto, IVA, cada impuesto adicional y el total. Si falta uno, el archivo se
+borra y el folio se reporta. Ningún dato de la hoja se deduce ni se redacta —
+todos se copian de un campo— y esto lo deja comprobado en vez de prometido.
+Los tests alteran un valor a propósito para confirmar que la verificación
+falla: un verificador que nunca falla no verifica nada.
+
 El documento sale de dos hojas, original y cedible, con el mismo contenido que
-imprime el SII pero no su diseño. Si falta el XML de un folio, se baja con la
-skill `sii-ventas`.
+imprime el SII pero no su diseño.
+
+**Solo alcanza hasta donde llegan los XML.** Al 2026-12-01 hay 120 XML en disco
+(folios 4710-4858) contra 928 facturas en `ventas`, y ninguna nota de crédito.
+De una factura anterior a julio de 2026 no se puede generar el PDF: hay que
+bajarlo del SII a mano. Por eso los XML que entran no se borran nunca.
 
 #### Dinero por producto — `v_ingreso_producto` y nada más
 

@@ -12,6 +12,7 @@ de más lo invalida. Por eso `extraer_documento` devuelve el texto crudo y
 `timbre` lo lee de ahí, en vez de volver a serializar el árbol XML.
 """
 import re
+import unicodedata
 import xml.etree.ElementTree as ET
 from datetime import date
 from io import BytesIO
@@ -352,3 +353,62 @@ def escribir_pdf(datos, ruta):
         _hoja(c, datos, imagen, cedible)
     c.save()
     return ruta
+
+
+# --------------------------------------------------------------------------- #
+# Verificación: el PDF se vuelve a leer y se contrasta contra el XML
+# --------------------------------------------------------------------------- #
+# Nada de lo que sale en la hoja se decide ni se redacta: cada dato se copia de
+# un campo del XML. Esta verificación lo comprueba después de escribir el
+# archivo, releyendo el PDF terminado. Si un valor no aparece, el documento se
+# marca y no se entrega. Es la diferencia entre "confía" y "está comprobado".
+
+
+def _plano(texto):
+    """Normaliza para comparar: sin tildes, sin espacios de más, en mayúsculas.
+
+    El extractor de PDF parte las líneas donde quiere y pierde los acentos, así
+    que comparar carácter por carácter daría falsos errores.
+    """
+    crudo = unicodedata.normalize("NFKD", str(texto or ""))
+    sin_tildes = "".join(c for c in crudo if not unicodedata.combining(c))
+    return " ".join(sin_tildes.replace("\ufffd", "").split()).upper()
+
+
+def _esperados(d):
+    """Cada valor que la hoja tiene que mostrar, con su nombre para el informe."""
+    campos = [
+        ("folio", d["folio"]), ("tipo de documento", d["nombre_tipo"]),
+        ("RUT del emisor", formatear_rut(d["emisor"]["rut"])),
+        ("razón social del emisor", d["emisor"]["razon"]),
+        ("RUT del receptor", formatear_rut(d["receptor"]["rut"])),
+        ("razón social del receptor", d["receptor"]["razon"]),
+        ("fecha de emisión", fecha_larga(d["fecha"])),
+        ("monto neto", _miles(d["neto"])), ("IVA", _miles(d["iva"])),
+        ("total", _miles(d["total"])),
+    ]
+    for n, linea in enumerate(d["lineas"], 1):
+        campos.append((f"nombre de la línea {n}", linea["nombre"]))
+        campos.append((f"monto de la línea {n}", _miles(linea["monto"])))
+    for imp in d["impuestos"]:
+        campos.append((f"impuesto adicional {_tasa(imp['tasa'])}%", _miles(imp["monto"])))
+    return [(nombre, valor) for nombre, valor in campos if str(valor).strip()]
+
+
+def verificar_pdf(datos, ruta):
+    """Relee el PDF escrito y devuelve lo que no calza con el XML.
+
+    Lista vacía = cada dato del XML quedó impreso. No comprueba la estética:
+    comprueba que no se perdió ni se deformó ningún valor.
+    """
+    from pypdf import PdfReader
+    paginas = PdfReader(str(ruta)).pages
+    texto = _plano(" ".join(p.extract_text() or "" for p in paginas))
+    faltan = [f"{nombre}: esperaba «{valor}» y no está en la hoja"
+              for nombre, valor in _esperados(datos)
+              if _plano(valor) not in texto]
+    if len(paginas) != 2:
+        faltan.append(f"hojas: esperaba 2 (original y cedible) y hay {len(paginas)}")
+    if not datos.get("ted"):
+        faltan.append("timbre: el XML de origen no trae TED")
+    return faltan

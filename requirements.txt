@@ -24,3 +24,5 @@ pytest==8.4.2
 # reportlab dibuja el PDF y pdf417gen el timbre electronico del SII.
 reportlab==4.2.5
 pdf417gen==0.8.0
+# pypdf relee el PDF terminado para contrastarlo contra el XML.
+pypdf==5.1.0

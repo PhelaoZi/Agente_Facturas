@@ -82,7 +82,12 @@ def folios_vencidos(hoy=None):
 
 
 def generar(folio, destino, cliente=None, tipo=33):
-    """Escribe el PDF de un folio. Devuelve la ruta, o lanza ValueError."""
+    """Escribe el PDF de un folio y lo verifica. Devuelve la ruta, o lanza.
+
+    La verificación no es opcional: el PDF se vuelve a leer y se contrasta
+    campo por campo contra el XML. Un documento que no cuadra se borra en vez
+    de quedar en la carpeta esperando que alguien lo mande sin mirar.
+    """
     doc, origen = buscar_xml(folio, tipo)
     if not doc:
         raise ValueError(f"No encontré el XML del folio {folio} en {', '.join(CARPETAS_XML)}.")
@@ -91,6 +96,11 @@ def generar(folio, destino, cliente=None, tipo=33):
         raise ValueError(f"El XML del folio {folio} no trae timbre electrónico.")
     ruta = Path(destino) / nombre_archivo(datos, cliente)
     dte_impreso.escribir_pdf(datos, ruta)
+    problemas = dte_impreso.verificar_pdf(datos, ruta)
+    if problemas:
+        ruta.unlink(missing_ok=True)
+        raise ValueError(f"El PDF del folio {folio} no cuadra con su XML: "
+                         + "; ".join(problemas))
     return ruta, origen
 
 

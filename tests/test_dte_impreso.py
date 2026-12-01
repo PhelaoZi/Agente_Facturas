@@ -159,3 +159,69 @@ def test_el_nombre_usa_el_cliente_que_se_le_pase(datos):
 def test_el_nombre_no_deja_espacios_dobles(datos):
     """Quitar el "&" de "A & C" dejaba "A  C" en el nombre del archivo."""
     assert "  " not in nombre_archivo(datos, "A & C SERVICIOS GASTRONOMICOS LIMITADA")
+
+
+# ─── La verificación ──────────────────────────────────────────────────────────
+# Nada de la hoja se redacta ni se deduce: cada valor se copia de un campo del
+# XML. Para que eso sea comprobable y no una promesa, el PDF se vuelve a leer
+# después de escribirlo. Estos tests confirman que esa relectura sirve de algo:
+# un verificador que nunca falla no verifica nada.
+
+def test_un_documento_intacto_no_tiene_nada_que_reportar(datos, tmp_path):
+    ruta = di.escribir_pdf(datos, tmp_path / "ok.pdf")
+    assert di.verificar_pdf(datos, ruta) == []
+
+
+@pytest.mark.parametrize("campo,mentira,aviso", [
+    ("total", "999999", "total"),
+    ("neto", "1", "monto neto"),
+    ("iva", "7", "IVA"),
+    ("fecha", "2026-01-05", "fecha de emisión"),
+    ("folio", "9999", "folio"),
+])
+def test_detecta_un_valor_cambiado(datos, tmp_path, campo, mentira, aviso):
+    """Se dibuja la hoja con un dato torcido y se contrasta contra el XML real."""
+    di.escribir_pdf({**datos, campo: mentira}, tmp_path / "malo.pdf")
+    fallas = di.verificar_pdf(datos, tmp_path / "malo.pdf")
+    assert any(f.startswith(aviso) for f in fallas), fallas
+
+
+def test_detecta_una_linea_de_detalle_que_falta(datos, tmp_path):
+    di.escribir_pdf({**datos, "lineas": datos["lineas"][:1]}, tmp_path / "falta.pdf")
+    fallas = di.verificar_pdf(datos, tmp_path / "falta.pdf")
+    assert any("línea 2" in f for f in fallas), fallas
+
+
+def test_detecta_el_cliente_cambiado(datos, tmp_path):
+    otro = {**datos, "receptor": {**datos["receptor"], "rut": "11111111-1"}}
+    di.escribir_pdf(otro, tmp_path / "otro.pdf")
+    fallas = di.verificar_pdf(datos, tmp_path / "otro.pdf")
+    assert any("receptor" in f for f in fallas), fallas
+
+
+def test_detecta_el_impuesto_adicional_cambiado(datos, tmp_path):
+    otros = {**datos, "impuestos": [{"tipo": "26", "tasa": "20.50", "monto": "5"}]}
+    di.escribir_pdf(otros, tmp_path / "ila.pdf")
+    fallas = di.verificar_pdf(datos, tmp_path / "ila.pdf")
+    assert any("impuesto adicional" in f for f in fallas), fallas
+
+
+def test_la_comparacion_ignora_tildes_y_cortes_de_linea(datos, tmp_path):
+    """El extractor pierde acentos y parte líneas donde quiere: comparar crudo
+    daría errores falsos en 'Crédito', 'Ñuñoa' o una glosa larga."""
+    ruta = di.escribir_pdf(datos, tmp_path / "tildes.pdf")
+    assert "Ñ" in datos["receptor"]["razon"]
+    assert di.verificar_pdf(datos, ruta) == []
+
+
+def test_el_folio_que_no_cuadra_no_queda_en_la_carpeta(datos, tmp_path, monkeypatch):
+    """Un PDF que no pasa la verificación se borra: nadie debe mandarlo sin mirar."""
+    from scripts import generar_pdf_dte as gen
+    monkeypatch.setattr(gen, "buscar_xml", lambda *a, **k: (XML_SOLO_DOC, tmp_path / "x.xml"))
+    monkeypatch.setattr(di, "verificar_pdf", lambda d, r: ["total: no calza"])
+    with pytest.raises(ValueError, match="no cuadra"):
+        gen.generar(4776, tmp_path)
+    assert list(tmp_path.glob("*.pdf")) == []
+
+
+XML_SOLO_DOC = di.extraer_documento(XML, 4776)
