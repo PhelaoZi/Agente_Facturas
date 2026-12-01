@@ -64,26 +64,38 @@ DB_CONFIG = {
 
 LOGS_DIR = Path(__file__).parent.parent / "logs"
 
-# Facturas pagadas con dias_pago sin calcular.
-SELECT_AFECTADAS = """
+# Facturas pagadas cuyo dias_pago no corresponde a sus propias fechas: sin
+# calcular (NULL) o con un valor que no es fecha_pago - fecha. Los dos casos se
+# arreglan igual, porque la verdad son las fechas y dias_pago es derivado.
+#
+# Las descuadradas se sumaron el 2026-11-30: habia 11, todas de VDT y Marina,
+# algunas muy lejos (folio 4696 decia 8 dias cuando son 29; la 4631 decia 55
+# cuando son 36). No es cosmetico: `flujo.obtener_avg_dias_por_cliente` saca de
+# aqui el promedio por cliente con que la seccion Caja estima cuando entra cada
+# cobro. Con Brothers, el dato malo decia 42,6 dias y el real son 32,6, o sea
+# una factura entera cambiada de semana en la proyeccion.
+CONDICION_AFECTADAS = """
+    fecha_pago IS NOT NULL
+      AND tipo_documento != 61
+      AND (dias_pago IS NULL OR dias_pago != (fecha_pago - fecha))
+"""
+
+SELECT_AFECTADAS = f"""
     SELECT folio,
            fecha                AS fecha_emision,
            fecha_pago,
+           dias_pago            AS dias_anterior,
            (fecha_pago - fecha) AS dias_nuevo,
            rut_cliente
     FROM ventas
-    WHERE fecha_pago IS NOT NULL
-      AND dias_pago IS NULL
-      AND tipo_documento != 61
+    WHERE {CONDICION_AFECTADAS}
     ORDER BY folio
 """
 
-UPDATE_DIAS = """
+UPDATE_DIAS = f"""
     UPDATE ventas
     SET dias_pago = (fecha_pago - fecha)
-    WHERE fecha_pago IS NOT NULL
-      AND dias_pago IS NULL
-      AND tipo_documento != 61
+    WHERE {CONDICION_AFECTADAS}
 """
 
 # Anomalias preexistentes (no las corrige este script, solo las reporta).
@@ -102,46 +114,65 @@ def obtener_afectadas(cur):
 
 
 def guardar_snapshot(afectadas):
-    """Guarda JSON reversible con los folios tocados. Retorna la ruta."""
+    """Guarda JSON reversible con los folios tocados. Retorna la ruta.
+
+    Anota `dias_anterior` ademas del nuevo: desde que el script tambien corrige
+    valores descuadrados, deshacer no es volver todo a NULL, es devolver a cada
+    folio lo que tenia.
+    """
     LOGS_DIR.mkdir(exist_ok=True)
     ts = datetime.now().strftime("%Y%m%d_%H%M%S")
     ruta = LOGS_DIR / f"recompute_dias_pago_{ts}.json"
-    payload = [{"folio": r["folio"], "dias_nuevo": r["dias_nuevo"]} for r in afectadas]
+    payload = [{"folio": r["folio"], "dias_anterior": r["dias_anterior"],
+                "dias_nuevo": r["dias_nuevo"]} for r in afectadas]
     with open(ruta, "w", encoding="utf-8") as f:
         json.dump(payload, f, ensure_ascii=False, indent=2)
     return ruta
 
 
 def revertir(cur, ruta_snapshot):
-    """Deshace: vuelve a NULL el dias_pago de los folios del snapshot."""
+    """Deshace: devuelve a cada folio el dias_pago que tenia antes.
+
+    Un snapshot viejo (anterior al 2026-11-30) no trae `dias_anterior` porque
+    el script solo tocaba las que estaban en NULL: ahi volver a NULL es lo
+    correcto, y es lo que hace el default.
+    """
     with open(ruta_snapshot, encoding="utf-8") as f:
-        folios = [item["folio"] for item in json.load(f)]
-    cur.execute(
+        items = json.load(f)
+    pares = [(item["folio"], item.get("dias_anterior")) for item in items]
+    cur.executemany(
         """
         UPDATE ventas
-        SET dias_pago = NULL
-        WHERE folio = ANY(%s)
+        SET dias_pago = %s
+        WHERE folio = %s
           AND tipo_documento != 61
         """,
-        (folios,),
+        [(dias, folio) for folio, dias in pares],
     )
-    return len(folios)
+    return len(pares)
 
 
-def mostrar_preview(afectadas):
+def mostrar_preview(afectadas, limite=15):
+    en_blanco = [r for r in afectadas if r["dias_anterior"] is None]
+    descuadradas = [r for r in afectadas if r["dias_anterior"] is not None]
     print(f"  Facturas a recomputar: {len(afectadas)}")
+    print(f"    sin calcular (NULL):   {len(en_blanco)}")
+    print(f"    con valor descuadrado: {len(descuadradas)}")
     if not afectadas:
         return
     negativos = [r for r in afectadas if r["dias_nuevo"] < 0]
     print(f"  De esas, producirian dias negativos: {len(negativos)}")
     print()
-    print(f"  {'Folio':>7}  {'Emision':<12}  {'Fecha pago':<12}  {'Dias':>5}  RUT")
-    print(f"  {'-'*7}  {'-'*12}  {'-'*12}  {'-'*5}  {'-'*12}")
-    for r in afectadas[:15]:
+    print(f"  {'Folio':>7}  {'Emision':<12}  {'Fecha pago':<12}  "
+          f"{'Antes':>6}  {'Dias':>5}  RUT")
+    print(f"  {'-'*7}  {'-'*12}  {'-'*12}  {'-'*6}  {'-'*5}  {'-'*12}")
+    for r in afectadas[:limite]:
+        antes = "NULL" if r["dias_anterior"] is None else r["dias_anterior"]
         print(f"  {r['folio']:>7}  {str(r['fecha_emision']):<12}  "
-              f"{str(r['fecha_pago']):<12}  {r['dias_nuevo']:>5}  {r['rut_cliente']}")
-    if len(afectadas) > 15:
-        print(f"  ... y {len(afectadas) - 15} mas")
+              f"{str(r['fecha_pago']):<12}  {antes:>6}  {r['dias_nuevo']:>5}  "
+              f"{r['rut_cliente']}")
+    if len(afectadas) > limite:
+        print(f"  ... y {len(afectadas) - limite} mas")
 
 
 def reportar_negativos(cur):
@@ -206,17 +237,15 @@ def main():
                 cur.execute(UPDATE_DIAS)
                 tocadas = cur.rowcount
 
-        # Verificacion: no deben quedar pagadas con dias_pago NULL
+        # Verificacion: ninguna pagada puede quedar con un dias_pago que no sea
+        # el que dicen sus propias fechas, ni en blanco ni descuadrado.
         with conn.cursor() as cur:
-            cur.execute("""
-                SELECT COUNT(*) AS n FROM ventas
-                WHERE fecha_pago IS NOT NULL AND dias_pago IS NULL AND tipo_documento != 61
-            """)
+            cur.execute(f"SELECT COUNT(*) AS n FROM ventas WHERE {CONDICION_AFECTADAS}")
             restantes = cur.fetchone()["n"]
             print(f"\n  Facturas recomputadas: {tocadas}")
-            print(f"  Pagadas con dias_pago aun NULL: {restantes}")
+            print(f"  Pagadas con dias_pago aun incorrecto: {restantes}")
             if restantes == 0:
-                print("  [OK] Todas las facturas pagadas tienen dias_pago.")
+                print("  [OK] dias_pago cuadra con las fechas en todas las pagadas.")
             reportar_negativos(cur)
 
     finally:
