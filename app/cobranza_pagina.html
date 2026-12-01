@@ -293,9 +293,9 @@ function vistaCobrar() {
       <h2>El cobro de esta semana</h2>
       <p>Solo las facturas que ya pasaron los ${D.plazo} días de plazo. Las que todavía
          están en plazo no se cobran, se esperan.</p>
-      ${D.carpeta_pdf ? `<p><strong>Los PDF ya están generados</strong>, uno por factura,
-         en <code>${esc(D.carpeta_pdf)}</code> del computador. Queda mandarlos por
-         WhatsApp: un mensaje por cliente, con sus facturas adjuntas.</p>` : ''}
+      ${D.carpeta_pdf ? `<p>Carpeta de esta entrega: <code>${esc(D.carpeta_pdf)}</code>.</p>` : ''}
+      ${D.pdf_faltantes?.length ? `<p class="aviso">PDF pendientes para los folios
+         ${D.pdf_faltantes.map(esc).join(', ')}.</p>` : ''}
       <dl class="cifras">
         <div><dt>Por cobrar</dt><dd class="num">${clp(D.cobro_total)}</dd></div>
         <div><dt>Facturas</dt><dd class="num">${D.cobro_facturas}</dd></div>

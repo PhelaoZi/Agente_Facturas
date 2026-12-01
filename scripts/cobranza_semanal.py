@@ -24,17 +24,22 @@ El informe nunca finge éxito: lo que no se pudo hacer sale listado con su
 motivo y el comando termina en 1.
 """
 import argparse
+import json
 import re
 import sys
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
+from tempfile import TemporaryDirectory, mkdtemp
+from xml.etree.ElementTree import ParseError
+
+from pypdf.errors import PdfReadError
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
 
 from app.negocio import dte_impreso  # noqa: E402
-from app.negocio.cobranza_semanal import PLAZO_COBRO  # noqa: E402
-from scripts.generar_pdf_dte import generar, folios_vencidos  # noqa: E402
+from app.negocio.cobranza_semanal import armar  # noqa: E402
+from scripts.generar_pdf_dte import generar  # noqa: E402
 
 ENTRADA = RAIZ / "facturas-ventas"
 SALIDA = Path.home() / "OneDrive" / "Escritorio"
@@ -79,30 +84,31 @@ def importar_lo_nuevo(cur):
     return resultados.get("resultados", [])
 
 
-def generar_pdfs(destino):
+def _publicar_pdf(folio, destino, cliente):
+    """Mueve a la entrega solo el PDF que pasó la verificación."""
+    with TemporaryDirectory(dir=destino) as temporal:
+        ruta, _ = generar(folio, Path(temporal), cliente)
+        return ruta.rename(destino / ruta.name)
+
+
+def generar_pdfs(destino, cobro):
     """Un PDF por factura vencida. Devuelve (hechos, fallidos)."""
-    pendientes = folios_vencidos()
-    if not pendientes:
-        print(f"  Ninguna factura pasó los {PLAZO_COBRO} días: no hay nada que cobrar.")
-        return [], []
-    destino.mkdir(parents=True, exist_ok=True)
     hechos, fallidos = [], []
-    for f in pendientes:
-        try:
-            ruta, _ = generar(f["folio"], destino, f["razon_social"])
-            hechos.append(ruta)
-            print(f"  [OK]    {ruta.name}")
-        except (ValueError, OSError) as error:
-            fallidos.append((f["folio"], str(error)))
-            print(f"  [FALTA] folio {f['folio']}: {error}")
+    for cliente in cobro:
+        for factura in cliente["facturas"]:
+            folio = factura["folio"]
+            try:
+                ruta = _publicar_pdf(folio, destino, cliente["nombre"])
+                hechos.append(ruta)
+                print(f"  [OK]    {ruta.name}")
+            except (ValueError, OSError, ParseError, PdfReadError) as error:
+                fallidos.append((folio, str(error)))
+                print(f"  [FALTA] folio {folio}: {error}")
     return hechos, fallidos
 
 
-def escribir_pagina(cur, destino, carpeta_pdf):
-    """Arma el HTML de la página con los datos de hoy."""
-    import json
-    from app.negocio import cobranza_semanal as datos_mod
-    datos = datos_mod.armar(cur, carpeta_pdf=carpeta_pdf)
+def escribir_pagina(datos, destino):
+    """Escribe el mismo corte usado para generar los PDF."""
     plantilla = (RAIZ / "app" / "cobranza_pagina.html").read_text(encoding="utf-8")
     marca = "/*__DATOS__*/{}"
     if marca not in plantilla:
@@ -110,7 +116,20 @@ def escribir_pagina(cur, destino, carpeta_pdf):
     html = plantilla.replace(marca, json.dumps(datos, ensure_ascii=False))
     ruta = destino / "cobranza.html"
     ruta.write_text(html, encoding="utf-8")
-    return ruta, datos
+    return ruta
+
+
+def preparar_entrega(destino, datos):
+    """Cada corrida deja su propia entrega dentro de la carpeta semanal."""
+    destino.mkdir(parents=True, exist_ok=True)
+    marca = datetime.now().strftime("%Y%m%d-%H%M%S")
+    entrega = Path(mkdtemp(prefix=f"Entrega-{marca}-", dir=destino))
+    hechos, fallidos = generar_pdfs(entrega, datos["cobro"])
+    pagina = {
+        **datos, "carpeta_pdf": str(entrega),
+        "pdf_faltantes": [folio for folio, _ in fallidos],
+    }
+    return escribir_pagina(pagina, entrega), hechos, fallidos
 
 
 def main():
@@ -135,26 +154,23 @@ def main():
         with get_conn() as conn, conn.cursor() as cur:
             importar_lo_nuevo(cur)
 
-    _linea("2. PDF de las facturas vencidas")
-    hechos, fallidos = generar_pdfs(destino)
-
-    _linea("3. Página de cobranza")
     with get_conn() as conn, conn.cursor() as cur:
-        ruta_html, datos = escribir_pagina(cur, destino, str(destino))
+        datos = armar(cur, hoy=hoy)
+
+    _linea("2. Entrega de cobranza")
+    ruta_html, hechos, fallidos = preparar_entrega(destino, datos)
     print(f"  {ruta_html}")
     print(f"  {datos['cobro_facturas']} factura(s) por cobrar · "
           f"${datos['cobro_total']:,} · {len(datos['cobro'])} cliente(s)")
 
     _linea("Resumen")
-    print(f"  PDF listos en: {destino}")
+    print(f"  Carpeta de esta entrega ({len(hechos)} PDF): {ruta_html.parent}")
     print(f"  Cartera total: ${datos['cartera_total']:,} en "
           f"{datos['cartera_facturas']} facturas")
     if fallidos:
-        print(f"\n  FALTAN {len(fallidos)} PDF porque no está su XML:")
-        for folio, _ in fallidos:
-            print(f"    folio {folio}")
-        print("    Bájalos del SII (skill sii-ventas), déjalos en facturas-ventas/")
-        print("    y vuelve a correr este comando.")
+        print(f"\n  FALTAN {len(fallidos)} PDF:")
+        for folio, motivo in fallidos:
+            print(f"    folio {folio}: {motivo}")
     print("\n  Para verlo en el teléfono, pídele a Claude que publique la página.")
     return 1 if fallidos else 0
 

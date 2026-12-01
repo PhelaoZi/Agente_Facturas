@@ -113,7 +113,9 @@ Dos cosas que valen al consultar:
 `python -m scripts.cobranza_semanal` hace el lunes entero: carga los XML que
 estén en `facturas-ventas/` y no estén en la base, genera el PDF de cada
 factura vencida, arma la página de cobranza con los datos del día y la deja
-junto a los PDF en `Escritorio/Cobranza <lunes>/`.
+junto a los PDF en una subcarpeta `Entrega-…` dentro de
+`Escritorio/Cobranza <lunes>/`. El comando indica qué carpeta corresponde
+a la corrida actual. Las entregas anteriores quedan disponibles como historial.
 
 **El plazo y el ritmo son cosas distintas y se usan en listas distintas.** La
 lista del lunes sale del plazo comercial de 30 días: es lo acordado y lo que se
