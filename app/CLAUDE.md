@@ -220,12 +220,39 @@ Hecha por Codex (2026-11-29), `app/negocio/caja_semanal.py` +
 "alta"** en `caja_plan_cobro`. No adivina cobros: decide él, factura por factura.
 Escribe por `/api/ejecutar-accion` (`guardar_plan_cobro`, `guardar_saldo_caja`).
 
-- Pendientes: `v_pendientes` (o sea `fecha_pago`). `conciliaciones` se usa
-  **solo** para restar abonos parciales al saldo de una factura.
+- Pendientes: `v_pendientes` (o sea `fecha_pago`). **No consulta
+  `conciliaciones`**: por la invariante del proyecto (`conciliaciones ⟹
+  fecha_pago`) una factura con conciliación ya no está pendiente, así que el
+  descuento de abonos parciales que tenía era código inalcanzable. Si algún día
+  hay pagos parciales de verdad, se anotan en `ventas`, no en ese SELECT.
 - **Historial de pago = `flujo.obtener_avg_dias_por_cliente`**, el mismo del
   flujo de caja. La versión original lo sacaba de `conciliaciones`, que no
   tiene los pagos del Excel, y dejaba a 4 clientes con 10 pagos "sin
   historial". No volver a calcularlo aparte.
+- **Dos cierres, no uno** (2026-11-30): el grande cuenta solo lo marcado
+  "alta"; debajo va "si los clientes pagan como siempre", que suma
+  `esperado` — las facturas que siguen en "revisar" y cuyo `fecha_historial`
+  cae en la semana. Nunca suma al `saldo_final`, que es la cifra que Christian
+  confirmó. Existe porque la pantalla ya calculaba `fecha_historial` por
+  factura y no la usaba: con 32 pendientes y ninguna marcada proyectaba cerrar
+  la quincena en $184.618 cuando el historial anunciaba $1,87 millones de
+  cobros. Donde él ya decidió manda su decisión: una factura "alta" o "media"
+  no vuelve a aparecer como esperada.
+- **El cajón de "Gastos antiguos por revisar" es accionable.** Los vencidos
+  hace más de `DIAS_REVISION_GASTO` (60) siguen fuera de la proyección —nadie
+  los marcó pagados, no se sabe si viven—, pero ahora cada fila trae
+  Reprogramar / Ya lo pagué / Ya no corre (`editar_gasto`,
+  `marcar_gasto_pagado`, `borrar_gasto`, que ya existían). Antes decía
+  "confirma si siguen pendientes" sin ofrecer dónde: los 8 gastos sembrados en
+  junio —$2.453.000, con la mano de obra entera adentro— llevaban 5 meses
+  invisibles para el cierre.
+- **Un gasto mensual atrasado se cobra UNA vez** (`_pagos_mensuales`): la cuota
+  que le toca en la ventana, o la fecha vencida si ninguna cae adentro. Antes
+  sumaba dos veces, como atrasado empujado a hoy y como la cuota del mes
+  siguiente. `fecha_vencimiento` de un recurrente es el día de pago, no una
+  deuda que se apila.
+- `caja_plan_cobro` tiene PK **(tipo_documento, folio)** y FK a `ventas`: el
+  folio solo no identifica un documento (la PK de `ventas` es compuesta).
 - Convive con la proyección a 4 semanas de `flujo.py` (`/flujo-caja`, sección
   Cobranza & caja). Son dos vistas de lo mismo: a la larga, una sola.
 

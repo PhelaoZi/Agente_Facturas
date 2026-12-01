@@ -29,10 +29,13 @@
       <h3>${i === 0 ? 'Esta semana' : 'Próxima semana'}</h3>
       <div class="caja-ayuda">${fmtFecha(s.inicio)} al ${fmtFecha(s.fin)}</div>
       <span class="caja-cierre ${s.saldo_final < 0 ? 'neg' : ''}">${clp(s.saldo_final)}</span>
-      <span>Cierre estimado</span>
+      <span>Cierre contando solo lo que marcaste</span>
+      <p class="caja-esperado">Si los clientes pagan como siempre:
+        <strong class="${s.cierre_esperado < 0 ? 'neg' : 'pos'}">${clp(s.cierre_esperado)}</strong></p>
       <dl>
         <div><dt>Saldo inicial</dt><dd>${clp(s.saldo_inicial)}</dd></div>
         <div><dt>Cobros de probabilidad alta</dt><dd class="pos">${clp(s.ingresos)}</dd></div>
+        <div><dt>Cobros esperados · según historial</dt><dd class="pos">${clp(s.esperado)}</dd></div>
         <div><dt>Pagos previstos</dt><dd class="neg">${clp(s.egresos)}</dd></div>
         <div><dt>Cierre sin estos cobros ni los de la semana anterior</dt><dd>${clp(s.saldo_sin_cobros)}</dd></div>
         <div><dt>Cobros posibles · media</dt><dd>${clp(s.posibles)}</dd></div>
@@ -99,12 +102,39 @@
       </div></details>`;
   }
 
+  function filaPorRevisar(p) {
+    return `<tr>
+      <td>${esc(p.descripcion)}<br><small class="caja-ayuda">${esc(p.proveedor || 'sin proveedor')}
+        · vencía ${fmtFecha(p.fecha)}${p.recurrente ? ' · mensual' : ''}</small></td>
+      <td class="num">${clp(p.monto)}</td>
+      <td><div class="caja-acciones">
+        <form class="caja-controles" data-accion="editar_gasto">
+          <input name="id" type="hidden" value="${Number(p.id)}">
+          <label class="caja-control-label">Nuevo vencimiento
+            <input name="fecha" type="date" value="${modelo.hoy}" required></label>
+          <button type="submit">Reprogramar</button>
+        </form>
+        <form class="caja-controles" data-accion="marcar_gasto_pagado">
+          <input name="id" type="hidden" value="${Number(p.id)}">
+          <button type="submit">Ya lo pagué</button>
+        </form>
+        <form class="caja-controles" data-accion="borrar_gasto" data-confirmar="borrar">
+          <input name="id" type="hidden" value="${Number(p.id)}">
+          <button type="submit">Ya no corre</button>
+        </form>
+      </div></td></tr>`;
+  }
+
   function pagosPorRevisar(pagos) {
     if (!pagos.length) return '';
     const total = pagos.reduce((a, p) => a + Number(p.monto), 0);
     return `<details><summary>Gastos antiguos por revisar · ${clp(total)}</summary>
-      <p class="caja-ayuda">Vencimientos registrados hace más de 60 días. Confirma si siguen pendientes para calendarizarlos.</p>
-      <ul>${pagos.map(p => `<li>${esc(p.descripcion)} · ${fmtFecha(p.fecha)} · ${clp(p.monto)}</li>`).join('')}</ul></details>`;
+      <p class="caja-ayuda">Vencieron hace más de 60 días y <strong>no entran en la proyección</strong>:
+        nadie los marcó pagados, así que no se sabe si siguen vivos. Reprograma los que siguen
+        corriendo —vuelven al cierre— y saca los que ya no.</p>
+      <div class="caja-tabla"><table><thead><tr><th>Gasto</th><th class="num">Monto</th>
+        <th>Qué hago con él</th></tr></thead>
+        <tbody>${pagos.map(filaPorRevisar).join('')}</tbody></table></div></details>`;
   }
 
   function dibujar() {
@@ -138,6 +168,12 @@
     const forma = evento.target;
     if (!forma.matches('form[data-accion]')) return;
     evento.preventDefault();
+    if (forma.dataset.confirmar) {
+      // El texto sale del DOM, no de una plantilla: `esc` no escapa comillas y
+      // la descripción del gasto la escribe el usuario.
+      const que = forma.closest('tr')?.querySelector('td')?.textContent.trim() || 'este gasto';
+      if (!confirm(`¿Sacar de las cuentas por pagar?\n\n${que}`)) return;
+    }
     const botones = [...panel.querySelectorAll('form button')];
     if (botones.some(b => b.disabled)) return;
     botones.forEach(b => { b.disabled = true; });
