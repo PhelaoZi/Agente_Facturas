@@ -19,3 +19,8 @@ kaleido==0.2.1
 
 # Tests (python -m pytest -q)
 pytest==8.4.2
+
+# Representacion impresa del DTE (scripts/generar_pdf_dte.py):
+# reportlab dibuja el PDF y pdf417gen el timbre electronico del SII.
+reportlab==4.2.5
+pdf417gen==0.8.0

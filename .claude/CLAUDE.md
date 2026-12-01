@@ -108,6 +108,28 @@ Dos cosas que valen al consultar:
   `impuesto_adicional` de la cabecera. Cuadra en 815 de 822 facturas, y los 7
   que no son exactamente los que traen descuento.
 
+#### La copia para el cliente se arma del XML, no se baja del SII
+
+`python -m scripts.generar_pdf_dte --vencidas` escribe el PDF de cada factura
+por cobrar desde su propio XML (`app/negocio/dte_impreso.py`). Es lo que el
+socio adjunta por WhatsApp cuando cobra.
+
+Existe porque el SII no sirve para esto de forma automática: su portal entrega
+el PDF solo con la sesión abierta, y su cortafuegos corta el patrón
+automatizado. El 2026-12-01, de 8 facturas bajó una y rechazó el resto con
+*"The requested URL was rejected"*. El XML ya está en disco y trae todo.
+
+**El timbre se copia, nunca se reconstruye.** El `<TED>` va al código de barras
+PDF417 tal como salió del SII, byte por byte y en ISO-8859-1: lleva la firma del
+documento y un espacio de más —o un acento reencodeado a UTF-8— lo invalida. Por
+eso se recorta del texto del XML con una expresión regular en vez de
+reserializar el árbol, que normalizaría atributos y espacios. Hay un test que lo
+fija.
+
+El documento sale de dos hojas, original y cedible, con el mismo contenido que
+imprime el SII pero no su diseño. Si falta el XML de un folio, se baja con la
+skill `sii-ventas`.
+
 #### Dinero por producto — `v_ingreso_producto` y nada más
 
 **El ingreso de una cerveza es su línea MÁS la logística que le toca.** La única
