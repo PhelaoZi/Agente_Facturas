@@ -113,7 +113,15 @@ def obtener_factura(cur, folio):
 def marcar_factura_pagada(cur, folio, fecha_pago):
     """Marca la factura como pagada en la fecha dada. Lanza ValueError si la
     factura no existe o si ya tiene fecha_pago (no pisar un pago ya registrado,
-    p. ej. por conciliación bancaria)."""
+    p. ej. por conciliación bancaria).
+
+    Escribe también `dias_pago`, igual que los otros tres caminos que registran
+    un cobro (`conciliar_banco`, `importar_pagos_excel` y el backfill). Era el
+    único que no lo hacía, y de ahí salen las facturas pagadas con `dias_pago`
+    en NULL: esa columna alimenta el promedio de días por cliente
+    (`flujo.obtener_avg_dias_por_cliente`) con que Caja estima cuándo entra
+    cada cobro, así que una pagada sin ella no suma al historial de nadie.
+    """
     f = obtener_factura(cur, folio)
     if not f:
         raise ValueError(f"No existe una factura con folio {folio}.")
@@ -122,8 +130,9 @@ def marcar_factura_pagada(cur, folio, fecha_pago):
             f"La factura {folio} ya está pagada desde el {f['fecha_pago']}. "
             "No se puede volver a marcar.")
     cur.execute(
-        "UPDATE ventas SET fecha_pago = %s WHERE folio = %s AND tipo_documento != 61",
-        (fecha_pago, folio),
+        """UPDATE ventas SET fecha_pago = %s, dias_pago = %s::date - fecha
+           WHERE folio = %s AND tipo_documento != 61""",
+        (fecha_pago, fecha_pago, folio),
     )
     return {
         "folio": folio,

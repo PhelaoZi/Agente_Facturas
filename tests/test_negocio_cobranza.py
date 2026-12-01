@@ -91,7 +91,16 @@ def test_marcar_factura_pagada_actualiza_fecha_pago():
     update_sql = cur.sqls[1]
     assert "UPDATE ventas" in update_sql and "fecha_pago" in update_sql
     assert "!= 61" in update_sql
-    assert cur.params_list[1] == ("2026-07-03", 4664)
+    assert cur.params_list[1] == ("2026-07-03", "2026-07-03", 4664)
+
+
+def test_marcar_factura_pagada_tambien_escribe_dias_pago():
+    """`dias_pago` alimenta el promedio de días por cliente con que Caja
+    estima cuándo entra cada cobro. Este era el único de los cuatro caminos
+    que registran un pago que lo dejaba en NULL."""
+    cur = FakeCursor(rows_queue=[FACTURA, {"folio": 4664}])
+    cobranza.marcar_factura_pagada(cur, 4664, "2026-07-03")
+    assert "dias_pago" in cur.sqls[1]
 
 
 def test_marcar_factura_inexistente_lanza_valueerror():
