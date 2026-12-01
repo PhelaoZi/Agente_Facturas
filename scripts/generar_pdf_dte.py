@@ -48,7 +48,8 @@ def nombre_archivo(datos, cliente=None):
     for ruido in (" Limitada", " Spa", " S.A.", " Ltda", " E.I.R.L.", " Spa."):
         corto = corto.replace(ruido, "")
     limpio = "".join(c for c in _sin_tildes(corto) if c.isalnum() or c in " -")
-    return f"Factura {datos['folio']} - {limpio.strip()[:40]}.pdf"
+    # Sacar "&" o "." deja huecos dobles ("A & C" -> "A  C"): se colapsan.
+    return f"Factura {datos['folio']} - {' '.join(limpio.split())[:40]}.pdf"
 
 
 def buscar_xml(folio, tipo=33, carpetas=None):

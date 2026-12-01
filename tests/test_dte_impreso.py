@@ -154,3 +154,8 @@ def test_el_nombre_del_archivo_sobrevive_a_cualquier_razon_social(datos):
 
 def test_el_nombre_usa_el_cliente_que_se_le_pase(datos):
     assert "Ebano" in nombre_archivo(datos, "SOC COMERCIAL EBANO LIMITADA")
+
+
+def test_el_nombre_no_deja_espacios_dobles(datos):
+    """Quitar el "&" de "A & C" dejaba "A  C" en el nombre del archivo."""
+    assert "  " not in nombre_archivo(datos, "A & C SERVICIOS GASTRONOMICOS LIMITADA")
