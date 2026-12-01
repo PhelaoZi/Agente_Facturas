@@ -6,8 +6,8 @@ cartolas completas del Itaú contra la base):
 
 * **Calce cruzado.** A&C (76364354-9) e Inversiones (76701686-7) son el mismo
   grupo y se pagan facturas cruzadas. El abono de $310.002 del 12-nov salió de
-  Inversiones, la única factura por ese monto era de A&C (folio 4805), y la
-  factura quedó figurando como deuda.
+  Inversiones y el folio 4805 de A&C era candidato. Los folios 4823 y 4833
+  también calzan agrupados, así que la operación real queda en revisión.
 * **Desempate.** Ébano (77352780-6) paga entre 6 y 9 días. El único abono de
   $188.750 del año calzaba con dos facturas idénticas y FIFO le dio la de 54
   días (folio 4730) en vez de la de 5 (folio 4776).
@@ -49,6 +49,30 @@ def _abono(mov_id, fecha, monto, rut, nombre="EMISOR"):
             "codigo_transferencia": None}
 
 
+@pytest.mark.parametrize("incluir_4805", [True, False])
+def test_operacion_en_revision_no_se_propone_ni_se_aplica(incluir_4805, capsys):
+    from scripts.conciliar_banco import mostrar_reporte
+
+    movimiento = {**_abono(1057, date(2026, 11, 12), 310002, INVERSIONES),
+                  "codigo_transferencia": "616892271"}
+    facturas = {
+        INVERSIONES: [_factura(4823, date(2026, 10, 28), 124000, INVERSIONES),
+                      _factura(4833, date(2026, 11, 11), 186002, INVERSIONES)],
+        A_Y_C: [_factura(4805, date(2026, 10, 8), 310002, A_Y_C)] if incluir_4805 else [],
+    }
+    exactos, sin_match, sin_cliente = analizar([movimiento], facturas)
+    assert exactos == []
+    mostrar_reporte(exactos, sin_match, sin_cliente)
+    reporte = capsys.readouterr().out
+    assert "616892271" in reporte and "4805" in reporte
+
+    cur = FakeCursor()
+    propuesta_anterior = buscar_calce(movimiento, facturas, {})
+    with pytest.raises(ValueError, match="616892271"):
+        aplicar_conciliacion(cur, [(movimiento, propuesta_anterior)])
+    assert cur.sqls == []
+
+
 # ---------------------------------------------------------------- RUT canónico
 
 @pytest.mark.parametrize("entrada, esperado", [
@@ -76,12 +100,10 @@ def test_normalizar_rut_tolera_vacios():
 # ------------------------------------------------------- Grupos de empresas
 
 def test_abono_de_la_hermana_calza_con_la_factura_exacta():
-    """Caso real: mov 1057 (Inversiones, $310.002) -> folio 4805 (A&C).
+    """Prueba la prioridad de la heurística sin el bloqueo de la operación real.
 
     Inversiones tenía dos facturas propias que sumadas daban exactamente lo
-    mismo ($124.000 + $186.002). Gana la factura exacta de la hermana porque una
-    factura por el monto justo es evidencia y una suma de dos es una
-    coincidencia aritmética.
+    mismo ($124.000 + $186.002). La heurística prioriza el candidato individual.
     """
     facturas = {
         INVERSIONES: [_factura(4823, date(2026, 10, 28), 124000, INVERSIONES),

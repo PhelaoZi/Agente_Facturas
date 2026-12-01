@@ -69,6 +69,16 @@ DB_CONFIG = {
 
 TOLERANCIA = 200  # pesos de diferencia permitida por redondeos
 MAX_COMBO = 6     # mas facturas que esto y la suma ya no prueba nada
+OPERACIONES_EN_REVISION = {
+    # El código bancario permanece estable aunque se vuelva a importar el abono.
+    "616892271": "Confirmar si pagó el folio 4805 o los folios 4823 y 4833.",
+}
+
+
+def motivo_revision(movimiento):
+    codigo = str(movimiento.get("codigo_transferencia") or "").strip()
+    motivo = OPERACIONES_EN_REVISION.get(codigo)
+    return f"Operación {codigo} en revisión: {motivo}" if motivo else None
 
 
 def normalizar_rut(rut):
@@ -170,8 +180,9 @@ def buscar_calce(mov, facturas_por_rut, avg_por_rut):
     antes que el hermano dentro de cada tamano, y no antes de todo, es lo que
     arregla el caso real: el abono de $310.002 del 2026-11-12 de Inversiones no
     tenia ninguna factura propia por ese monto, pero si dos que sumadas daban
-    justo eso, mientras A&C tenia una exacta (folio 4805) sin pagar. Una factura
-    exacta es evidencia; una suma de dos es una coincidencia aritmetica.
+    justo eso, mientras A&C tenia una exacta (folio 4805) sin pagar. Este
+    orden prioriza candidatos y no acredita el destino del abono. El caso
+    del 12-nov está en revisión y se excluye antes de proponer un calce.
     """
     rut_propio = normalizar_rut(mov['rut_emisor'])
     monto = float(mov['monto_abono'])
@@ -281,6 +292,10 @@ def analizar(movimientos, facturas_por_rut, avg_por_rut=None):
     sin_cliente = []
 
     for mov in movimientos:
+        if motivo_revision(mov):
+            sin_match.append((dict(mov), []))
+            continue
+
         # El cliente "no tiene facturas pendientes" se juzga contra la bolsa
         # original: si las tenia y se las llevo otro abono de esta corrida, el
         # movimiento va a revision manual, no a la lista de los que no deben nada.
@@ -360,6 +375,10 @@ def mostrar_reporte(exactos, sin_match, sin_cliente):
     print("-" * 70)
     if sin_match:
         for mov, facturas in sin_match:
+            revision = motivo_revision(mov)
+            if revision:
+                print(f"  [EN REVISIÓN] {revision}")
+                continue
             folios = [f['folio'] for f in facturas]
             montos = [fmt_pesos(monto_pendiente(f)) for f in facturas]
             print(f"  {mov['fecha']} | {mov['nombre_emisor']}")
@@ -401,6 +420,12 @@ def aplicar_conciliacion(cur, exactos):
     - UPDATE ventas.fecha_pago y dias_pago
     - UPDATE movimientos_banco.conciliado = TRUE
     """
+    # Valida todo el lote antes de escribir, incluso para propuestas anteriores.
+    for mov, _ in exactos:
+        revision = motivo_revision(mov)
+        if revision:
+            raise ValueError(revision)
+
     for mov, calce in exactos:
         metodo = 'grupo_empresas' if calce['cruzado'] else 'rut_propio'
 
