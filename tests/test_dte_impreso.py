@@ -10,6 +10,23 @@ import pytest
 from app.negocio import dte_impreso as di
 from scripts.generar_pdf_dte import nombre_archivo
 
+
+def test_cobranza_copia_el_pdf_original_sin_regenerarlo(tmp_path, monkeypatch):
+    from scripts import generar_pdf_dte as gen
+
+    monkeypatch.setattr(gen, "ARCHIVO_PDF_SII", tmp_path / "archivo")
+    monkeypatch.setattr(gen, "buscar_xml", lambda *a: (XML_SOLO_DOC, tmp_path / "x.xml"))
+    datos = di.parsear(XML_SOLO_DOC)
+    carpeta = gen.ARCHIVO_PDF_SII / datos["fecha"][:4] / datos["fecha"][5:7]
+    carpeta.mkdir(parents=True)
+    original = carpeta / f"Factura {datos['folio']} - Ebano.pdf"
+    di.escribir_pdf(datos, original)
+    monkeypatch.setattr(di, "escribir_pdf", lambda *a: pytest.fail("Ya hay PDF archivado"))
+
+    salida, origen = gen.generar(int(datos["folio"]), tmp_path)
+    assert salida.read_bytes() == original.read_bytes()
+    assert origen == original
+
 # Un DTE mínimo con la misma forma que los del SII: sin namespace, con el TED
 # escrito en una sola línea y con acento en la razón social del receptor.
 TED = ('<TED version="1.0"><DD><RE>76308012-9</RE><TD>33</TD><F>4776</F>'

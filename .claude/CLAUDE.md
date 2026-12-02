@@ -117,6 +117,11 @@ junto a los PDF en una subcarpeta `Entrega-…` dentro de
 `Escritorio/Cobranza <lunes>/`. El comando indica qué carpeta corresponde
 a la corrida actual. Las entregas anteriores quedan disponibles como historial.
 
+Los PDF originales descargados del visor del SII se guardan en
+`dte-archivo/PDF-SII/AAAA/MM/Factura <folio> - <cliente>.pdf`, por mes de
+emisión. Cobranza usa esa copia después de cotejar ambas páginas con el XML.
+Si no hay una copia archivada, conserva la generación desde el XML.
+
 **El plazo y el ritmo son cosas distintas y se usan en listas distintas.** La
 lista del lunes sale del plazo comercial de 30 días: es lo acordado y lo que se
 puede reclamar. La cartera se ordena por cuánto se pasó cada cliente de *su*

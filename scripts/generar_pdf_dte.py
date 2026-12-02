@@ -2,8 +2,8 @@
 """
 generar_pdf_dte.py - Zigurat ERP
 
-Arma el PDF de una factura desde su XML original, para mandarle la copia al
-cliente sin pasar por el SII.
+Prioriza el PDF original del SII archivado para el folio. Si aún no está
+archivado, arma la copia desde el XML original.
 
 POR QUE
 -------
@@ -23,10 +23,15 @@ USO
     python -m scripts.generar_pdf_dte --vencidas --simular   # solo listar
 """
 import argparse
+import re
 import sys
 import unicodedata
 from datetime import date, timedelta
+from decimal import Decimal
 from pathlib import Path
+from shutil import copyfile
+
+from pypdf.errors import PdfReadError
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ))
@@ -34,7 +39,10 @@ sys.path.insert(0, str(RAIZ))
 from app.negocio import dte_impreso  # noqa: E402
 
 CARPETAS_XML = ["facturas-ventas", "dte-archivo", "Notas de Credito"]
+ARCHIVO_PDF_SII = RAIZ / "dte-archivo" / "PDF-SII"
 PLAZO_COBRO = 30
+PATRON_RUT_PDF = re.compile(r"R\.U\.T\.:\s*([\d.]+\s*-\s*[\dK])")
+PATRON_TOTAL_PDF = re.compile(r"\bTOTAL\s*\$\s*([\d.]+)")
 
 
 def _sin_tildes(texto):
@@ -63,6 +71,40 @@ def buscar_xml(folio, tipo=33, carpetas=None):
     return None, None
 
 
+def buscar_pdf_original(datos):
+    """Busca el original por folio y mes de emisión, sin adivinar el cliente."""
+    if datos["tipo"] != 33:
+        return None
+    fecha = date.fromisoformat(datos["fecha"])
+    carpeta = ARCHIVO_PDF_SII / f"{fecha.year:04}" / f"{fecha.month:02}"
+    candidatos = list(carpeta.glob(f"Factura {int(datos['folio'])} - *.pdf"))
+    if len(candidatos) > 1:
+        raise ValueError(f"Hay más de un PDF original archivado para el folio {datos['folio']}.")
+    return candidatos[0] if candidatos else None
+
+
+def verificar_pdf_original(ruta, datos):
+    """Valida la identidad y el total del PDF archivado en ambas copias."""
+    from pypdf import PdfReader
+
+    patron_folio = re.compile(rf"FACTURA ELECTRONICA\s+N[º°]\s*{int(datos['folio'])}\b")
+    ruts_esperados = {datos[parte]["rut"].upper().replace(".", "")
+                      for parte in ("emisor", "receptor")}
+    fecha_esperada = dte_impreso.fecha_larga(datos["fecha"]).upper()
+    paginas = PdfReader(ruta).pages
+    if len(paginas) != 2:
+        raise ValueError(f"El PDF original del folio {datos['folio']} no tiene dos páginas.")
+    for numero, pagina in enumerate(paginas, 1):
+        texto = " ".join((pagina.extract_text() or "").upper().split())
+        ruts = {re.sub(r"[.\s]", "", rut) for rut in PATRON_RUT_PDF.findall(texto)}
+        total = PATRON_TOTAL_PDF.search(texto)
+        if (not patron_folio.search(texto) or fecha_esperada not in texto
+                or not ruts_esperados <= ruts or not total
+                or Decimal(total[1].replace(".", "")) != Decimal(datos["total"])):
+            raise ValueError(f"El PDF original del folio {datos['folio']} no cuadra "
+                             f"con su XML en la página {numero}.")
+
+
 def folios_vencidos(hoy=None):
     """Facturas sin pagar que ya pasaron el plazo, de clientes cobrables."""
     from app.dashboard import get_conn
@@ -82,12 +124,7 @@ def folios_vencidos(hoy=None):
 
 
 def generar(folio, destino, cliente=None, tipo=33):
-    """Escribe el PDF de un folio y lo verifica. Devuelve la ruta, o lanza.
-
-    La verificación no es opcional: el PDF se vuelve a leer y se contrasta
-    campo por campo contra el XML. Un documento que no cuadra se borra en vez
-    de quedar en la carpeta esperando que alguien lo mande sin mirar.
-    """
+    """Copia el original verificado o genera desde XML si no está archivado."""
     doc, origen = buscar_xml(folio, tipo)
     if not doc:
         raise ValueError(f"No encontré el XML del folio {folio} en {', '.join(CARPETAS_XML)}.")
@@ -95,6 +132,14 @@ def generar(folio, destino, cliente=None, tipo=33):
     if not datos["ted"]:
         raise ValueError(f"El XML del folio {folio} no trae timbre electrónico.")
     ruta = Path(destino) / nombre_archivo(datos, cliente)
+    original = buscar_pdf_original(datos)
+    if original:
+        try:
+            verificar_pdf_original(original, datos)
+        except PdfReadError as error:
+            raise ValueError(f"No pude leer el PDF original del folio {folio}: {error}") from error
+        copyfile(original, ruta)
+        return ruta, original
     dte_impreso.escribir_pdf(datos, ruta)
     problemas = dte_impreso.verificar_pdf(datos, ruta)
     if problemas:
@@ -126,9 +171,12 @@ def main():
     print(f"{len(objetivo)} documento(s) · destino {destino}\n")
     if args.simular:
         for folio, cliente in objetivo:
-            _, origen = buscar_xml(folio)
-            print(f"  {folio}  {cliente or ''}  "
-                  f"{'XML en ' + origen.name if origen else 'SIN XML LOCAL'}")
+            doc, origen = buscar_xml(folio)
+            original = buscar_pdf_original(dte_impreso.parsear(doc)) if doc else None
+            fuente = f"XML en {origen.name}" if origen else "SIN XML LOCAL"
+            if original:
+                fuente = f"PDF SII en {original.name}"
+            print(f"  {folio}  {cliente or ''}  {fuente}")
         return 0
 
     destino.mkdir(parents=True, exist_ok=True)
