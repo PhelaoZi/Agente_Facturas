@@ -59,9 +59,13 @@ def main():
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--simular", action="store_true", help="solo mostrar")
     p.add_argument("--auto", action="store_true", help="aplicar sin preguntar")
+    p.add_argument("--confirmar", default="",
+                   help="ids de gasto de la lista 'los confirmas tú', separados "
+                        "por coma (ej: --confirmar 36,37)")
     p.add_argument("--dias", type=int, default=cg.DIAS_HISTORIA,
                    help="cuántos días de cargos mirar hacia atrás")
     args = p.parse_args()
+    confirmados = {int(x) for x in args.confirmar.replace(" ", "").split(",") if x}
 
     hoy = date.today()
     with closing(get_conn()) as conn:
@@ -95,22 +99,33 @@ def main():
             return 0
 
         print(f"\n  Cargos que no son cuentas por pagar: {len(sin_calce)}")
+
+        # Lo que calza por monto se aplica SOLO si alguien nombra ese gasto, y
+        # solo si el programa lo propuso en esta misma corrida: así --confirmar
+        # no sirve para marcar pagado cualquier gasto a mano.
+        aceptados = [f for f in revisar if f["gasto"]["id"] in confirmados]
+        ignorados = confirmados - {f["gasto"]["id"] for f in aceptados}
+        if ignorados:
+            print(f"\n  No propuse nada para los gastos {sorted(ignorados)}: "
+                  "no se tocan.")
+        por_aplicar = calces + aceptados
+
         if args.simular:
             print("\n[SIMULACIÓN] No se escribió nada. Quita --simular para aplicar.")
             return 0
-        if not calces:
-            print("\n  Nada que aplicar solo: todo lo de arriba necesita que lo")
-            print("  confirmes tú, desde el chat o marcando el gasto a mano.")
+        if not por_aplicar:
+            print("\n  Nada que aplicar. Lo de arriba espera que lo confirmes:")
+            print("  python scripts/conciliar_gastos.py --confirmar "
+                  + ",".join(str(f["gasto"]["id"]) for f in revisar[:3]))
             return 0
-        # Solo se aplican los de RUT guardado. Lo que calza por monto queda
-        # siempre para una persona: ahí es donde se inventan los pagos.
-        if not args.auto and not confirmar(len(calces)):
+        if not args.auto and not confirmar(len(por_aplicar)):
             return 0
         with conn, conn.cursor() as cur:
-            hechos = cg.aplicar(cur, calces)
+            hechos = cg.aplicar(cur, por_aplicar)
         print(f"\n  Gastos marcados como pagados: {hechos}")
-        if revisar:
-            print(f"  Quedaron {len(revisar)} esperando que los confirmes.")
+        quedan = len(revisar) - len(aceptados)
+        if quedan:
+            print(f"  Quedaron {quedan} esperando que los confirmes.")
     return 0
 
 
