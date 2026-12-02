@@ -2,7 +2,7 @@
 rut: 77352780-6
 razon_social: "SOC COMERCIAL EBANO LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-02
 ---
 
 # SOC COMERCIAL EBANO LIMITADA
@@ -11,21 +11,21 @@ ultima_actualizacion: 2026-11-29
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $7.873.598 |
-| Facturas emitidas | 50 |
-| Facturas pendientes | 1 ($188.750) |
+| Total vendido | $8.153.559 |
+| Facturas emitidas | 51 |
+| Facturas pendientes | 2 ($468.711) |
 | Promedio días de pago | 10 |
 | Último pago | 2026-11-25 |
 
 ## Estado de cuenta
 
-- 1 factura(s) pendiente(s) por $188.750
+- 2 factura(s) pendiente(s) por $468.711
 - Último pago registrado: 2026-11-25
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-24**
-- Frecuencia de compra: ~1 factura cada **21 días**
+- Frecuencia de compra: ~1 factura cada **20 días**
 - Comportamiento de pago: **rápido** (10 días promedio)
 - Producto principal: **Scotch Ale**
 
@@ -41,10 +41,13 @@ Clientes que también compran **Scotch Ale**:
 
 ## Inconsistencias
 
-- Producto principal histórico = **Scotch Ale**, pero en las últimas 3 facturas predomina **Cream Ale**. Posible cambio de patrón de compra.
+- Ninguna detectada
 
 ## Notas del agente
 
+- 2026-12-02: ⚠️ 1 factura(s) vencida(s) (>30 días): #4776 por $188.750.
+- 2026-12-02: 📄 1 factura(s) nueva(s) desde 2026-11-29.
+- 2026-12-02: 📈 Deuda pendiente aumentó en $279.961.
 - 2026-11-29: ⚠️ 1 factura(s) vencida(s) (>30 días): #4776 por $188.750.
 - 2026-11-29: 📄 6 factura(s) nueva(s) desde 2026-08-16.
 - 2026-08-16: ⚠️ 1 factura(s) vencida(s) (>30 días): #4730 por $188.750.

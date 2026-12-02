@@ -1,6 +1,6 @@
 # Clientes inactivos (>60 días sin compra)
 
-Actualizado: 2026-11-29 | 41 clientes inactivos
+Actualizado: 2026-12-02 | 42 clientes inactivos
 
 | Cliente | RUT | Última factura |
 | --- | --- | --- |
@@ -45,3 +45,4 @@ Actualizado: 2026-11-29 | 41 clientes inactivos
 | [[GASTRONOMICA FELIPE IGNACIO TAPIA FUENZALIDA E.I.R.L.]] | 77842593-9 | 2026-08-27 |
 | [[INVERSIONES FDL SPA]] | 76990452-2 | 2026-09-10 |
 | [[VENTA DE ALCOHOLES PATRICIO ALFONSO CUBILLOS GARCIA E.I.R.L.]] | 78448745-8 | 2026-09-14 |
+| [[BROTHERWOOD LA TIENDA SPA]] | 77245148-2 | 2026-09-30 |

@@ -2,7 +2,7 @@
 rut: 77290617-K
 razon_social: "ESPACIOS GASTRONOMICOS OCULTO SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-02
 ---
 
 # ESPACIOS GASTRONOMICOS OCULTO SPA
@@ -11,21 +11,21 @@ ultima_actualizacion: 2026-11-29
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $3.719.809 |
-| Facturas emitidas | 35 |
-| Facturas pendientes | 1 ($69.990) |
+| Total vendido | $3.813.857 |
+| Facturas emitidas | 36 |
+| Facturas pendientes | 2 ($164.038) |
 | Promedio días de pago | 14 |
 | Último pago | 2026-11-23 |
 
 ## Estado de cuenta
 
-- 1 factura(s) pendiente(s) por $69.990
+- 2 factura(s) pendiente(s) por $164.038
 - Último pago registrado: 2026-11-23
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-06-05**
-- Frecuencia de compra: ~1 factura cada **26 días**
+- Frecuencia de compra: ~1 factura cada **25 días**
 - Comportamiento de pago: **rápido** (14 días promedio)
 - Producto principal: **Scotch Ale**
 
@@ -45,6 +45,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-02: 📄 1 factura(s) nueva(s) desde 2026-11-29.
 - 2026-11-29: 📄 3 factura(s) nueva(s) desde 2026-08-16.
 - 2026-08-16: ⚠️ 2 factura(s) vencida(s) (>30 días): #4697, #4709 por $139.980.
 - 2026-08-16: 📄 1 factura(s) nueva(s) desde 2026-08-11.

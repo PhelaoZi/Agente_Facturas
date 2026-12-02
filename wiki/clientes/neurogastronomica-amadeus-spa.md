@@ -2,7 +2,7 @@
 rut: 77166721-K
 razon_social: "NEUROGASTRONOMICA AMADEUS SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-02
 ---
 
 # NEUROGASTRONOMICA AMADEUS SPA
@@ -11,22 +11,22 @@ ultima_actualizacion: 2026-11-29
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $2.474.205 |
-| Facturas emitidas | 33 |
-| Facturas pendientes | 1 ($69.990) |
-| Promedio días de pago | 40 |
+| Total vendido | $2.568.253 |
+| Facturas emitidas | 34 |
+| Facturas pendientes | 2 ($164.038) |
+| Promedio días de pago | 38 |
 | Último pago | 2026-10-22 |
 
 ## Estado de cuenta
 
-- 1 factura(s) pendiente(s) por $69.990
+- 2 factura(s) pendiente(s) por $164.038
 - Último pago registrado: 2026-10-22
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-03**
-- Frecuencia de compra: ~1 factura cada **32 días**
-- Comportamiento de pago: **normal** (40 días promedio)
+- Frecuencia de compra: ~1 factura cada **31 días**
+- Comportamiento de pago: **normal** (38 días promedio)
 - Producto principal: **Scotch Ale**
 
 ## Relacionados
@@ -41,10 +41,12 @@ Clientes que también compran **Scotch Ale**:
 
 ## Inconsistencias
 
-- Producto principal histórico = **Scotch Ale**, pero en las últimas 3 facturas predomina **Stout Café**. Posible cambio de patrón de compra.
+- Ninguna detectada
 
 ## Notas del agente
 
+- 2026-12-02: ⚠️ 1 factura(s) vencida(s) (>30 días): #4824 por $69.990.
+- 2026-12-02: 📄 1 factura(s) nueva(s) desde 2026-11-29.
 - 2026-11-29: ⚠️ 1 factura(s) vencida(s) (>30 días): #4824 por $69.990.
 - 2026-11-29: 📄 1 factura(s) nueva(s) desde 2026-08-11.
 - 2026-08-11: ⚠️ 2 factura(s) vencida(s) (>30 días): #4713, #4719 por $186.375.
