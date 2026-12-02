@@ -60,10 +60,19 @@ def normalizar_rut(rut_raw):
     """
     Normaliza un RUT al formato '12345678-9' o '12345678-K'.
     El banco exporta RUTs como '77126823-4' o '771268234' o '77126823K'.
+
+    Cuando la planilla trae filas de pie, pandas lee la columna como float y el
+    RUT llega '767142234.0'. Quitarle el punto a secas daba '767142234-0': un
+    RUT inexistente con el digito verificador corrido un lugar. Paso el
+    2026-12-02 con Le Bistrot y el abono no calzo con ninguna de sus facturas,
+    porque el conciliador busca por RUT.
     """
-    if not rut_raw:
+    if rut_raw is None or str(rut_raw).strip() == "":
         return None
-    s = str(rut_raw).strip().upper().replace(".", "")
+    s = str(rut_raw).strip().upper()
+    if s.endswith(".0"):            # artefacto de pandas, no separador de miles
+        s = s[:-2]
+    s = s.replace(".", "")
     # Si ya tiene guion, retornar tal cual (sin puntos)
     if "-" in s:
         return s
@@ -181,6 +190,21 @@ def leer_excel(ruta):
 
     # Normalizar nombres de columnas (quitar espacios, minusculas)
     df.columns = [str(c).strip().lower().replace(' ', '_') for c in df.columns]
+
+    # El portal exporta dos planillas casi identicas: "Transferencias
+    # Recibidas" trae "Banco origen" y "Transferencias Enviadas" trae "Banco
+    # destino". Las demas columnas (Rut, Nombre, Monto) se llaman igual, asi
+    # que una planilla de enviadas entraria como plata que llego: el 2026-12-02
+    # eran $238.727 de pagos a proveedores que habrian figurado como ingresos.
+    if any('banco_destino' in c for c in df.columns):
+        print(f"ERROR: {Path(ruta).name} es una planilla de transferencias "
+              "ENVIADAS (tiene 'Banco destino'). Este script solo carga las "
+              "RECIBIDAS, que traen 'Banco origen'.")
+        sys.exit(1)
+    if not any('banco_origen' in c for c in df.columns):
+        print(f"ERROR: {Path(ruta).name} no tiene la columna 'Banco origen'. "
+              "No parece una Consulta de Transferencias Recibidas del Itau.")
+        sys.exit(1)
 
     # Eliminar filas completamente vacias
     df = df.dropna(how='all').reset_index(drop=True)
