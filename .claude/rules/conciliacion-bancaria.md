@@ -119,6 +119,32 @@ caja** — el mismo promedio que ahora decide el desempate.
 Las filas anteriores al 2026-11-30 están en NULL a propósito: no sabemos cómo se
 decidieron y rellenarlas con un valor inventado sería peor que dejarlas vacías.
 
+## Los gastos: el espejo, con una regla más estricta
+
+`python scripts/conciliar_gastos.py --simular` cruza los **cargos** del banco
+con `cuentas_por_pagar` (`app/negocio/conciliacion_gastos.py`). Existe porque
+los pagos enviados no se cruzaban con nada: cada gasto se marcaba a mano, y el
+que se olvida queda inflando los pagos previstos de la sección Caja.
+
+**Calzar por monto no es prueba, y acá eso se respeta literalmente.** Solo se
+aplica solo un calce donde el gasto **ya tenía guardado el RUT** del cargo y el
+monto es idéntico. Todo lo demás se propone y lo confirma una persona. El RUT
+se va llenando con cada confirmación (`rut_proveedor`, que la migración
+`migrate_conciliar_gastos.py` agregó), así que el primer uso no automatiza nada
+y de ahí en adelante sí.
+
+La primera simulación (2026-12-02), con una ventana de 75 días y "monto exacto =
+seguro", daba por pagados con total confianza **dos gastos equivocados**: "TAG y
+Autopistas" contra una transferencia a María Soledad y "Estacionamiento furgón"
+contra un retiro del propio Christian, cada uno por pura coincidencia de monto.
+La ventana quedó en −20/+30 días y esos dos casos son tests de regresión.
+
+**El nombre no se usa nunca**, ni siquiera como pista. "Conrado Nelson Riquelme
+Gonzalez" no se parece a "Estacionamiento furgón" y era el mismo pago; dos
+proveedores de nombre parecido no son el mismo. La evidencia queda en
+`cuentas_por_pagar.movimiento_banco_id`, con un índice único: un cargo no puede
+figurar como el pago de dos gastos.
+
 ## El folio viene en el aviso del banco — y no se usa. Por qué
 
 Los avisos de transferencia que llegan al Gmail de Christian traen el folio en
