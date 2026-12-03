@@ -12,27 +12,19 @@ allowed-tools: Bash(python *)
 
 # Importar Transferencias — Zigurat ERP
 
-Importa el Excel de transferencias del Itau desde la carpeta `transferencias\` a PostgreSQL.
+Importa a PostgreSQL los Excel de transferencias recibidas del Itaú desde
+`banco-itau/recibidas/`. Si la carpeta está vacía, busca en `transferencias/`.
 
 ## Reglas
 
 - NUNCA pedir confirmacion antes de ejecutar
 - NUNCA continuar si el script falla
-- El Excel debe estar en la carpeta `transferencias\` antes de ejecutar
+- Guarda las planillas recibidas en `banco-itau/recibidas/`
 
 ## Paso 1 — Verificar que existe el Excel
 
 ```bash
-python -c "
-import glob, sys
-archivos = glob.glob('transferencias/*.xlsx')
-if not archivos:
-    print('ERROR: No hay archivos .xlsx en transferencias/')
-    print('Descarga el Excel del Itau y dejalo en la carpeta transferencias/')
-    sys.exit(1)
-else:
-    print('Archivo encontrado: ' + archivos[0])
-"
+python -c "from scripts.import_transferencias import encontrar_excels; print(*encontrar_excels(), sep='\n')"
 ```
 
 Si falla: reportar error y detener.

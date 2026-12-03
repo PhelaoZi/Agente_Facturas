@@ -12,7 +12,8 @@ Formato Excel esperado (ConsultaTransferencia.xlsx):
 Uso:
     python scripts/import_transferencias.py [ruta_al_excel]
 
-    Si no se pasa ruta, busca el .xlsx mas reciente en transferencias/
+    Sin ruta, procesa los Excel de banco-itau/recibidas/.
+    Si la carpeta está vacía, usa transferencias/ como respaldo.
 """
 
 import os
@@ -20,6 +21,8 @@ import re
 import sys
 from pathlib import Path
 from datetime import datetime
+
+RAIZ = Path(__file__).resolve().parent.parent
 
 try:
     import pandas as pd
@@ -36,7 +39,7 @@ except ImportError:
 
 
 def _load_env():
-    env_file = Path(__file__).parent.parent / ".env"
+    env_file = RAIZ / ".env"
     if env_file.exists():
         with open(env_file, encoding="utf-8") as f:
             for line in f:
@@ -150,8 +153,8 @@ def encontrar_excels(ruta_arg=None):
     """
     Retorna la LISTA de archivos a importar.
     Si se pasa argumento, usa ese unico archivo. Sino, procesa TODOS los
-    .xls/.xlsx de transferencias/ (los meses exportados del Itau), ordenados
-    por fecha. El dedup por codigo hace seguro reprocesar meses solapados.
+    .xls/.xlsx de banco-itau/recibidas/ ordenados por fecha. Si no tiene
+    Excel, conserva compatibilidad con la carpeta transferencias/.
     """
     if ruta_arg:
         p = Path(ruta_arg)
@@ -160,19 +163,16 @@ def encontrar_excels(ruta_arg=None):
             sys.exit(1)
         return [p]
 
-    carpeta = Path("transferencias")
-    if not carpeta.exists():
-        print("ERROR: No existe la carpeta transferencias/")
-        print("Crea la carpeta y deposita los Excel del Itau ahi.")
-        sys.exit(1)
-
-    archivos = sorted([*carpeta.glob("*.xlsx"), *carpeta.glob("*.xls")],
-                      key=lambda p: p.stat().st_mtime)
-    if not archivos:
-        print("ERROR: No hay archivos .xls/.xlsx en la carpeta transferencias/")
-        sys.exit(1)
-
-    return archivos
+    for carpeta in (RAIZ / "banco-itau" / "recibidas", RAIZ / "transferencias"):
+        if not carpeta.is_dir():
+            continue
+        archivos = [p for p in carpeta.iterdir()
+                    if p.is_file() and p.suffix.lower() in (".xls", ".xlsx")
+                    and not p.name.startswith("~$")]
+        if archivos:
+            return sorted(archivos, key=lambda p: (p.stat().st_mtime, p.name))
+    print("ERROR: Guarda las transferencias recibidas (.xls o .xlsx) en banco-itau/recibidas/.")
+    sys.exit(1)
 
 
 def leer_excel(ruta):

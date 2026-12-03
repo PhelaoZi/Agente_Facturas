@@ -17,6 +17,35 @@ it = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(it)
 
 
+def test_busca_recibidas_en_la_carpeta_nueva_desde_otro_directorio(tmp_path, monkeypatch):
+    raiz = tmp_path / "proyecto"
+    nueva = raiz / "banco-itau" / "recibidas"
+    antigua = raiz / "transferencias"
+    realizadas = raiz / "banco-itau" / "realizadas"
+    historicas = raiz / "banco-itau" / "historicas"
+    for carpeta in (nueva, antigua, realizadas, historicas):
+        carpeta.mkdir(parents=True)
+    recibida = nueva / "recibidas.xls"
+    for archivo in (recibida, antigua / "vieja.xls", realizadas / "pagos.xls",
+                    historicas / "cartola.xls"):
+        archivo.touch()
+    monkeypatch.chdir(tmp_path)
+    monkeypatch.setattr(it, "RAIZ", raiz, raising=False)
+
+    assert it.encontrar_excels() == [recibida]
+
+
+def test_conserva_carpeta_anterior_si_recibidas_esta_vacia(tmp_path, monkeypatch):
+    (tmp_path / "banco-itau" / "recibidas").mkdir(parents=True)
+    antigua = tmp_path / "transferencias"
+    antigua.mkdir()
+    recibida = antigua / "recibidas.xlsx"
+    recibida.touch()
+    monkeypatch.setattr(it, "RAIZ", tmp_path, raising=False)
+
+    assert it.encontrar_excels() == [recibida]
+
+
 # ─── El RUT ───────────────────────────────────────────────────────────────────
 # Pandas lee la columna como float cuando la planilla trae filas de pie. El
 # 2026-12-02 el RUT de Le Bistrot llegó '767142234.0', se guardó

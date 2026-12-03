@@ -9,6 +9,7 @@ paths:
   - "scripts/migrate_conciliacion_auditable.py"
   - "app/negocio/grupos_empresas.py"
   - "transferencias/**"
+  - "banco-itau/**"
   - "tests/test_conciliar_banco.py"
   - "tests/test_flujo_caja.py"
 ---
@@ -18,12 +19,18 @@ paths:
 Orden de los pasos (cada uno es una skill del proyecto):
 
 ```
-1. Descargar ConsultaTransferencia.xlsx del Itaú → transferencias/
+1. Descargar las transferencias recibidas del Itaú → banco-itau/recibidas/
 2. /importar-transferencias  →  movimientos_banco
 3. /conciliar-banco          →  cruza transferencias con facturas, confirmar → fecha_pago
 4. /flujo-caja               →  proyección 4 semanas (usa avg dias_pago + cuentas_por_pagar)
 5. /agregar-gasto            →  registrar gastos futuros para mejorar proyección
 ```
+
+Las transferencias realizadas se archivan en `banco-itau/realizadas/` y las
+cartolas históricas en `banco-itau/historicas/`. La carpeta completa está
+excluida de Git. Las exportaciones de transferencias se distinguen por las
+columnas «Banco origen» (recibidas) y «Banco destino» (realizadas). El
+importador usa `transferencias/` si la carpeta nueva no tiene planillas.
 
 `python scripts/conciliar_banco.py --simular` corre el análisis completo y
 muestra qué cambiaría sin escribir nada. Vale la pena antes de confirmar: el

@@ -24,6 +24,7 @@ logs/
 facturas/
 facturas-ventas/
 transferencias/
+/banco-itau/
 facturas-compras/*.xml
 Notas de Credito/*.xml
 # Respaldo de los XML originales del SII. NO es transitorio: es la evidencia
