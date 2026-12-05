@@ -54,20 +54,24 @@ CERVEZAS = {
     "stout cafe": "Stout Café",
     "sout cafe": "Stout Café",
     "sctout cafe": "Stout Café",
-    "stout cafe/ca": "Stout Café/Cacao",
-    "stout cafe/cacao": "Stout Café/Cacao",
-    "sout caf/ca": "Stout Café/Cacao",
-    "stout caf/ca": "Stout Café/Cacao",
+    # Confirmado por el productor (2026-12-05): Café/Cacao y RIS Café son la
+    # misma Stout Café; solo cambia cómo se escribió en cada factura.
+    "stout cafe/ca": "Stout Café",
+    "stout cafe/cacao": "Stout Café",
+    "sout caf/ca": "Stout Café",
+    "stout caf/ca": "Stout Café",
+    "ris cafe": "Stout Café",
+    "ris cafe/cacao": "Stout Café",
+    "ris cacao/cafe": "Stout Café",
+    "ris cafe/caco": "Stout Café",
 
-    "ris": "RIS",
-    "ris cafe": "RIS Café",
-    "ris cafe/cacao": "RIS Café/Cacao",
-    "ris cacao/cafe": "RIS Café/Cacao",
-    "ris cafe/caco": "RIS Café/Cacao",
+    # Confirmado por el productor (2026-12-05): RIS es Paint it Black.
+    "ris": "Paint it Black",
 
+    # Confirmado por el productor (2026-12-05): Hazy Black IPA es la Black IPA.
     "black ipa": "Black IPA",
     "balck ipa": "Black IPA",
-    "hazy black ipa": "Hazy Black IPA",
+    "hazy black ipa": "Black IPA",
 
     "w.c ipa": "West Coast IPA",
     "wc ipa": "West Coast IPA",
