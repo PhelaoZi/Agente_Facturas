@@ -68,6 +68,8 @@ PROVEEDORES_INSUMOS = {
 
 # RUT → (nombre legible, categoría). Sus documentos van a gastos_operativos.
 PROVEEDORES_GASTOS = {
+    "5826311-7": ("Rubén Bustamante Ferrer", "servicios"),  # servicio de enlatado
+    "79706120-4": ("Esmax Red", "combustible"),            # diésel Aramco
     "76052927-3": ("Autopista Nueva Vespucio Sur", "transporte"),
     "96945440-8": ("Autopista Central",             "transporte"),
     "76496130-7": ("Costanera Norte",               "transporte"),
