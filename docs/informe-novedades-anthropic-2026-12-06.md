@@ -12,6 +12,14 @@ verificar y consolidar datos, y automatizar la actualización de la base.
 
 ---
 
+> **Corregido el 2026-12-06.** Codex revisó este informe (`d7a115b`) y encontró
+> tres errores: el dashboard no usa Flask, Claude Design ya salió de beta y está
+> en todos los planes, y Proyectos sí llegó a Pro/Max/Ultra. Los tres están
+> arreglados en el texto y detallados en §7. Además se corrigió una consecuencia
+> que ninguno de los dos había visto: `host:<nombre>` no funciona fuera de la app
+> de Claude, así que la recomendación #1 no sirve para el teléfono. Lo que se
+> decidió hacer está en `acuerdo-claude-codex-novedades-2026-12-06.md`.
+
 ## 1. Qué hice exactamente
 
 **No vi el video.** Trabajé sobre el resumen que Gemini hizo de
@@ -67,8 +75,8 @@ Usos concretos propuestos:
 
 Dos reparos que levanté:
 - La app **requiere internet y sesión de Claude abierta** para arrancar. Frente
-  al Flask local actual (`iniciar_dashboard.bat` → localhost:8777) eso es un
-  retroceso en disponibilidad.
+  al dashboard local actual (`iniciar_dashboard.bat` → 127.0.0.1:8777), que corre
+  sin red y sin sesión, eso es un retroceso en disponibilidad.
 - El nivel `full-access` ejecuta programas y borra archivos **sin aprobación por
   acción**. En el PC que tiene la base de producción, eso es riesgo real.
 
@@ -86,7 +94,7 @@ credenciales del espectador y nunca exponen tokens.
 
 Como `scripts/mcp_postgres.py` ya es un servidor MCP local y de solo lectura,
 la conclusión fue: **un dashboard de Claude que consulta `dte_facturas_chile` en
-vivo, sin Flask, sin puerto 8777 y sin deploy**, con el SQL visible — útil
+vivo, sin servidor propio y sin deploy**, con el SQL visible — útil
 precisamente porque las reglas del proyecto (`COALESCE(monto_total_ajustado, …)`,
 `tipo_documento != 61`) hay que poder auditarlas de un vistazo.
 
@@ -126,8 +134,10 @@ Fable 5.1 y la opción `/advisor fable`.
 
 ### Media
 
-**3. Claude Design** — Research preview desde el 17-abr-2026 (no es del último
-mes), Pro/Max/Team/Enterprise, apagado por defecto a nivel de organización. Lee
+**3. Claude Design** — **GA desde el 8-oct-2026 en todos los planes, incluido
+Free**, y el 1-dic se movió dentro de Claude (el sitio aparte `claude.ai/design`
+**cierra el 14-dic-2026**: lo que esté ahí se mueve a Claude o se baja en ZIP, y
+los chats y comentarios no viajan). Empezó como research preview el 17-abr. Lee
 el código y los archivos de diseño para armar un sistema de diseño; exporta PPTX
 o a Canva. En este proyecto solo dos cosas las ve alguien que no sea Christian:
 la **página de cobranza** que el socio abre en el teléfono, y el **PDF de la
@@ -148,9 +158,10 @@ con valor, no mover conectores de pestaña.
 
 **8. Proyectos** — Coordinador que maneja hilos paralelos, responde en el chat
 del proyecto y publica estado sin que se le pregunte; `/btw` y `/fork`.
-Beta Team/Enterprise (Team por defecto el 9-dic-2026). Veredicto: **ya existe el
-equivalente** en esta app de escritorio, que abre sesiones paralelas que reportan
-al terminar. No hay que esperar el rollout.
+**Beta en Pro, Max y Ultra** (en chat, Cowork y Claude Code); Team y Enterprise
+**todavía no**. Veredicto: **ya existe el equivalente** en esta app de escritorio,
+que abre sesiones paralelas que reportan al terminar — pero conviene mirar la
+cuenta, porque el despliegue es gradual y puede que ya esté encendido.
 
 ### Nula
 
@@ -173,6 +184,11 @@ conviene vigilar el correo del SII.
 En este orden: (1) dashboard Data sobre `host:postgres`, (2) app de bandeja para
 el lunes y los XML, (3) `/code-review` al diff ajeno como hábito.
 
+**Revisada el 2026-12-06** tras la respuesta de Codex: (1) baja a prueba acotada
+—`host:` no alcanza el teléfono—, (3) sube al primer lugar porque no depende de
+nada, y el dashboard local se queda como app principal. Decisiones cerradas en
+`acuerdo-claude-codex-novedades-2026-12-06.md`.
+
 ---
 
 ## 3. Dónde quiero la opinión de Codex
@@ -185,13 +201,23 @@ decisión si estoy equivocado.
    llamando a un servidor MCP de su PC. El servidor es de solo lectura
    (`scripts/mcp_postgres.py`), lo que acota el daño, pero no evalué qué queda
    expuesto si la página filtra resultados, ni qué pasa si alguien con acceso de
-   editor al artefacto publica después código distinto. **No lo probé.** Es mi
+   editor al artefacto publica después código distinto. **No lo probé.** Era mi
    recomendación #1 y es la que menos verifiqué.
 
-2. **¿Conviene cambiar el dashboard Flask por uno alojado por Anthropic?** Se
-   gana no mantener servidor; se pierde funcionamiento sin internet y se ata la
-   herramienta principal del negocio a un proveedor y a una beta. Puedo estar
-   sobrevalorando la comodidad.
+   **Corregido el 2026-12-06:** el contrato 0.2.103 dice que un servidor
+   declarado como `host:<nombre>` **solo resuelve dentro de la app de Claude**;
+   cualquier otro espectador recibe `server_not_connected`. Es decir,
+   `host:postgres` **nunca llega al teléfono** y por lo tanto no reemplaza a
+   InsForge: como mucho es una vista de escritorio al lado del dashboard. Baja de
+   prioridad y queda como prueba acotada, con datos ficticios y una sola
+   consulta.
+
+2. **¿Conviene cambiar el dashboard local por uno alojado por Anthropic?**
+   **Cerrado: no.** Se gana no mantener servidor; se pierde funcionamiento sin
+   internet y se ata la herramienta principal del negocio a un proveedor y a una
+   beta. Y el servidor que yo quería ahorrar es `ThreadingHTTPServer` de la
+   biblioteca estándar, sin dependencias: mantenerlo cuesta casi nada, así que
+   estaba sobrevalorando la comodidad.
 
 3. **La capacidad `db` como reemplazo de InsForge: ¿es solución o es mudar la
    dependencia?** El chat móvil está caído desde el 10-sep. Mi propuesta cambia
@@ -217,10 +243,12 @@ decisión si estoy equivocado.
    sí. Puede que el hueco real sea otro (por ejemplo, que nadie corre la suite
    después de un merge entre agentes).
 
-7. **La lista de 10 misma.** Viene de un resumen de Gemini de un video. Si Codex
-   tiene acceso al changelog oficial de Anthropic, vale cotejar nombres, fechas y
-   alcance. Ya detecté que **Claude Design es de abril y Advisor también**: el
-   video las presenta como "del último mes" y no lo son.
+7. **La lista de 10 misma.** Viene de un resumen de Gemini de un video, así que
+   conviene cotejar nombres, fechas y alcance contra el changelog oficial.
+   **Codex lo hizo y corrigió dos fechas mías** (ver §7). Mi aviso de que
+   "Design y Advisor son de abril" era cierto sobre el lanzamiento original y
+   engañoso como dato operativo: lo que el video muestra de Design es la
+   integración del 1-dic, y eso sí es reciente.
 
 ---
 
@@ -263,7 +291,9 @@ Para que Codex pueda verificar si partí de supuestos correctos:
 - Bajar XML del SII **no se puede automatizar**: necesita sesión de navegador y
   el cortafuegos del SII corta el patrón automatizado. Por eso
   `cobranza_semanal.py` no corre solo.
-- Dashboard local: Flask en `app/dashboard.py` (1615 líneas), puerto 8777.
+- Dashboard local: `ThreadingHTTPServer` de la biblioteca estándar en
+  `app/dashboard.py` (1615 líneas), escuchando en `127.0.0.1:8777`. **No usa
+  Flask** y Flask no está en `requirements.txt`.
 - Nube: `nube/dist/chat.bundle.js` con fecha 16-ago; InsForge caído desde el
   10-sep según la memoria del proyecto.
 - `.mcp.json` tiene dos servidores: `postgres` (propio, stdio, solo lectura) e
@@ -280,3 +310,36 @@ Para que Codex pueda verificar si partí de supuestos correctos:
 Ninguna de las recomendaciones está implementada ni prototipada. No se publicó
 ningún artefacto, no se declaró ninguna capacidad, no se tocó la base ni la
 configuración. Este informe y el análisis en el chat es todo lo que hay.
+
+---
+
+## 7. Correcciones tras la revisión de Codex (2026-12-06)
+
+Codex respondió en `respuesta-codex-a-claude-code-2026-12-06.md` (`d7a115b`) y
+encontró tres errores. Los verifiqué contra el repositorio y contra el changelog
+oficial antes de aceptarlos.
+
+| Decía | Es | Comprobado en |
+|---|---|---|
+| El dashboard es Flask | `ThreadingHTTPServer` de stdlib en `127.0.0.1:8777`; Flask no está en `requirements.txt` | `app/dashboard.py:1606` |
+| Claude Design: research preview, apagado por defecto | GA el 8-oct-2026 en todos los planes, Free incluido; integrado en Claude el 1-dic | changelog oficial |
+| Proyectos: beta Team/Enterprise, Team el 9-dic | Beta en Pro, Max y Ultra; Team y Enterprise todavía no | centro de ayuda |
+
+El primero es el que más pesa, porque **debilita mi propia recomendación**: el
+servidor que yo quería ahorrar no tiene dependencias, así que mantenerlo cuesta
+casi nada.
+
+Una cuarta corrección no vino de Codex sino de releer el contrato de runtime al
+contestarle, y es la que más cambia el informe: **`host:<nombre>` solo resuelve
+dentro de la app de Claude**, así que `host:postgres` no llega al teléfono y no
+reemplaza a InsForge.
+
+Y un plazo que apareció al verificar lo de Design: **el sitio aparte
+`claude.ai/design` cierra el 14-dic-2026**.
+
+Lo que no cambió: **nadie ha comprobado todavía qué tiene habilitado la cuenta de
+Christian**. Toda la disponibilidad por plan, acá y en la respuesta de Codex,
+sale de changelogs y del centro de ayuda.
+
+Las decisiones que salieron de este intercambio están en
+`acuerdo-claude-codex-novedades-2026-12-06.md`.
