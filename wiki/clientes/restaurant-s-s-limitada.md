@@ -2,7 +2,7 @@
 rut: 76442128-0
 razon_social: "RESTAURANT S&S LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # RESTAURANT S&S LIMITADA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2025-08-13**
-- Frecuencia de compra: ~1 factura cada **68 días**
+- Frecuencia de compra: ~1 factura cada **69 días**
 - Comportamiento de pago: **bueno** (26 días promedio)
 - Producto principal: **West Coast IPA**
 

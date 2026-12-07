@@ -2,7 +2,7 @@
 rut: 76315087-9
 razon_social: "PRODUCTOS SIBARITAS DEL SUR SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # PRODUCTOS SIBARITAS DEL SUR SPA
@@ -44,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 1029 días sin nueva factura (última: 2024-02-12).
 - 2026-11-29: ⚠️ Cliente inactivo — 1021 días sin nueva factura (última: 2024-02-12).
 - 2026-08-11: ⚠️ Cliente inactivo — 911 días sin nueva factura (última: 2024-02-12).
 - 2026-07-07: ⚠️ Cliente inactivo — 876 días sin nueva factura (última: 2024-02-12).

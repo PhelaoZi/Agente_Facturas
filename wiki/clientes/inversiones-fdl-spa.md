@@ -2,7 +2,7 @@
 rut: 76990452-2
 razon_social: "INVERSIONES FDL SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # INVERSIONES FDL SPA
@@ -14,7 +14,7 @@ ultima_actualizacion: 2026-11-29
 | Total vendido | $544.673 |
 | Facturas emitidas | 6 |
 | Facturas pendientes | 0 ($0) |
-| Promedio días de pago | 8 |
+| Promedio días de pago | 15 |
 | Último pago | 2026-09-12 |
 
 ## Estado de cuenta
@@ -24,26 +24,27 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2025-07-23**
-- Frecuencia de compra: ~1 factura cada **82 días**
-- Comportamiento de pago: **rápido** (8 días promedio)
-- Producto principal: **Cream Ale**
+- Frecuencia de compra: ~1 factura cada **84 días**
+- Comportamiento de pago: **rápido** (15 días promedio)
+- Producto principal: **Stout Café**
 
 ## Relacionados
 
-Clientes que también compran **Cream Ale**:
+Clientes que también compran **Stout Café**:
 
-- [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
-- [[GR RESTAURANTES LIMITADA]] (76081959-K)
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
-- [[RESTAURANTE MARINA SPA]] (77126823-4)
-- [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
+- [[COMERCIAL BACO SPA]] (76407717-2)
+- [[L ART D MANGARE BENE DA NOI SPA]] (76080129-1)
+- [[VDT SPA]] (77220069-2)
+- [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
+- [[BROTHERS SPA]] (76573828-8)
 
 ## Inconsistencias
 
-- Ninguna detectada
+- Producto principal histórico = **Stout Café**, pero en las últimas 3 facturas predomina **Cream Ale**. Posible cambio de patrón de compra.
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 88 días sin nueva factura (última: 2026-09-10).
 - 2026-11-29: ⚠️ Cliente inactivo — 80 días sin nueva factura (última: 2026-09-10).
 - 2026-11-29: 📄 1 factura(s) nueva(s) desde 2026-08-11.
 - 2026-08-11: ⚠️ 1 factura(s) vencida(s) (>30 días): #4698 por $124.985.

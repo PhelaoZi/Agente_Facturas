@@ -2,7 +2,7 @@
 rut: 76568508-7
 razon_social: "PEPPERLAND BAR SPA"
 estado: incobrable
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # PEPPERLAND BAR SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-06**
-- Frecuencia de compra: ~1 factura cada **529 días**
+- Frecuencia de compra: ~1 factura cada **533 días**
 - Comportamiento de pago: **rápido** (5 días promedio)
 - Producto principal: **Scotch Ale**
 - ⚠ **Cliente marcado como incobrable**

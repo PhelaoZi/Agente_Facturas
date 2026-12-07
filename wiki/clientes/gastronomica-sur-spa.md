@@ -2,7 +2,7 @@
 rut: 76730367-K
 razon_social: "GASTRONOMICA SUR SPA."
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # GASTRONOMICA SUR SPA.
@@ -44,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 326 días sin nueva factura (última: 2026-01-15).
 - 2026-11-29: ⚠️ Cliente inactivo — 318 días sin nueva factura (última: 2026-01-15).
 - 2026-08-11: ⚠️ Cliente inactivo — 208 días sin nueva factura (última: 2026-01-15).
 - 2026-07-07: ⚠️ Cliente inactivo — 173 días sin nueva factura (última: 2026-01-15).

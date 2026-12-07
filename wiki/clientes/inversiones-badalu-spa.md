@@ -2,7 +2,7 @@
 rut: 77101813-0
 razon_social: "INVERSIONES BADALU SPA"
 estado: incobrable
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # INVERSIONES BADALU SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-03**
-- Frecuencia de compra: ~1 factura cada **265 días**
+- Frecuencia de compra: ~1 factura cada **267 días**
 - Comportamiento de pago: **lento** (46 días promedio)
 - Producto principal: **Scotch Ale**
 - ⚠ **Cliente marcado como incobrable**

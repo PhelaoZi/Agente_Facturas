@@ -2,7 +2,7 @@
 rut: 76524621-0
 razon_social: "RESTAURANT PATRICIO ALBERTO TORO GUTIERREZ E.I.R.L."
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # RESTAURANT PATRICIO ALBERTO TORO GUTIERREZ E.I.R.L.
@@ -13,13 +13,13 @@ ultima_actualizacion: 2026-11-29
 | --- | --- |
 | Total vendido | $2.158.156 |
 | Facturas emitidas | 17 |
-| Facturas pendientes | 2 ($94.048) |
+| Facturas pendientes | 1 ($94.048) |
 | Promedio días de pago | 45 |
 | Último pago | 2026-10-19 |
 
 ## Estado de cuenta
 
-- 2 factura(s) pendiente(s) por $94.048
+- 1 factura(s) pendiente(s) por $94.048
 - Último pago registrado: 2026-10-19
 
 ## Patrón de comportamiento
@@ -35,9 +35,9 @@ Clientes que también compran **Stout Café**:
 
 - [[COMERCIAL BACO SPA]] (76407717-2)
 - [[L ART D MANGARE BENE DA NOI SPA]] (76080129-1)
+- [[VDT SPA]] (77220069-2)
 - [[INVERSIONES FDL SPA]] (76990452-2)
 - [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
-- [[BROTHERS SPA]] (76573828-8)
 
 ## Inconsistencias
 

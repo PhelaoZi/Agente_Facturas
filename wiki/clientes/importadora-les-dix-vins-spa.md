@@ -2,7 +2,7 @@
 rut: 76358171-3
 razon_social: "IMPORTADORA LES DIX VINS SPA"
 estado: activo
-ultima_actualizacion: 2026-12-02
+ultima_actualizacion: 2026-12-07
 ---
 
 # IMPORTADORA LES DIX VINS SPA
@@ -25,7 +25,7 @@ ultima_actualizacion: 2026-12-02
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-31**
-- Frecuencia de compra: ~1 factura cada **259 días**
+- Frecuencia de compra: ~1 factura cada **260 días**
 - Comportamiento de pago: **normal** (34 días promedio)
 - Producto principal: **Cream Ale**
 
@@ -45,6 +45,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4830 por $139.981.
 - 2026-12-02: 📄 1 factura(s) nueva(s) desde 2026-11-29.
 - 2026-11-29: 📄 2 factura(s) nueva(s) desde 2026-08-11.
 - 2026-11-29: 📈 Deuda pendiente aumentó en $209.971.

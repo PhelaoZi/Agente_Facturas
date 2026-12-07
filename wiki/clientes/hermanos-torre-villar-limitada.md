@@ -2,7 +2,7 @@
 rut: 76079927-0
 razon_social: "HERMANOS TORRE VILLAR LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # HERMANOS TORRE VILLAR LIMITADA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2026-07-14**
-- Frecuencia de compra: ~1 factura cada **69 días**
+- Frecuencia de compra: ~1 factura cada **73 días**
 - Producto principal: **Cream Ale**
 
 ## Relacionados

@@ -2,7 +2,7 @@
 rut: 76364354-9
 razon_social: "A & C SERVICIOS GASTRONOMICOS LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-12-02
+ultima_actualizacion: 2026-12-07
 ---
 
 # A & C SERVICIOS GASTRONOMICOS LIMITADA
@@ -13,14 +13,14 @@ ultima_actualizacion: 2026-12-02
 | --- | --- |
 | Total vendido | $21.669.978 |
 | Facturas emitidas | 104 |
-| Facturas pendientes | 7 ($930.006) |
+| Facturas pendientes | 5 ($806.006) |
 | Promedio días de pago | 38 |
-| Último pago | 2026-11-27 |
+| Último pago | 2026-12-03 |
 
 ## Estado de cuenta
 
-- 7 factura(s) pendiente(s) por $930.006
-- Último pago registrado: 2026-11-27
+- 5 factura(s) pendiente(s) por $806.006
+- Último pago registrado: 2026-12-03
 
 ## Patrón de comportamiento
 
@@ -41,10 +41,11 @@ Clientes que también compran **Cream Ale**:
 
 ## Inconsistencias
 
-- Ninguna detectada
+- Producto principal histórico = **Cream Ale**, pero en las últimas 3 facturas predomina **Scotch Ale**. Posible cambio de patrón de compra.
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4827 por $186.002.
 - 2026-12-02: ⚠️ 2 factura(s) vencida(s) (>30 días): #4822, #4538 por $124.000.
 - 2026-12-02: 📄 1 factura(s) nueva(s) desde 2026-11-29.
 - 2026-11-29: ⚠️ 3 factura(s) vencida(s) (>30 días): #4822, #4538, #4805 por $434.002.

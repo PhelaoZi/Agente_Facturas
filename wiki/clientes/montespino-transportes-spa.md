@@ -2,7 +2,7 @@
 rut: 77945613-7
 razon_social: "MONTESPINO TRANSPORTES SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # MONTESPINO TRANSPORTES SPA
@@ -44,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 383 días sin nueva factura (última: 2025-11-19).
 - 2026-11-29: ⚠️ Cliente inactivo — 375 días sin nueva factura (última: 2025-11-19).
 - 2026-08-11: ⚠️ Cliente inactivo — 265 días sin nueva factura (última: 2025-11-19).
 - 2026-07-07: ⚠️ Cliente inactivo — 230 días sin nueva factura (última: 2025-11-19).

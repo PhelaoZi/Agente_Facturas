@@ -2,7 +2,7 @@
 rut: 76701686-7
 razon_social: "INVERSIONES Y SERVICIOS GASTRONOMICOS SPA"
 estado: activo
-ultima_actualizacion: 2026-12-02
+ultima_actualizacion: 2026-12-07
 ---
 
 # INVERSIONES Y SERVICIOS GASTRONOMICOS SPA
@@ -13,14 +13,14 @@ ultima_actualizacion: 2026-12-02
 | --- | --- |
 | Total vendido | $16.092.143 |
 | Facturas emitidas | 91 |
-| Facturas pendientes | 7 ($962.052) |
+| Facturas pendientes | 5 ($838.052) |
 | Promedio días de pago | 36 |
-| Último pago | 2026-11-27 |
+| Último pago | 2026-12-03 |
 
 ## Estado de cuenta
 
-- 7 factura(s) pendiente(s) por $962.052
-- Último pago registrado: 2026-11-27
+- 5 factura(s) pendiente(s) por $838.052
+- Último pago registrado: 2026-12-03
 
 ## Patrón de comportamiento
 
@@ -41,10 +41,11 @@ Clientes que también compran **Cream Ale**:
 
 ## Inconsistencias
 
-- Ninguna detectada
+- Producto principal histórico = **Cream Ale**, pero en las últimas 3 facturas predomina **Scotch Ale**. Posible cambio de patrón de compra.
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4828 por $248.002.
 - 2026-12-02: ⚠️ 2 factura(s) vencida(s) (>30 días): #4823, #4537 por $124.000.
 - 2026-12-02: 📄 1 factura(s) nueva(s) desde 2026-11-29.
 - 2026-11-29: ⚠️ 2 factura(s) vencida(s) (>30 días): #4823, #4537 por $124.000.

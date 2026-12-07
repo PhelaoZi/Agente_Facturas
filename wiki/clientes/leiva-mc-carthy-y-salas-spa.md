@@ -2,7 +2,7 @@
 rut: 76949132-5
 razon_social: "LEIVA, MC CARTHY Y SALAS SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # LEIVA, MC CARTHY Y SALAS SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-10**
-- Frecuencia de compra: ~1 factura cada **36 días**
+- Frecuencia de compra: ~1 factura cada **37 días**
 - Comportamiento de pago: **rápido** (15 días promedio)
 - Producto principal: **Cream Ale**
 
@@ -44,6 +44,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 579 días sin nueva factura (última: 2025-05-07).
 - 2026-11-29: ⚠️ Cliente inactivo — 571 días sin nueva factura (última: 2025-05-07).
 - 2026-08-11: ⚠️ Cliente inactivo — 461 días sin nueva factura (última: 2025-05-07).
 - 2026-07-07: ⚠️ Cliente inactivo — 426 días sin nueva factura (última: 2025-05-07).

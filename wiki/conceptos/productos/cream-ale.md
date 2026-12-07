@@ -1,6 +1,6 @@
 # Producto: Cream Ale
 
-Actualizado: 2026-12-02
+Actualizado: 2026-12-07
 
 ## Clientes que lo compran
 
@@ -14,5 +14,5 @@ Actualizado: 2026-12-02
 | [[VDT SPA]] | 77220069-2 | 58 |
 | [[LEIVA, MC CARTHY Y SALAS SPA]] | 76949132-5 | 51 |
 | [[HERMANOS TORRE VILLAR LIMITADA]] | 76079927-0 | 48 |
-| [[SOC COMERCIAL EBANO LIMITADA]] | 77352780-6 | 26 |
+| [[SOC COMERCIAL EBANO LIMITADA]] | 77352780-6 | 28 |
 | [[MAS PUNTO PAIS SPA]] | 77303179-7 | 24 |

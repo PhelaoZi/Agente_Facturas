@@ -2,7 +2,7 @@
 rut: 77042203-5
 razon_social: "BAR CERVECERÍA ORIGINAL SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # BAR CERVECERÍA ORIGINAL SPA
@@ -13,31 +13,31 @@ ultima_actualizacion: 2026-11-29
 | --- | --- |
 | Total vendido | $2.885.233 |
 | Facturas emitidas | 27 |
-| Facturas pendientes | 2 ($94.048) |
-| Promedio días de pago | 34 |
+| Facturas pendientes | 1 ($94.048) |
+| Promedio días de pago | 35 |
 | Último pago | 2026-11-04 |
 
 ## Estado de cuenta
 
-- 2 factura(s) pendiente(s) por $94.048
+- 1 factura(s) pendiente(s) por $94.048
 - Último pago registrado: 2026-11-04
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-24**
 - Frecuencia de compra: ~1 factura cada **39 días**
-- Comportamiento de pago: **normal** (34 días promedio)
-- Producto principal: **RIS**
+- Comportamiento de pago: **normal** (35 días promedio)
+- Producto principal: **Paint it Black**
 
 ## Relacionados
 
-Clientes que también compran **RIS**:
+Clientes que también compran **Paint it Black**:
 
 - [[INVERSIONES BARDOS SPA]] (76922048-8)
-- [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
 - [[VDT SPA]] (77220069-2)
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
+- [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
 - [[CAUR BAR SPA]] (78019027-2)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 
 ## Inconsistencias
 

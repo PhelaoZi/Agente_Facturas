@@ -2,7 +2,7 @@
 rut: 77650861-6
 razon_social: "SOCIEDAD COMERCIAL Y TURÍSTICA UBUNTU PATAGONIA SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # SOCIEDAD COMERCIAL Y TURÍSTICA UBUNTU PATAGONIA SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2025-01-28**
-- Frecuencia de compra: ~1 factura cada **223 días**
+- Frecuencia de compra: ~1 factura cada **226 días**
 - Comportamiento de pago: **bueno** (18 días promedio)
 - Producto principal: **Stout Café**
 
@@ -34,9 +34,9 @@ Clientes que también compran **Stout Café**:
 
 - [[COMERCIAL BACO SPA]] (76407717-2)
 - [[L ART D MANGARE BENE DA NOI SPA]] (76080129-1)
+- [[VDT SPA]] (77220069-2)
 - [[INVERSIONES FDL SPA]] (76990452-2)
 - [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
-- [[BROTHERS SPA]] (76573828-8)
 
 ## Inconsistencias
 
@@ -44,6 +44,7 @@ Clientes que también compran **Stout Café**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 116 días sin nueva factura (última: 2026-08-13).
 - 2026-11-29: ⚠️ Cliente inactivo — 108 días sin nueva factura (última: 2026-08-13).
 - 2026-08-16: 📄 1 factura(s) nueva(s) desde 2026-08-11.
 - 2026-08-16: 📈 Deuda pendiente aumentó en $898.351.

@@ -2,7 +2,7 @@
 rut: 76296603-4
 razon_social: "UNCLE FLETCH CHILE SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # UNCLE FLETCH CHILE SPA
@@ -44,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 432 días sin nueva factura (última: 2025-10-01).
 - 2026-11-29: ⚠️ Cliente inactivo — 424 días sin nueva factura (última: 2025-10-01).
 - 2026-08-11: ⚠️ Cliente inactivo — 314 días sin nueva factura (última: 2025-10-01).
 - 2026-07-07: ⚠️ Cliente inactivo — 279 días sin nueva factura (última: 2025-10-01).

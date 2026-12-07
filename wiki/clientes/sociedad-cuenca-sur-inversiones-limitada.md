@@ -2,7 +2,7 @@
 rut: 76145092-1
 razon_social: "SOCIEDAD CUENCA SUR INVERSIONES LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # SOCIEDAD CUENCA SUR INVERSIONES LIMITADA
@@ -44,6 +44,7 @@ Clientes que también compran **Sour Berries**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 1011 días sin nueva factura (última: 2024-03-01).
 - 2026-11-29: ⚠️ Cliente inactivo — 1003 días sin nueva factura (última: 2024-03-01).
 - 2026-08-11: ⚠️ Cliente inactivo — 893 días sin nueva factura (última: 2024-03-01).
 - 2026-07-07: ⚠️ Cliente inactivo — 858 días sin nueva factura (última: 2024-03-01).

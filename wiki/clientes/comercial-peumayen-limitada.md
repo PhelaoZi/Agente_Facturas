@@ -2,7 +2,7 @@
 rut: 76157936-3
 razon_social: "COMERCIAL PEUMAYEN LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # COMERCIAL PEUMAYEN LIMITADA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-10**
-- Frecuencia de compra: ~1 factura cada **211 días**
+- Frecuencia de compra: ~1 factura cada **212 días**
 - Comportamiento de pago: **rápido** (15 días promedio)
 - Producto principal: **Cream Ale**
 
@@ -44,6 +44,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 285 días sin nueva factura (última: 2026-02-25).
 - 2026-11-29: ⚠️ Cliente inactivo — 277 días sin nueva factura (última: 2026-02-25).
 - 2026-08-11: ⚠️ Cliente inactivo — 167 días sin nueva factura (última: 2026-02-25).
 - 2026-07-07: ⚠️ Cliente inactivo — 132 días sin nueva factura (última: 2026-02-25).

@@ -2,7 +2,7 @@
 rut: 77391728-0
 razon_social: "BEBIDA SOCIAL SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # BEBIDA SOCIAL SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-04**
-- Frecuencia de compra: ~1 factura cada **132 días**
+- Frecuencia de compra: ~1 factura cada **134 días**
 - Comportamiento de pago: **rápido** (11 días promedio)
 - Producto principal: **Sour Berries**
 
@@ -44,6 +44,7 @@ Clientes que también compran **Sour Berries**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 860 días sin nueva factura (última: 2024-07-30).
 - 2026-11-29: ⚠️ Cliente inactivo — 852 días sin nueva factura (última: 2024-07-30).
 - 2026-08-11: ⚠️ Cliente inactivo — 742 días sin nueva factura (última: 2024-07-30).
 - 2026-07-07: ⚠️ Cliente inactivo — 707 días sin nueva factura (última: 2024-07-30).

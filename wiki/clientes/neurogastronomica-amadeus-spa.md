@@ -2,7 +2,7 @@
 rut: 77166721-K
 razon_social: "NEUROGASTRONOMICA AMADEUS SPA"
 estado: activo
-ultima_actualizacion: 2026-12-02
+ultima_actualizacion: 2026-12-07
 ---
 
 # NEUROGASTRONOMICA AMADEUS SPA
@@ -45,6 +45,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4824 por $69.990.
 - 2026-12-02: ⚠️ 1 factura(s) vencida(s) (>30 días): #4824 por $69.990.
 - 2026-12-02: 📄 1 factura(s) nueva(s) desde 2026-11-29.
 - 2026-11-29: ⚠️ 1 factura(s) vencida(s) (>30 días): #4824 por $69.990.

@@ -2,7 +2,7 @@
 rut: 77127778-0
 razon_social: "THE FLOWERS BROTHERS SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # THE FLOWERS BROTHERS SPA
@@ -44,6 +44,7 @@ Clientes que también compran **Sour Berries**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 1034 días sin nueva factura (última: 2024-02-07).
 - 2026-11-29: ⚠️ Cliente inactivo — 1026 días sin nueva factura (última: 2024-02-07).
 - 2026-08-11: ⚠️ Cliente inactivo — 916 días sin nueva factura (última: 2024-02-07).
 - 2026-07-07: ⚠️ Cliente inactivo — 881 días sin nueva factura (última: 2024-02-07).

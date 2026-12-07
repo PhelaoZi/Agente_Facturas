@@ -2,7 +2,7 @@
 rut: 14330279-2
 razon_social: "GERMANIA DE LOURDES MORALES ROJAS"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # GERMANIA DE LOURDES MORALES ROJAS

@@ -2,7 +2,7 @@
 rut: 77113872-1
 razon_social: "INVERSIONES GASTRONÓMICAS CUATRO Y MEDIO LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # INVERSIONES GASTRONÓMICAS CUATRO Y MEDIO LIMITADA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2025-04-04**
-- Frecuencia de compra: ~1 factura cada **302 días**
+- Frecuencia de compra: ~1 factura cada **306 días**
 - Comportamiento de pago: **bueno** (30 días promedio)
 - Producto principal: **Scotch Ale**
 
@@ -44,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 370 días sin nueva factura (última: 2025-12-02).
 - 2026-11-29: ⚠️ Cliente inactivo — 362 días sin nueva factura (última: 2025-12-02).
 - 2026-08-11: ⚠️ Cliente inactivo — 252 días sin nueva factura (última: 2025-12-02).
 - 2026-07-07: ⚠️ Cliente inactivo — 217 días sin nueva factura (última: 2025-12-02).

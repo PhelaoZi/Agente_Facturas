@@ -2,7 +2,7 @@
 rut: 77303179-7
 razon_social: "MAS PUNTO PAIS SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # MAS PUNTO PAIS SPA
@@ -44,6 +44,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 1055 días sin nueva factura (última: 2024-01-17).
 - 2026-11-29: ⚠️ Cliente inactivo — 1047 días sin nueva factura (última: 2024-01-17).
 - 2026-08-11: ⚠️ Cliente inactivo — 937 días sin nueva factura (última: 2024-01-17).
 - 2026-07-07: ⚠️ Cliente inactivo — 902 días sin nueva factura (última: 2024-01-17).

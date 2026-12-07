@@ -2,7 +2,7 @@
 rut: 78448745-8
 razon_social: "VENTA DE ALCOHOLES PATRICIO ALFONSO CUBILLOS GARCIA E.I.R.L."
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # VENTA DE ALCOHOLES PATRICIO ALFONSO CUBILLOS GARCIA E.I.R.L.
@@ -36,4 +36,5 @@ ultima_actualizacion: 2026-11-29
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 84 días sin nueva factura (última: 2026-09-14).
 - 2026-11-29: ⚠️ Cliente inactivo — 76 días sin nueva factura (última: 2026-09-14).

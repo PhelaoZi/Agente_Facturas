@@ -2,7 +2,7 @@
 rut: 77842593-9
 razon_social: "GASTRONOMICA FELIPE IGNACIO TAPIA FUENZALIDA E.I.R.L."
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # GASTRONOMICA FELIPE IGNACIO TAPIA FUENZALIDA E.I.R.L.
@@ -44,4 +44,5 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 102 días sin nueva factura (última: 2026-08-27).
 - 2026-11-29: ⚠️ Cliente inactivo — 94 días sin nueva factura (última: 2026-08-27).

@@ -2,7 +2,7 @@
 rut: 77568635-9
 razon_social: "RPG ALIMENTOS SPA"
 estado: incobrable
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # RPG ALIMENTOS SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-12**
-- Frecuencia de compra: ~1 factura cada **105 días**
+- Frecuencia de compra: ~1 factura cada **106 días**
 - Comportamiento de pago: **lento** (50 días promedio)
 - Producto principal: **Cream Ale**
 - ⚠ **Cliente marcado como incobrable**

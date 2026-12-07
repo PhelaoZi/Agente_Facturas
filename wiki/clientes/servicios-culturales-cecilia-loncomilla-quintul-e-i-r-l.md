@@ -2,7 +2,7 @@
 rut: 77079288-6
 razon_social: "SERVICIOS CULTURALES CECILIA LONCOMILLA QUINTUL E.I.R.L."
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # SERVICIOS CULTURALES CECILIA LONCOMILLA QUINTUL E.I.R.L.
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2024-02-19**
-- Frecuencia de compra: ~1 factura cada **507 días**
+- Frecuencia de compra: ~1 factura cada **511 días**
 - Comportamiento de pago: **bueno** (30 días promedio)
 - Producto principal: **Cream Ale**
 
@@ -44,6 +44,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 935 días sin nueva factura (última: 2024-05-16).
 - 2026-11-29: ⚠️ Cliente inactivo — 927 días sin nueva factura (última: 2024-05-16).
 - 2026-08-11: ⚠️ Cliente inactivo — 817 días sin nueva factura (última: 2024-05-16).
 - 2026-07-07: ⚠️ Cliente inactivo — 782 días sin nueva factura (última: 2024-05-16).

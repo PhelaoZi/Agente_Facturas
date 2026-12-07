@@ -2,7 +2,7 @@
 rut: 76573828-8
 razon_social: "BROTHERS SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # BROTHERS SPA
@@ -13,20 +13,19 @@ ultima_actualizacion: 2026-11-29
 | --- | --- |
 | Total vendido | $1.649.550 |
 | Facturas emitidas | 13 |
-| Facturas pendientes | 1 ($188.750) |
-| Promedio días de pago | 43 |
-| Último pago | 2026-10-02 |
+| Facturas pendientes | 0 ($0) |
+| Promedio días de pago | 41 |
+| Último pago | 2026-12-03 |
 
 ## Estado de cuenta
 
-- 1 factura(s) pendiente(s) por $188.750
-- Último pago registrado: 2026-10-02
+- Sin facturas pendientes de pago
 
 ## Patrón de comportamiento
 
 - Cliente desde **2025-01-22**
-- Frecuencia de compra: ~1 factura cada **52 días**
-- Comportamiento de pago: **normal** (43 días promedio)
+- Frecuencia de compra: ~1 factura cada **53 días**
+- Comportamiento de pago: **normal** (41 días promedio)
 - Producto principal: **Stout Café**
 
 ## Relacionados
@@ -35,9 +34,9 @@ Clientes que también compran **Stout Café**:
 
 - [[COMERCIAL BACO SPA]] (76407717-2)
 - [[L ART D MANGARE BENE DA NOI SPA]] (76080129-1)
+- [[VDT SPA]] (77220069-2)
 - [[INVERSIONES FDL SPA]] (76990452-2)
 - [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
-- [[VDT SPA]] (77220069-2)
 
 ## Inconsistencias
 

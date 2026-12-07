@@ -2,7 +2,7 @@
 rut: 77227749-0
 razon_social: "NUEVA CONSENTIDO SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # NUEVA CONSENTIDO SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2025-06-18**
-- Frecuencia de compra: ~1 factura cada **264 días**
+- Frecuencia de compra: ~1 factura cada **268 días**
 - Comportamiento de pago: **bueno** (16 días promedio)
 - Producto principal: **Scotch Ale**
 
@@ -44,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 533 días sin nueva factura (última: 2025-06-22).
 - 2026-11-29: ⚠️ Cliente inactivo — 525 días sin nueva factura (última: 2025-06-22).
 - 2026-08-11: ⚠️ Cliente inactivo — 415 días sin nueva factura (última: 2025-06-22).
 - 2026-07-07: ⚠️ Cliente inactivo — 380 días sin nueva factura (última: 2025-06-22).

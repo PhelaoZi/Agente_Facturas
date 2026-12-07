@@ -2,7 +2,7 @@
 rut: 77594422-6
 razon_social: "SOCIEDAD GASTRONOMICA BARVEDA LIMITADA"
 estado: incobrable
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # SOCIEDAD GASTRONOMICA BARVEDA LIMITADA
@@ -25,7 +25,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2024-07-30**
-- Frecuencia de compra: ~1 factura cada **47 días**
+- Frecuencia de compra: ~1 factura cada **48 días**
 - Comportamiento de pago: **normal** (36 días promedio)
 - Producto principal: **Cream Ale**
 - ⚠ **Cliente marcado como incobrable**
@@ -46,6 +46,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ 4 factura(s) vencida(s) (>30 días): #4268, #4285, #4292, #4304 por $509.722.
 - 2026-11-29: ⚠️ 4 factura(s) vencida(s) (>30 días): #4268, #4285, #4292, #4304 por $509.722.
 - 2026-08-11: ⚠️ 4 factura(s) vencida(s) (>30 días): #4268, #4285, #4292, #4304 por $509.722.
 - 2026-07-07: ⚠️ 4 factura(s) vencida(s) (>30 días): #4268, #4285, #4292, #4304 por $509.722.

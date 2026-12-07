@@ -2,7 +2,7 @@
 rut: 76231880-6
 razon_social: "RESTOBAR RUBIK LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # RESTOBAR RUBIK LIMITADA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-03**
-- Frecuencia de compra: ~1 factura cada **42 días**
+- Frecuencia de compra: ~1 factura cada **43 días**
 - Comportamiento de pago: **rápido** (6 días promedio)
 - Producto principal: **Scotch Ale**
 

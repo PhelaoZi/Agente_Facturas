@@ -2,7 +2,7 @@
 rut: 77245148-2
 razon_social: "BROTHERWOOD LA TIENDA SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # BROTHERWOOD LA TIENDA SPA
@@ -13,20 +13,19 @@ ultima_actualizacion: 2026-11-29
 | --- | --- |
 | Total vendido | $1.908.218 |
 | Facturas emitidas | 18 |
-| Facturas pendientes | 1 ($69.990) |
-| Promedio días de pago | 52 |
-| Último pago | 2026-10-06 |
+| Facturas pendientes | 0 ($0) |
+| Promedio días de pago | 53 |
+| Último pago | 2026-12-03 |
 
 ## Estado de cuenta
 
-- 1 factura(s) pendiente(s) por $69.990
-- Último pago registrado: 2026-10-06
+- Sin facturas pendientes de pago
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-03**
 - Frecuencia de compra: ~1 factura cada **59 días**
-- Comportamiento de pago: **lento** (52 días promedio)
+- Comportamiento de pago: **lento** (53 días promedio)
 - Producto principal: **Scotch Ale**
 
 ## Relacionados
@@ -45,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 68 días sin nueva factura (última: 2026-09-30).
 - 2026-11-29: ⚠️ 1 factura(s) vencida(s) (>30 días): #4794 por $69.990.
 - 2026-11-29: 📄 2 factura(s) nueva(s) desde 2026-08-16.
 - 2026-08-16: 📄 1 factura(s) nueva(s) desde 2026-08-11.

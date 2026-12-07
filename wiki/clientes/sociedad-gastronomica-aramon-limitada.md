@@ -2,7 +2,7 @@
 rut: 76261485-5
 razon_social: "SOCIEDAD GASTRONÓMICA ARAMON LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # SOCIEDAD GASTRONÓMICA ARAMON LIMITADA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2025-07-02**
-- Frecuencia de compra: ~1 factura cada **258 días**
+- Frecuencia de compra: ~1 factura cada **262 días**
 - Comportamiento de pago: **rápido** (13 días promedio)
 - Producto principal: **Scotch Ale**
 
@@ -44,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 425 días sin nueva factura (última: 2025-10-08).
 - 2026-11-29: ⚠️ Cliente inactivo — 417 días sin nueva factura (última: 2025-10-08).
 - 2026-08-11: ⚠️ Cliente inactivo — 307 días sin nueva factura (última: 2025-10-08).
 - 2026-07-07: ⚠️ Cliente inactivo — 272 días sin nueva factura (última: 2025-10-08).

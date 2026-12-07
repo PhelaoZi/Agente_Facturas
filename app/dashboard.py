@@ -127,6 +127,22 @@ def money(cols, base):
 NOT_NC = "v.tipo_documento::text <> '61'"
 
 
+def con_saldo(cols):
+    """Filtro de cobranza: la factura todavia debe plata.
+
+    Una factura anulada por nota de credito queda en cero y su `fecha_pago`
+    sigue en NULL — correctamente, porque nunca se pago: se anulo. Pero NO es
+    cobrable, y sin este filtro se colaba en el panel de Cobranza: inflaba el
+    conteo de facturas (48 en vez de 33), metia clientes que no deben nada
+    (Baco, Primos, Caur Bar) y, lo peor, envejecia a los que si deben, porque
+    MAX(CURRENT_DATE - fecha) agarraba la anulada: VDT aparecia con 489 dias de
+    atraso cuando su factura mas vieja con saldo lleva 40.
+
+    Es el mismo filtro que ya usan cobranza_semanal._leer y el brief diario.
+    """
+    return money(cols, "monto_total") + " > 0"
+
+
 # --------------------------------------------------------------------------- #
 # Bloques de datos (cada uno tolera fallos por su cuenta)
 # --------------------------------------------------------------------------- #
@@ -163,7 +179,7 @@ def q_resumen(cur, cols, objs):
                    COUNT(*) FILTER (WHERE (CURRENT_DATE - v.fecha) > 30) AS vencido_n
             FROM ventas v
             LEFT JOIN clientes c ON c.rut_cliente = v.rut_cliente
-            WHERE {NOT_NC} AND v.fecha_pago IS NULL
+            WHERE {NOT_NC} AND v.fecha_pago IS NULL AND {con_saldo(cols)}
               AND COALESCE(c.estado, '') <> 'incobrable'
         """)
         out.update(cur.fetchone())
@@ -173,7 +189,8 @@ def q_resumen(cur, cols, objs):
                    COUNT(*) AS incobrable_n
             FROM ventas v
             JOIN clientes c ON c.rut_cliente = v.rut_cliente
-            WHERE {NOT_NC} AND v.fecha_pago IS NULL AND c.estado = 'incobrable'
+            WHERE {NOT_NC} AND v.fecha_pago IS NULL AND {con_saldo(cols)}
+              AND c.estado = 'incobrable'
         """)
         out.update(cur.fetchone())
     else:
@@ -308,7 +325,7 @@ def q_morosos(cur, cols, limit=15):
                MAX(CURRENT_DATE - v.fecha) AS dias_max
         FROM ventas v
         JOIN clientes c ON c.rut_cliente = v.rut_cliente
-        WHERE {NOT_NC} AND v.fecha_pago IS NULL
+        WHERE {NOT_NC} AND v.fecha_pago IS NULL AND {con_saldo(cols)}
           AND (CURRENT_DATE - v.fecha) > 30
           AND COALESCE(c.estado, '') <> 'incobrable'
         GROUP BY v.rut_cliente, c.razon_social
@@ -357,7 +374,7 @@ def q_por_cobrar(cur, cols, limit=40):
                (CURRENT_DATE - v.fecha) AS dias
         FROM ventas v
         LEFT JOIN clientes c ON c.rut_cliente = v.rut_cliente
-        WHERE {NOT_NC} AND v.fecha_pago IS NULL
+        WHERE {NOT_NC} AND v.fecha_pago IS NULL AND {con_saldo(cols)}
           AND COALESCE(c.estado, '') <> 'incobrable'
         ORDER BY v.fecha ASC
         LIMIT %s
@@ -704,6 +721,9 @@ def q_cobranza(cur, cols, objs):
                       if c in ccols), None)
     sel_email = f"c.{email_col} AS email" if email_col else "NULL AS email"
     sel_estado = "c.estado" if "estado" in ccols else "NULL AS estado"
+    # Un incobrable esta castigado: no va en "Cobrar hoy". Sigue visible en su
+    # propio KPI, que sale de otra consulta.
+    sel_estado_filtro = "c.estado" if "estado" in ccols else "NULL"
     group = ["c.razon_social", "v.rut_cliente"]
     if email_col:
         group.append(f"c.{email_col}")
@@ -715,7 +735,8 @@ def q_cobranza(cur, cols, objs):
                MAX(CURRENT_DATE - v.fecha) AS dias_max,
                array_agg(v.folio ORDER BY v.fecha) AS folios
         FROM ventas v JOIN clientes c ON c.rut_cliente = v.rut_cliente
-        WHERE {NOT_NC} AND v.fecha_pago IS NULL
+        WHERE {NOT_NC} AND v.fecha_pago IS NULL AND {con_saldo(cols)}
+          AND COALESCE({sel_estado_filtro}, '') <> 'incobrable'
         GROUP BY {", ".join(group)}
     """)
     pendientes = cur.fetchall()

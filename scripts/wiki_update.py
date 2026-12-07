@@ -272,7 +272,8 @@ def obtener_datos_cliente(cur, rut):
     # 3. Facturas pendientes (sin fecha_pago)
     cur.execute(
         "SELECT COUNT(*), COALESCE(SUM(COALESCE(monto_total_ajustado, monto_total)), 0) "
-        "FROM ventas WHERE rut_cliente = %s AND tipo_documento != '61' AND fecha_pago IS NULL",
+        "FROM ventas WHERE rut_cliente = %s AND tipo_documento != '61' AND fecha_pago IS NULL "
+        "  AND COALESCE(monto_total_ajustado, monto_total) > 0",
         (rut,)
     )
     facturas_pendientes, deuda_pendiente = cur.fetchone()
@@ -435,6 +436,7 @@ def detectar_eventos(cur, datos):
         "FROM ventas "
         "WHERE rut_cliente = %s AND tipo_documento != '61' "
         "  AND fecha_pago IS NULL "
+        "  AND COALESCE(monto_total_ajustado, monto_total) > 0"
         "  AND fecha < CURRENT_DATE - INTERVAL '30 days'",
         (rut,)
     )
@@ -812,6 +814,7 @@ def actualizar_index(cur):
     cur.execute(
         "SELECT c.razon_social, c.rut_cliente, c.estado, "
         "  COALESCE(SUM(CASE WHEN v.tipo_documento != '61' AND v.fecha_pago IS NULL "
+        "    AND COALESCE(v.monto_total_ajustado, v.monto_total) > 0 "
         "    THEN COALESCE(v.monto_total_ajustado, v.monto_total) ELSE 0 END), 0) AS deuda "
         "FROM clientes c "
         "LEFT JOIN ventas v ON v.rut_cliente = c.rut_cliente "
@@ -934,6 +937,7 @@ def actualizar_conceptos(cur):
         "  SUM(COALESCE(v.monto_total_ajustado, v.monto_total)) AS deuda "
         "FROM ventas v JOIN clientes c ON c.rut_cliente = v.rut_cliente "
         "WHERE v.tipo_documento != '61' AND v.fecha_pago IS NULL "
+        "  AND COALESCE(v.monto_total_ajustado, v.monto_total) > 0"
         "  AND v.fecha < CURRENT_DATE - INTERVAL '30 days' "
         "GROUP BY v.rut_cliente, c.razon_social "
         "ORDER BY deuda DESC"
