@@ -99,3 +99,55 @@ def test_deuda_cliente_suma_y_estructura():
     assert r["n_facturas"] == 2
     assert r["total"] == 100000.0
     assert r["facturas"][0]["folio"] == 4640
+
+
+# ─── margenes_por_formato ─────────────────────────────────────────────────────
+#
+# No consulta SQL propio: reutiliza app.negocio.costos.margenes para que el
+# brief, el panel y el chat no puedan dar cifras distintas. Los tests la
+# sustituyen por una lista fija.
+
+def _parchar_margenes(monkeypatch, filas):
+    from app.negocio import costos as _costos
+    monkeypatch.setattr(_costos, "margenes", lambda cur, receta=None: filas)
+
+
+FILAS = [
+    {"cerveza": "Cream Ale", "formato": "Barril 30L acero",
+     "costo_comparable": 37982, "precio_venta": 55370, "margen": 17388, "margen_pct": 31.4},
+    {"cerveza": "Cream Ale", "formato": "Barril 30L PET",
+     "costo_comparable": 37982, "precio_venta": 55370, "margen": 17388, "margen_pct": 31.4},
+    {"cerveza": "Scotch Ale", "formato": "Barril 30L acero",
+     "costo_comparable": 40777, "precio_venta": 55370, "margen": 14593, "margen_pct": 26.4},
+    {"cerveza": "Witbier", "formato": "Lata 470ml",
+     "costo_comparable": 1445, "precio_venta": None, "margen": None, "margen_pct": None},
+]
+
+
+def test_margenes_ordena_del_mas_flaco_al_mas_gordo(monkeypatch):
+    _parchar_margenes(monkeypatch, FILAS)
+    r = data.margenes_por_formato(FakeCursor([]))
+    assert [f["margen_pct"] for f in r["filas"]] == [26.4, 31.4]
+
+
+def test_margenes_descarta_los_pet_que_duplican_la_fila(monkeypatch):
+    """El PET comparte el costo del líquido con el acero: repetirlo es ruido."""
+    _parchar_margenes(monkeypatch, FILAS)
+    r = data.margenes_por_formato(FakeCursor([]))
+    assert all("PET" not in f["formato"] for f in r["filas"])
+
+
+def test_margenes_aparta_los_sku_sin_precio(monkeypatch):
+    """Un SKU sin precio no se inventa: se reporta aparte, con su costo."""
+    _parchar_margenes(monkeypatch, FILAS)
+    r = data.margenes_por_formato(FakeCursor([]))
+    assert [f["cerveza"] for f in r["sin_precio"]] == ["Witbier"]
+    assert r["sin_precio"][0]["costo"] == 1445
+    assert all(f["margen_pct"] is not None for f in r["filas"])
+
+
+def test_margenes_respeta_el_limite(monkeypatch):
+    _parchar_margenes(monkeypatch, FILAS)
+    r = data.margenes_por_formato(FakeCursor([]), limite=1)
+    assert len(r["filas"]) == 1
+    assert r["filas"][0]["cerveza"] == "Scotch Ale"

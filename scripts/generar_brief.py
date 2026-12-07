@@ -87,6 +87,7 @@ def _recolectar(cur):
         "cobrado_reciente": data.cobrado_reciente(cur, dias=7),
         "ventas_periodo": data.ventas_periodo(cur, dias=7),
         "inactivos": data.clientes_inactivos(cur, dias=60),
+        "margenes": data.margenes_por_formato(cur),
     }
 
 

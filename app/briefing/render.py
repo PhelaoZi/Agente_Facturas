@@ -81,4 +81,36 @@ def render_markdown(brief, hoy=None):
         L.append("Ningún cliente inactivo sobre el umbral. 👍")
     L.append("")
 
+    L += _seccion_margenes(brief.get("margenes"))
+
     return "\n".join(L)
+
+
+def _seccion_margenes(margenes):
+    """Margen por formato, el más flaco primero.
+
+    Va al final porque no cambia a diario: se mueve cuando sube un insumo o
+    cuando se toca un precio. Lo que importa de un vistazo es cuál quedó
+    más apretado, no la lista completa.
+    """
+    if not margenes:
+        return []
+    filas = margenes.get("filas") or []
+    sin_precio = margenes.get("sin_precio") or []
+    if not filas and not sin_precio:
+        return []
+
+    L = ["## Margen por formato (el más flaco primero)"]
+    if filas:
+        L += ["| Formato | Costo | Precio | Margen | |",
+              "|---|---:|---:|---:|---:|"]
+        for f in filas:
+            L.append(
+                f"| {f['cerveza']} {f['formato']} | {_pesos(f['costo_comparable'])} "
+                f"| {_pesos(f['precio_venta'])} | {_pesos(f['margen'])} "
+                f"| {f['margen_pct']}% |")
+    for f in sin_precio:
+        L.append(f"- ⚠ **{f['cerveza']} {f['formato']}**: cuesta "
+                 f"{_pesos(f['costo'])} y todavía no tiene precio de venta")
+    L.append("")
+    return L
