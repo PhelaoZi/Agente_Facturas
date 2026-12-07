@@ -298,3 +298,164 @@ escribe del XML y punto.
 | Arreglar el índice de `gastos_operativos` antes de tocar NC de proveedor | Hoy una NC de proveedor se pierde en silencio |
 | Sacar de la entrega 1 la concurrencia, las versiones del cierre y el reparto por ruta | Un usuario, un `localhost`; el patrón de recálculo entero ya existe y es más barato |
 | No tocar `dte_lineas` para compras | Su índice único no tiene RUT emisor |
+
+---
+
+# Adenda del 2026-12-07 — tres cosas que investigué y una que corrijo
+
+Christian pidió mirar bien el desglose de los impuestos al combustible, y aportó
+dos datos del proceso que no están en ninguna parte del repositorio: el
+rendimiento real del fermentador y el enlatado de la Witbier. Esto cambia la
+objeción 2 (**estaba equivocada**) y le da respuesta a la objeción 1.
+
+## A. Corrijo la objeción 2: el IVA de $25.484 sí sale de los documentos
+
+**Codex tenía razón y yo estaba equivocado.** Mi error: leí los dos campos que
+guarda el importador (`monto_neto` y `monto_total`) en vez de abrir el XML.
+
+Abriendo los cuatro XML del diésel aparece el `<IVA>` declarado:
+
+| Folio | Emisor | Neto | IVA declarado | Impuesto específico | Total |
+|---|---|---:|---:|---:|---:|
+| 124150 | Río Serrano | 37.245 | 7.077 | **−4.322** | 40.000 |
+| 124781 | Río Serrano | 34.813 | 6.615 | **−1.428** | 40.000 |
+| 128003 | Río Serrano | 34.782 | 6.609 | **−1.391** | 40.000 |
+| 297738 | Comercial CL | 27.266 | 5.180 | **−2.446** | 30.000 |
+| | | **134.106** | **25.481** | **−9.587** | **150.000** |
+
+Más los $3 de IVA del peaje tipo 33 de Autopista Central: **$25.484 exactos**, el
+número de Codex al peso.
+
+Y la tarifa de Codex también es correcta: el costo es lo pagado menos el IVA
+recuperable, no el neto. Diésel $150.000 − $25.481 = $124.519. Peajes $72.223 −
+$3 = $72.220. Fondo **$196.739**, y 196.739 / 1.795,44 = **$109,58/L**.
+
+**Retiro mi $114,89/L.** Salía de restar `total − neto`, que no es el IVA.
+
+## B. Por qué `total − neto` no daba el IVA: el impuesto es negativo
+
+La respuesta está escondida en un campo de texto libre del XML. Factura 124150,
+`<DscItem>`:
+
+```
+IE Base: 108.6600 - IE Variable: -279.2562 - Impuestos Especifico Negativo -4322 CLP
+```
+
+Es el **MEPCO**: el impuesto específico tiene un componente base y uno variable
+que puede ser negativo, y en el diésel lleva en terreno negativo desde 2022. En
+estas cuatro facturas el impuesto específico **no es un costo, es un descuento de
+$9.587** que ya viene aplicado en el precio de surtidor:
+
+```
+37.245 (neto) + 7.077 (IVA) − 4.322 (IE negativo) = 40.000 (total)
+```
+
+Tres consecuencias prácticas:
+
+1. **El dato estructurado del XML está inservible.** `<ImptoReten><TipoImp>28`
+   trae `<MontoImp>1</MontoImp>` — un peso. El emisor no pone el monto real en el
+   campo; solo en el texto de `DscItem`. **No se puede parsear el impuesto
+   específico de forma confiable**, y no hace falta: `total − IVA` da el costo.
+2. **No hay impuesto específico que recuperar.** La franquicia del art. 7 de la
+   Ley 18.502 permite recuperarlo a las empresas afectas a IVA, pero el art. 5
+   inciso 2 **excluye el combustible usado en vehículos que transitan por vía
+   pública** — que es el caso del reparto de Zigurat. Y además, cuando el
+   componente variable es negativo, lo que corresponde declarar es un **débito**,
+   no un crédito: pedirlo sería pagar.
+3. **Lo único que se recupera es el IVA**, los $25.481. Ahí sí Zigurat está
+   afecto y el diésel de un vehículo de reparto no cae en la exclusión del art.
+   23 N°4 de la ley del IVA, que apunta a automóviles y station wagons.
+
+**Conclusión para la contadora:** la pregunta no es «¿se recupera el impuesto
+específico?» (en noviembre es negativo, no hay nada que recuperar). La pregunta
+es **«¿se está declarando el IVA de estos $150.000 como crédito fiscal?»**. Si sí,
+la tarifa es $109,58/L. Si no, es $123,77/L. **Investigado, con esto se decide.**
+
+> Fuentes: [Ley 18.502 y la exclusión de vía pública (jurisprudencia SII)](https://www.sii.cl/pagina/jurisprudencia/judicial/2012/codigo/jj2914.htm) · [Reporte tributario CET U. de Chile sobre recuperación del IEPD](https://www.cetuchile.cl/reportetributario/pdf/rt180.pdf) · [Oficio SII 1414/2026: el impuesto recuperable no es costo ni gasto](https://buscadortributario.cl/doc/oficio/1414/2026) · [Hacienda sobre el impuesto negativo del MEPCO y su declaración como débito](https://www.cndc.cl/2022/index.php/blog/148-hacienda-pondra-en-marcha-formula-de-solucion-para-deudas-por-impuesto-negativo-del-mepco)
+
+## C. El rendimiento no es un porcentaje de merma: son barriles
+
+Dato del productor (2026-12-07): **de un fermentador salen siempre 18 barriles de
+30 L = 540 L.** En una cerveza lupulada tipo IPA salen **17 barriles = 510 L**,
+porque el lúpulo absorbe cerveza.
+
+Eso resuelve la objeción 1, y al revés de lo que yo suponía: **el 0% de la
+Witbier es correcto y el 5% de las otras cinco está mal.** `litros_lote_estandar`
+ya es 540, o sea los 18 barriles; aplicarle 5% encima da 513 L, que no
+corresponde a ningún caso real. Y para una lupulada la merma no es 5% sino 5,56%
+(30/540).
+
+Impacto, con los costos que hay hoy en la base:
+
+| Cerveza | Costo del lote | $/L hoy (513 L) | $/L con 18 barriles | $/L con 17 barriles |
+|---|---:|---:|---:|---:|
+| Cream Ale | 683.682 | 1.333 | **1.266** | 1.341 |
+| Scotch Ale | 733.980 | 1.431 | **1.359** | 1.439 |
+| Stout Café/Cacao | 844.986 | 1.647 | **1.565** | 1.657 |
+| Wee Heavy Pistacho | 934.963 | 1.823 | **1.731** | 1.833 |
+| Paint it Black | 994.334 | 1.938 | **1.841** | 1.950 |
+| Witbier | 743.692 | 1.377 | 1.377 | 1.458 |
+
+Para una no lupulada el modelo actual **sobreestima el costo un 5,3%**. En un
+barril de Cream Ale son $39.990 contra $37.982 reales: **$2.008 de más por
+barril**.
+
+**El cambio de modelo:** `recetas.merma_porcentaje` se reemplaza por
+`barriles_por_lote` (18 o 17). Es el dato que el productor conoce y dice sin
+dudar; el porcentaje es una traducción que nadie verifica. Los litros envasables
+pasan a ser `barriles_por_lote × 30`.
+
+**Falta un dato que solo Christian tiene:** cuáles de las cinco cuentan 17
+barriles. Por gramos de lúpulo por lote: Paint it Black 500 g, Wee Heavy
+Pistacho 300 g, Stout Café/Cacao 300 g, Cream Ale 200 g, Scotch Ale 200 g,
+Witbier 100 g. **No lo decido yo**: el umbral es del productor.
+
+**Prueba:** dos recetas idénticas con 18 y 17 barriles, fijando el costo unitario
+esperado de cada una. Y un test que falle si alguna receta queda con
+`barriles_por_lote` fuera de (17, 18).
+
+## D. El enlatado tiene una merma grande y nadie la estaba contando
+
+Christian mandó a enlatar **un barril de 30 L de Witbier**. La factura 968 de
+Rubén Bustamante cobra **52 unidades** a $650. Él recuerda «unas 54».
+
+La lata del catálogo es de **470 cc** (`scripts/migrate_atribucion_ingreso.py:150`:
+«todas las latas de 470cc»).
+
+| | Litros envasados | Merma | Costo del líquido por lata | Con maquila |
+|---|---:|---:|---:|---:|
+| 52 latas (lo facturado) | 24,44 L | **5,56 L — 18,5%** | $797 | **$1.447** |
+| 54 latas (el recuerdo) | 25,38 L | 4,62 L — 15,4% | $768 | $1.418 |
+| Sin merma (el cálculo del plan) | 30 L | 0 | $650 | $1.300 |
+
+**El plan subestima la lata en $147, un 11,3%**, porque reparte el costo del
+barril sobre 30 L envasados cuando solo 24,44 llegaron a la lata.
+
+Dos cosas que decidir, y una es plata:
+
+1. **52 o 54.** El documento dice 52 y es lo que yo usaría: el maquilador cobra
+   por lata producida. Si de verdad salieron 54 y cobró 52, hay que saber por qué
+   —muestras, control de calidad, latas malas— porque la diferencia es $29 por
+   lata. **Mirar la factura en papel y contar el stock zanja esto.**
+2. **Si una merma de 18,5% es normal.** Es alta incluso para una línea móvil. Si
+   es lo esperable, entra al modelo como parámetro del formato lata. Si fue mala
+   suerte de la primera vez, entra como pérdida del lote y no se propaga a los
+   costos futuros. **Esto lo sabe el maquilador, no la base de datos.**
+
+Y una consecuencia para el modelo que esto deja clara: **la merma de envasado no
+es un atributo de la receta, es de cada salida.** El mismo lote de Witbier dio 17
+barriles sin merma de envasado y un barril que perdió 18,5% al enlatarse. Eso va
+en `lote_salidas`, con sus litros entrados y sus unidades salidas, no en
+`recetas`.
+
+## Qué cambia en las recomendaciones
+
+| Antes | Ahora |
+|---|---|
+| Tarifa de transporte $114,89/L | **$109,58/L** (la de Codex). La duda real es si se declara el IVA |
+| «La merma de la Witbier puede estar mal» | **La Witbier está bien; las otras cinco están mal.** Cambiar el modelo a barriles |
+| Lata de Witbier $1.300 | **$1.447** con 52 latas, y la merma de envasado va en la salida, no en la receta |
+
+Lo que no cambia: el 70% de la Witbier sigue sin documento, el importador sigue
+perdiendo `MntExe` y el detalle de línea, y el índice de `gastos_operativos`
+sigue sin `tipo_documento`.
