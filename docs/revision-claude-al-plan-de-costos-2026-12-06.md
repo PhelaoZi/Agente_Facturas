@@ -460,10 +460,14 @@ Dos cosas que decidir, y una es plata:
    costos futuros. **Esto lo sabe el maquilador, no la base de datos.**
 
 Y una consecuencia para el modelo que esto deja clara: **la merma de envasado no
-es un atributo de la receta, es de cada salida.** El mismo lote de Witbier dio 17
-barriles sin merma de envasado y un barril que perdió 18,5% al enlatarse. Eso va
-en `lote_salidas`, con sus litros entrados y sus unidades salidas, no en
-`recetas`.
+es un atributo de la receta, es de cada salida.** El lote de Witbier dio sus 18
+barriles —como toda cerveza que no sea IPA—; 17 salieron como barril y uno se
+enlató, y ese perdió 18,5%. Eso va en `lote_salidas`, con sus litros entrados y
+sus unidades salidas, no en `recetas`.
+
+**Confirmado por Christian el 2026-12-07: son 52 latas, las de la factura 968.**
+Cargado como estándar del formato en `sku.unidades_por_barril`
+(`scripts/migrate_sku_lata.py`), a falta todavía de la tabla `lote_salidas`.
 
 ## Qué cambia en las recomendaciones
 
