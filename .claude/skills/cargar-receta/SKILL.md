@@ -31,7 +31,8 @@ Pedir o inferir del mensaje:
 - Lista de insumos con cantidad cada uno
 - (Opcional) costo_mano_obra_lote (default 300000)
 - (Opcional) costo_servicios_lote (default 185000)
-- (Opcional) merma_porcentaje (default 5.0)
+- (Opcional) barriles_por_lote (default 18; **17 si es una IPA**, porque el
+  dry-hopping absorbe cerveza)
 
 ## Paso 2 — Validar que insumos existen
 
@@ -55,7 +56,7 @@ ya existe en el repo y está en `.gitignore` para los temporales). Estructura:
   "litros_lote_estandar": 540,
   "costo_mano_obra_lote": 300000,
   "costo_servicios_lote": 185000,
-  "merma_porcentaje": 5.0,
+  "barriles_por_lote": 18,
   "insumos": [
     {"nombre": "...", "cantidad": ...}
   ]

@@ -52,7 +52,7 @@ EXCEL_PATH = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "OneDrive
 LOTE_LITROS     = 540
 COSTO_MO        = 300_000
 COSTO_SERVICIOS = 185_000
-MERMA_PCT       = 5.0
+BARRILES_POR_LOTE = 18   # 18 por fermentador; 17 si es IPA (el dry-hopping absorbe cerveza)
 
 # Normaliza nombres de receta leídos del Excel (row 0, .title())
 RECIPE_NAMES = {
@@ -178,16 +178,16 @@ def main():
                     """
                     INSERT INTO recetas
                         (nombre_cerveza, litros_lote_estandar,
-                         costo_mano_obra_lote, costo_servicios_lote, merma_porcentaje)
+                         costo_mano_obra_lote, costo_servicios_lote, barriles_por_lote)
                     VALUES (%s, %s, %s, %s, %s)
                     ON CONFLICT (nombre_cerveza) DO UPDATE SET
                         litros_lote_estandar = EXCLUDED.litros_lote_estandar,
                         costo_mano_obra_lote = EXCLUDED.costo_mano_obra_lote,
                         costo_servicios_lote = EXCLUDED.costo_servicios_lote,
-                        merma_porcentaje     = EXCLUDED.merma_porcentaje
+                        barriles_por_lote    = EXCLUDED.barriles_por_lote
                     RETURNING id
                     """,
-                    (nombre_receta, LOTE_LITROS, COSTO_MO, COSTO_SERVICIOS, MERMA_PCT)
+                    (nombre_receta, LOTE_LITROS, COSTO_MO, COSTO_SERVICIOS, BARRILES_POR_LOTE)
                 )
                 receta_id = cur.fetchone()[0]
 

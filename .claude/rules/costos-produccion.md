@@ -18,7 +18,7 @@ variables del lote.
 | Tabla | Propósito |
 |-------|-----------|
 | `maestro_insumos` | Catálogo de insumos con `categoria` (malta, lupulo, levadura, adjunto, clarificante, envase, tapa, etiqueta, caja) y `precio_neto_unitario`. `precio_fecha_dte` = fecha de la factura que fijó ese precio: `sync_compras` solo lo pisa con una factura igual o más nueva, así que reimportar una compra vieja no lo retrocede. |
-| `recetas` | Una fila por cerveza, con `costo_mano_obra_lote`, `costo_servicios_lote` y `merma_porcentaje`. |
+| `recetas` | Una fila por cerveza, con `costo_mano_obra_lote`, `costo_servicios_lote` y `barriles_por_lote`. Los litros envasables son `barriles_por_lote × 30`, no un porcentaje de merma: ver abajo. |
 | `receta_detalle` | BOM de líquido por receta. |
 | `formatos` | Catálogo plano: Botella 330ml / Barril 30L acero / Barril 30L PET. |
 | `sku` | Una fila por (receta, formato, unidades_caja). Caja 12 y caja 24 son SKUs distintos. |
@@ -42,7 +42,20 @@ y `costo_total_unitario` por cada SKU activo. **Nunca calcular costo a mano** �
 
 - Mano de obra: $300.000/lote (retiros tuyo + socio).
 - Servicios variables (agua/luz/gas): $185.000/lote.
-- Merma de envasado: 5%.
+- Rendimiento: **18 barriles de 30 L por fermentador** (540 L). Una **IPA** da
+  **17** (510 L), porque el lúpulo del dry-hopping absorbe cerveza. Confirmado
+  por el productor el 2026-12-07.
+
+  Hasta el 2026-12-07 esto era `merma_porcentaje = 5`, que daba 513 L
+  envasables — ni los 540 reales ni los 510 de una IPA. Sobreestimaba el costo
+  por litro un 5,3%: $2.008 de más en cada barril de Cream Ale. El productor
+  cuenta barriles y no sabe de porcentajes, así que el porcentaje era una
+  traducción que nadie verificaba. Lo cambió `scripts/migrate_barriles_por_lote.py`.
+
+  **La merma de envasado es de cada salida, no de la receta.** El mismo lote de
+  Witbier dio 17 barriles sin pérdida y un barril que, al enlatarse, rindió 52
+  latas de 470 cc = 24,44 L: un 18,5% perdido. Eso no es un atributo de la
+  receta y no va en `recetas`.
 
 Editables por receta.
 

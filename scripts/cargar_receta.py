@@ -12,7 +12,7 @@ Formato del JSON:
   "litros_lote_estandar": 540,
   "costo_mano_obra_lote": 300000,
   "costo_servicios_lote": 185000,
-  "merma_porcentaje": 5.0,
+  "barriles_por_lote": 17,
   "insumos": [
     {"nombre": "Malta Pale Ale", "cantidad": 110},
     {"nombre": "Lupulo Citra", "cantidad": 800}
@@ -66,9 +66,11 @@ def _validar_payload(data):
     if "litros_lote_estandar" in data and data["litros_lote_estandar"] <= 0:
         errores.append("litros_lote_estandar debe ser > 0")
 
-    merma = data.get("merma_porcentaje", 5.0)
-    if not (0 <= merma <= 30):
-        errores.append("merma_porcentaje debe estar entre 0 y 30")
+    # 18 barriles por fermentador; 17 si es IPA, porque el dry-hopping absorbe
+    # cerveza. El rango solo ataja errores de tecleo.
+    barriles = data.get("barriles_por_lote", 18)
+    if not (10 <= barriles <= 20):
+        errores.append("barriles_por_lote debe estar entre 10 y 20 (18 normal, 17 IPA)")
 
     insumos = data.get("insumos", [])
     if not insumos:
@@ -110,7 +112,7 @@ def main():
     litros_lote           = int(data["litros_lote_estandar"])
     costo_mano_obra       = float(data.get("costo_mano_obra_lote", 300000))
     costo_servicios       = float(data.get("costo_servicios_lote", 185000))
-    merma                 = float(data.get("merma_porcentaje", 5.0))
+    barriles              = int(data.get("barriles_por_lote", 18))
     insumos               = data["insumos"]
 
     try:
@@ -151,19 +153,19 @@ def main():
                     SET litros_lote_estandar = %s,
                         costo_mano_obra_lote = %s,
                         costo_servicios_lote = %s,
-                        merma_porcentaje     = %s
+                        barriles_por_lote    = %s
                     WHERE id = %s
-                """, (litros_lote, costo_mano_obra, costo_servicios, merma, receta_id))
+                """, (litros_lote, costo_mano_obra, costo_servicios, barriles, receta_id))
                 cur.execute("DELETE FROM receta_detalle WHERE receta_id = %s", (receta_id,))
                 accion = "actualizada"
             else:
                 cur.execute("""
                     INSERT INTO recetas
                         (nombre_cerveza, litros_lote_estandar,
-                         costo_mano_obra_lote, costo_servicios_lote, merma_porcentaje)
+                         costo_mano_obra_lote, costo_servicios_lote, barriles_por_lote)
                     VALUES (%s, %s, %s, %s, %s)
                     RETURNING id
-                """, (nombre_cerveza, litros_lote, costo_mano_obra, costo_servicios, merma))
+                """, (nombre_cerveza, litros_lote, costo_mano_obra, costo_servicios, barriles))
                 receta_id = cur.fetchone()[0]
                 accion = "creada"
 
@@ -186,13 +188,14 @@ def main():
         conn.close()
 
     costo_lote_total = float(costo_insumos) + costo_mano_obra + costo_servicios
-    litros_envasables = litros_lote * (1 - merma / 100)
+    litros_envasables = barriles * 30
     costo_por_litro = costo_lote_total / litros_envasables if litros_envasables > 0 else 0
 
     fmt = lambda v: "$" + "{:,.0f}".format(v).replace(",", ".")
     print(f"Receta {accion} (id={receta_id})")
     print(f"   Cerveza:           {nombre_cerveza}")
-    print(f"   Litros lote:       {litros_lote} L (envasables: {litros_envasables:.1f} L con {merma}% merma)")
+    print(f"   Litros lote:       {litros_lote} L (envasables: {litros_envasables} L "
+          f"= {barriles} barriles de 30 L)")
     print(f"   Insumos:           {len(insumos)}")
     print(f"   Costo insumos:     {fmt(float(costo_insumos))}")
     print(f"   Mano de obra:      {fmt(costo_mano_obra)}")

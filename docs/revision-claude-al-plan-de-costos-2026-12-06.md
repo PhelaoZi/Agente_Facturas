@@ -405,10 +405,27 @@ barril**.
 dudar; el porcentaje es una traducción que nadie verifica. Los litros envasables
 pasan a ser `barriles_por_lote × 30`.
 
-**Falta un dato que solo Christian tiene:** cuáles de las cinco cuentan 17
-barriles. Por gramos de lúpulo por lote: Paint it Black 500 g, Wee Heavy
-Pistacho 300 g, Stout Café/Cacao 300 g, Cream Ale 200 g, Scotch Ale 200 g,
-Witbier 100 g. **No lo decido yo**: el umbral es del productor.
+**Resuelto por el productor el 2026-12-07:** son 17 barriles **solo las IPA**;
+todo lo demás, 18. Y no es la cantidad de lúpulo lo que manda —yo había mirado
+los gramos del BOM, que es el proxy equivocado—, sino el dry-hopping, que es el
+que absorbe cerveza.
+
+Ninguna de las seis recetas cargadas es una IPA, así que **las seis quedan en
+18**:
+
+- **Paint it Black no es la Black IPA.** Es una Imperial Stout con frambuesa y
+  vainilla. Sus 500 g de Magnum son amargor de cocción, no dry-hopping. El alias
+  `"ris": "Paint it Black"` ya lo decía bien.
+- **La Black IPA se llama «In My Darkest Hours»** y no se produce desde
+  ago-2025. No tiene receta cargada; cuando se cargue va con 17. En las facturas
+  siempre se escribió «Black IPA» (47 líneas entre abr-2024 y ago-2025), nunca
+  por su nombre propio, así que el clasificador la reconoce sin tocar nada.
+
+**Implementado** en `scripts/migrate_barriles_por_lote.py`: la columna
+`merma_porcentaje` se fue, `recetas.barriles_por_lote` la reemplaza y
+`vista_costo_sku` calcula sobre `barriles_por_lote × 30`. Los costos por SKU ya
+bajaron: el barril de Cream Ale pasó de $39.990 a **$37.982** y el de Scotch Ale
+de $42.930 a **$40.777**.
 
 **Prueba:** dos recetas idénticas con 18 y 17 barriles, fijando el costo unitario
 esperado de cada una. Y un test que falle si alguna receta queda con
