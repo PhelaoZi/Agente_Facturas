@@ -60,6 +60,10 @@ y `costo_total_unitario` por cada SKU activo. **Nunca calcular costo a mano** �
   `sku.unidades_por_barril` como estándar del formato (52 latas por barril,
   confirmado por la factura 968 de Rubén Bustamante).
 
+  **Los $650 de la maquila incluyen la lata**, en una sola línea. Por eso no hay
+  compras de latas en `facturas-compras/` y no falta ninguna: cargar una lata
+  aparte contaría el envase dos veces.
+
 Editables por receta.
 
 ## Lo que NO hace esta capa

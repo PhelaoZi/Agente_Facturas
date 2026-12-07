@@ -448,16 +448,20 @@ La lata del catálogo es de **470 cc** (`scripts/migrate_atribucion_ingreso.py:1
 **El plan subestima la lata en $147, un 11,3%**, porque reparte el costo del
 barril sobre 30 L envasados cuando solo 24,44 llegaron a la lata.
 
-Dos cosas que decidir, y una es plata:
+**Resuelto por Christian el 2026-12-07:**
 
-1. **52 o 54.** El documento dice 52 y es lo que yo usaría: el maquilador cobra
-   por lata producida. Si de verdad salieron 54 y cobró 52, hay que saber por qué
-   —muestras, control de calidad, latas malas— porque la diferencia es $29 por
-   lata. **Mirar la factura en papel y contar el stock zanja esto.**
-2. **Si una merma de 18,5% es normal.** Es alta incluso para una línea móvil. Si
-   es lo esperable, entra al modelo como parámetro del formato lata. Si fue mala
-   suerte de la primera vez, entra como pérdida del lote y no se propaga a los
-   costos futuros. **Esto lo sabe el maquilador, no la base de datos.**
+1. **Son 52**, las de la factura. Queda cargado así.
+2. **Los $650 incluyen la lata.** Rubén cobra el envase junto con el trabajo en
+   una sola línea, y por eso no hay ninguna compra de latas en los XML: no falta
+   ninguna. El costo del formato está completo con ese insumo, y agregar una lata
+   aparte sería contar el envase dos veces. **Así que el $1.445 es el costo
+   final de la lata, no un piso.**
+
+Queda una sola duda, y no es de plata todavía: **si un 18,5% es la merma normal
+de esa línea** o fue mala suerte de la primera corrida. Hoy está cargada como
+estándar del formato (`sku.unidades_por_barril = 52`); si la próxima corrida
+rinde distinto, el dato pasa a ser de cada salida y no del formato. Eso lo dirá
+la segunda vez que se enlate, no la base de datos.
 
 Y una consecuencia para el modelo que esto deja clara: **la merma de envasado no
 es un atributo de la receta, es de cada salida.** El lote de Witbier dio sus 18

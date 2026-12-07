@@ -22,14 +22,13 @@ La merma del envasado no es de la receta: el MISMO lote dio sus 18 barriles
 gota. La pérdida es de la línea de enlatado. Por eso el dato va en el SKU y no
 en `recetas`.
 
-QUE NO HACE
------------
-No inventa el costo de la lata vacía. El único documento que hay es la maquila
-de $650 por lata, y **no se sabe si ese precio incluye el envase**: no hay
-ninguna compra de latas en los XML de `facturas-compras/` (los más viejos son
-de jun-2026 y el enlatado es de dic-2026). Así que el costo cargado es el
-servicio y nada más, y la lata queda **subestimada en el precio del envase**
-hasta que aparezca la factura o Rubén aclare qué cubre el servicio.
+QUE CUBREN LOS $650
+-------------------
+**El servicio incluye la lata** (confirmado por Christian el 2026-12-07). Por eso
+no hay ninguna compra de latas en los XML de `facturas-compras/` y no falta
+ninguna: Rubén cobra el envase junto con el trabajo, en una sola línea. El costo
+del formato queda completo con ese único insumo, y agregarle una lata aparte
+sería contar el envase dos veces.
 
 Cuando exista `lote_salidas` (ver docs/superpowers/plans/), la merma real de
 cada corrida va ahí y `unidades_por_barril` queda como el estándar esperado.
@@ -69,6 +68,8 @@ DB_CONFIG = {
 # Factura 968, Rubén Bustamante Ferrer, 2026-12-03: 52 unidades a $650 netos.
 LATAS_POR_BARRIL = 52
 PRECIO_ENLATADO = 650
+# El precio cubre el trabajo Y la lata: Rubén los cobra en una sola línea.
+NOMBRE_ENLATADO = "Enlatado (servicio + lata)"
 CAPACIDAD_LATA_ML = 470
 
 ESQUEMA = [
@@ -172,6 +173,13 @@ def main():
             print(f"\n  formato  Lata {CAPACIDAD_LATA_ML}ml  (id={formato_id})")
 
             # El servicio de maquila, con su precio documentado
+            # Renombre idempotente: la primera versión lo cargó como
+            # "Servicio de enlatado", que se lee como si la lata fuera aparte.
+            cur.execute("""
+                UPDATE maestro_insumos SET nombre = %s
+                WHERE nombre = 'Servicio de enlatado'
+                  AND NOT EXISTS (SELECT 1 FROM maestro_insumos m2 WHERE m2.nombre = %s)
+            """, (NOMBRE_ENLATADO, NOMBRE_ENLATADO))
             cur.execute("""
                 INSERT INTO maestro_insumos
                     (nombre, unidad, precio_neto_unitario, categoria, activo, precio_fecha_dte)
@@ -181,9 +189,9 @@ def main():
                     precio_fecha_dte     = EXCLUDED.precio_fecha_dte,
                     actualizado_el       = NOW()
                 RETURNING id
-            """, ("Servicio de enlatado", PRECIO_ENLATADO, "2026-12-03"))
+            """, (NOMBRE_ENLATADO, PRECIO_ENLATADO, "2026-12-03"))
             insumo_id = cur.fetchone()[0]
-            print(f"  insumo   Servicio de enlatado  ${PRECIO_ENLATADO}/lata  (factura 968, 2026-12-03)")
+            print(f"  insumo   {NOMBRE_ENLATADO}  ${PRECIO_ENLATADO}/lata  (factura 968, 2026-12-03)")
 
             cur.execute("SELECT id FROM recetas WHERE nombre_cerveza = 'Witbier'")
             fila = cur.fetchone()
@@ -238,8 +246,8 @@ def main():
                   f"{CAPACIDAD_LATA_ML} cc = "
                   f"{LATAS_POR_BARRIL * CAPACIDAD_LATA_ML / 1000:.2f} L salieron "
                   f"({(1 - LATAS_POR_BARRIL * CAPACIDAD_LATA_ML / 30000) * 100:.1f}%)")
-            print("\n  OJO: no incluye el costo de la lata vacía — no hay factura de latas")
-            print("       y no se sabe si los $650 del servicio la cubren.")
+            print("\n  Los $650 cubren el servicio Y la lata, así que el costo del formato")
+            print("  está completo: no va una lata aparte.")
 
         print("\nListo.")
     except psycopg2.Error as e:
