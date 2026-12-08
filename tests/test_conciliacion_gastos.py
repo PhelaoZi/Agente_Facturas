@@ -128,6 +128,38 @@ def test_un_gasto_ya_tomado_no_se_ofrece_de_nuevo():
     assert len(sin_calce) == 1
 
 
+# ─── Varios cargos para el mismo gasto ────────────────────────────────────────
+
+def test_gana_el_cargo_mas_cercano_al_vencimiento_y_no_el_mas_antiguo():
+    """El caso de la contadora (2026-12-08).
+
+    El gasto no tenia RUT guardado, asi que los dos cargos de $50.000 calzaban
+    por monto. Recorriendo por fecha, el del 30-nov a la cuenta del propio
+    Christian se quedaba con el gasto y el verdadero —el del 7-dic a la
+    contadora, que la cartola fecha el 9— no alcanzaba a aparecer ni como
+    alternativa.
+    """
+    c = [cargo(2623, date(2026, 11, 30), 50000, "TRANSF. A 13433031-7 CHRISTI"),
+         cargo(2639, date(2026, 12, 9), 50000, "TRANSF. A 6022472-2 JOSEFINA")]
+    g = [gasto(5, date(2026, 12, 5), 50000, "Contadora")]
+    calces, revisar, sin_calce = cg.analizar(c, g)
+    assert calces == []                            # sin RUT guardado, nunca es seguro
+    assert [f["cargo"]["id"] for f in revisar] == [2639]
+    assert revisar[0]["rut"] == "6022472-2"        # el RUT que se aprende es el de ella
+    assert [x["id"] for x in sin_calce] == [2623]
+
+
+def test_el_cargo_con_el_rut_guardado_le_gana_al_que_solo_calza_por_monto():
+    """La fuerza manda sobre la cercania: un RUT que coincide no se pierde
+    porque otro cargo cayera mas cerca del vencimiento."""
+    c = [cargo(1, date(2026, 12, 5), 50000, "TRANSF. A 13433031-7 CHRISTI"),
+         cargo(2, date(2026, 12, 9), 50000, "TRANSF. A 6022472-2 JOSEFINA")]
+    g = [gasto(5, date(2026, 12, 5), 50000, "Contadora", rut="6022472-2")]
+    calces, revisar, sin_calce = cg.analizar(c, g)
+    assert [f["cargo"]["id"] for f in calces] == [2]
+    assert revisar == [] and [x["id"] for x in sin_calce] == [1]
+
+
 # ─── Lo que se escribe ────────────────────────────────────────────────────────
 
 class CursorFalso:
