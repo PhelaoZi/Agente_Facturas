@@ -137,6 +137,11 @@ ITEM_MAP = {
     "cebada en laminas":      ("Hojuela de Cebada",                      1),
     "cebada tostada":         ("Cebada Tostada",                         1),
     "carafa special":         ("Malta Carafa 2",                         1),
+    # La avena de Mundo Cervecero NO se mapea, y no es un olvido: la factura la
+    # cobra "Avena" tanto por kilo (f31726, $1.260,50/kg) como por saco de 4,5 kg
+    # ("C/u", $5.672,27 = los mismos $1.260,50/kg). El nombre es identico en los
+    # dos casos y ITEM_MAP no ve UnmdItem, asi que una clave "avena" dividiria el
+    # precio por kilo entre 4,5. Queda como gasto "insumos varios".
 
     # ── Bucarest (bolsas de 25 kg, PrcItem = precio por bolsa) ───────────────
     "malta uma - pilsen":     ("Malta Pilsen",                          25),
