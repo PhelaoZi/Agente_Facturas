@@ -128,6 +128,15 @@ ITEM_MAP = {
     "trigo malteado best malz": ("Trigo Malteado claro",                 1),
     "dextrosa":               ("Dextrosa",                               1),
     "cara ruby":              ("Malta Cara 50 / Ruby",                   1),
+    # La Caramelo 15 reemplaza a la Cara Ruby de Castle Malting y a la Cara 50
+    # de Malta MD: las dos se agotaron (confirmado por el productor, 2026-12-07).
+    "malta caramelo 15":      ("Malta Caramelo 15",                      1),
+    # Mundo Cervecero escribe estas tres distinto que MACC, y por eso su precio
+    # no se refrescaba: la plata entraba como gasto "insumos varios" y la receta
+    # seguia costeando con el precio viejo del otro proveedor.
+    "cebada en laminas":      ("Hojuela de Cebada",                      1),
+    "cebada tostada":         ("Cebada Tostada",                         1),
+    "carafa special":         ("Malta Carafa 2",                         1),
 
     # ── Bucarest (bolsas de 25 kg, PrcItem = precio por bolsa) ───────────────
     "malta uma - pilsen":     ("Malta Pilsen",                          25),
