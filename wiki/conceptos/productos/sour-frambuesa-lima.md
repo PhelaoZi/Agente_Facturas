@@ -1,6 +1,6 @@
 # Producto: Sour Frambuesa/Lima
 
-Actualizado: 2026-12-07
+Actualizado: 2026-12-09
 
 ## Clientes que lo compran
 

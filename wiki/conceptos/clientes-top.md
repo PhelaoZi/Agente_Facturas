@@ -1,6 +1,6 @@
 # Top 10 clientes por ventas
 
-Actualizado: 2026-12-07
+Actualizado: 2026-12-09
 
 | # | Cliente | RUT | Total vendido |
 | --- | --- | --- | --- |
