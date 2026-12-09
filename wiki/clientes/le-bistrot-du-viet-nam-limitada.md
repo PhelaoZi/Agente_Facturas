@@ -2,7 +2,7 @@
 rut: 76714223-4
 razon_social: "LE BISTROT DU VIET NAM LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # LE BISTROT DU VIET NAM LIMITADA
@@ -13,20 +13,20 @@ ultima_actualizacion: 2026-11-29
 | --- | --- |
 | Total vendido | $663.507 |
 | Facturas emitidas | 12 |
-| Facturas pendientes | 3 ($154.855) |
-| Promedio días de pago | 20 |
-| Último pago | 2026-11-23 |
+| Facturas pendientes | 2 ($115.725) |
+| Promedio días de pago | 19 |
+| Último pago | 2026-12-01 |
 
 ## Estado de cuenta
 
-- 3 factura(s) pendiente(s) por $154.855
-- Último pago registrado: 2026-11-23
+- 2 factura(s) pendiente(s) por $115.725
+- Último pago registrado: 2026-12-01
 
 ## Patrón de comportamiento
 
 - Cliente desde **2026-03-10**
-- Frecuencia de compra: ~1 factura cada **22 días**
-- Comportamiento de pago: **bueno** (20 días promedio)
+- Frecuencia de compra: ~1 factura cada **23 días**
+- Comportamiento de pago: **bueno** (19 días promedio)
 - Producto principal: **Cream Ale**
 
 ## Relacionados
@@ -45,6 +45,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4784 por $76.595.
 - 2026-11-29: ⚠️ 1 factura(s) vencida(s) (>30 días): #4784 por $76.595.
 - 2026-11-29: 📄 5 factura(s) nueva(s) desde 2026-08-11.
 - 2026-08-02: 📄 1 factura(s) nueva(s) desde 2026-07-20.

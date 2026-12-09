@@ -2,7 +2,7 @@
 rut: 77605437-2
 razon_social: "ALPINO LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # ALPINO LIMITADA
@@ -43,6 +43,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 656 días sin nueva factura (última: 2025-02-19).
 - 2026-11-29: ⚠️ Cliente inactivo — 648 días sin nueva factura (última: 2025-02-19).
 - 2026-08-11: ⚠️ Cliente inactivo — 538 días sin nueva factura (última: 2025-02-19).
 - 2026-07-07: ⚠️ Cliente inactivo — 503 días sin nueva factura (última: 2025-02-19).

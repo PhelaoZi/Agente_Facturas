@@ -2,7 +2,7 @@
 rut: 76861668-K
 razon_social: "BIER BAR SPA"
 estado: incobrable
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # BIER BAR SPA
@@ -42,10 +42,11 @@ Clientes que también compran **Cream Ale**:
 
 ## Inconsistencias
 
-- Producto principal histórico = **Cream Ale**, pero en las últimas 3 facturas predomina **Stout Café/Cacao**. Posible cambio de patrón de compra.
+- Producto principal histórico = **Cream Ale**, pero en las últimas 3 facturas predomina **Stout Café**. Posible cambio de patrón de compra.
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4677 por $188.750.
 - 2026-11-29: ⚠️ 1 factura(s) vencida(s) (>30 días): #4677 por $188.750.
 - 2026-08-11: ⚠️ 1 factura(s) vencida(s) (>30 días): #4677 por $188.750.
 - 2026-08-11: 🔄 Cambio de estado: 'activo' → 'incobrable'.

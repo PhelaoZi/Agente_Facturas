@@ -2,7 +2,7 @@
 rut: 53310722-2
 razon_social: "SUCESION GERMAN GARCIA GARIN"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # SUCESION GERMAN GARCIA GARIN
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-17**
-- Frecuencia de compra: ~1 factura cada **524 días**
+- Frecuencia de compra: ~1 factura cada **528 días**
 - Comportamiento de pago: **bueno** (30 días promedio)
 - Producto principal: **Scotch Ale**
 
@@ -44,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 1028 días sin nueva factura (última: 2024-02-13).
 - 2026-11-29: ⚠️ Cliente inactivo — 1020 días sin nueva factura (última: 2024-02-13).
 - 2026-08-11: ⚠️ Cliente inactivo — 910 días sin nueva factura (última: 2024-02-13).
 - 2026-07-07: ⚠️ Cliente inactivo — 875 días sin nueva factura (última: 2024-02-13).

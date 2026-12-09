@@ -2,7 +2,7 @@
 rut: 76910858-0
 razon_social: "SOCIEDAD GASTRONOMICA LOS ULMOS LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # SOCIEDAD GASTRONOMICA LOS ULMOS LIMITADA
@@ -44,6 +44,7 @@ Clientes que también compran **Sour Berries**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 1041 días sin nueva factura (última: 2024-01-31).
 - 2026-11-29: ⚠️ Cliente inactivo — 1033 días sin nueva factura (última: 2024-01-31).
 - 2026-08-11: ⚠️ Cliente inactivo — 923 días sin nueva factura (última: 2024-01-31).
 - 2026-07-07: ⚠️ Cliente inactivo — 888 días sin nueva factura (última: 2024-01-31).

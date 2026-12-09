@@ -2,7 +2,7 @@
 rut: 76407717-2
 razon_social: "COMERCIAL BACO SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # COMERCIAL BACO SPA
@@ -13,19 +13,18 @@ ultima_actualizacion: 2026-11-29
 | --- | --- |
 | Total vendido | $2.720.640 |
 | Facturas emitidas | 11 |
-| Facturas pendientes | 2 ($0) |
+| Facturas pendientes | 0 ($0) |
 | Promedio días de pago | 31 |
 | Último pago | 2026-11-28 |
 
 ## Estado de cuenta
 
-- 2 factura(s) pendiente(s) por $0
-- Último pago registrado: 2026-11-28
+- Sin facturas pendientes de pago
 
 ## Patrón de comportamiento
 
 - Cliente desde **2025-12-12**
-- Frecuencia de compra: ~1 factura cada **32 días**
+- Frecuencia de compra: ~1 factura cada **33 días**
 - Comportamiento de pago: **normal** (31 días promedio)
 - Producto principal: **Stout Café**
 
@@ -34,10 +33,10 @@ ultima_actualizacion: 2026-11-29
 Clientes que también compran **Stout Café**:
 
 - [[L ART D MANGARE BENE DA NOI SPA]] (76080129-1)
+- [[VDT SPA]] (77220069-2)
 - [[INVERSIONES FDL SPA]] (76990452-2)
 - [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
 - [[BROTHERS SPA]] (76573828-8)
-- [[VDT SPA]] (77220069-2)
 
 ## Inconsistencias
 

@@ -2,7 +2,7 @@
 rut: 76720168-0
 razon_social: "INVERSIONES KOME LIMITADA"
 estado: incobrable
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # INVERSIONES KOME LIMITADA

@@ -61,3 +61,45 @@ def test_la_salud_va_al_inicio_con_su_icono():
 def test_un_brief_sin_salud_se_renderiza_igual():
     md = render.render_markdown(_brief_ejemplo(), hoy=date(2026, 11, 29))
     assert "Salud del sistema" not in md
+
+
+# ─── Margen por formato ───────────────────────────────────────────────────────
+
+def _margenes_ejemplo():
+    return {
+        "filas": [
+            {"cerveza": "Scotch Ale", "formato": "Barril 30L acero",
+             "costo_comparable": 40777, "precio_venta": 55370,
+             "margen": 14593, "margen_pct": 26.4},
+            {"cerveza": "Cream Ale", "formato": "Barril 30L acero",
+             "costo_comparable": 37982, "precio_venta": 55370,
+             "margen": 17388, "margen_pct": 31.4},
+        ],
+        "sin_precio": [
+            {"cerveza": "Witbier", "formato": "Lata 470ml", "costo": 1445},
+        ],
+    }
+
+
+def test_render_margenes_pone_el_mas_flaco_primero():
+    brief = _brief_ejemplo()
+    brief["margenes"] = _margenes_ejemplo()
+    md = render.render_markdown(brief, hoy=date(2026, 12, 7))
+    assert "Margen por formato" in md
+    assert md.index("Scotch Ale Barril") < md.index("Cream Ale Barril")
+    assert "26.4%" in md and "$14.593" in md
+
+
+def test_render_margenes_avisa_el_sku_sin_precio():
+    brief = _brief_ejemplo()
+    brief["margenes"] = _margenes_ejemplo()
+    md = render.render_markdown(brief, hoy=date(2026, 12, 7))
+    assert "Witbier Lata 470ml" in md
+    assert "todavía no tiene precio" in md
+    assert "$1.445" in md
+
+
+def test_render_sin_margenes_no_pone_la_seccion():
+    """Un brief viejo, sin la clave, se sigue renderizando."""
+    md = render.render_markdown(_brief_ejemplo(), hoy=date(2026, 12, 7))
+    assert "Margen por formato" not in md

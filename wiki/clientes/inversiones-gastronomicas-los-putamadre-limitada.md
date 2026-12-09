@@ -2,7 +2,7 @@
 rut: 78130985-0
 razon_social: "INVERSIONES GASTRONÓMICAS LOS PUTAMADRE LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # INVERSIONES GASTRONÓMICAS LOS PUTAMADRE LIMITADA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2025-08-13**
-- Frecuencia de compra: ~1 factura cada **118 días**
+- Frecuencia de compra: ~1 factura cada **120 días**
 - Comportamiento de pago: **bueno** (30 días promedio)
 - Producto principal: **Scotch Ale**
 
@@ -44,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 371 días sin nueva factura (última: 2025-12-01).
 - 2026-11-29: ⚠️ Cliente inactivo — 363 días sin nueva factura (última: 2025-12-01).
 - 2026-08-11: ⚠️ Cliente inactivo — 253 días sin nueva factura (última: 2025-12-01).
 - 2026-07-07: ⚠️ Cliente inactivo — 218 días sin nueva factura (última: 2025-12-01).

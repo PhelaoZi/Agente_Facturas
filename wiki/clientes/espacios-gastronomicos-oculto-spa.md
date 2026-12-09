@@ -2,7 +2,7 @@
 rut: 77290617-K
 razon_social: "ESPACIOS GASTRONOMICOS OCULTO SPA"
 estado: activo
-ultima_actualizacion: 2026-12-02
+ultima_actualizacion: 2026-12-07
 ---
 
 # ESPACIOS GASTRONOMICOS OCULTO SPA

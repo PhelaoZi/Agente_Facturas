@@ -2,7 +2,7 @@
 rut: 77568741-K
 razon_social: "TAPROOM TRES SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # TAPROOM TRES SPA
@@ -41,6 +41,7 @@ Clientes que también compran **Sour Piña**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 1046 días sin nueva factura (última: 2024-01-26).
 - 2026-11-29: ⚠️ Cliente inactivo — 1038 días sin nueva factura (última: 2024-01-26).
 - 2026-08-11: ⚠️ Cliente inactivo — 928 días sin nueva factura (última: 2024-01-26).
 - 2026-07-07: ⚠️ Cliente inactivo — 893 días sin nueva factura (última: 2024-01-26).

@@ -2,7 +2,7 @@
 rut: 77352780-6
 razon_social: "SOC COMERCIAL EBANO LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-12-02
+ultima_actualizacion: 2026-12-07
 ---
 
 # SOC COMERCIAL EBANO LIMITADA
@@ -25,7 +25,7 @@ ultima_actualizacion: 2026-12-02
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-24**
-- Frecuencia de compra: ~1 factura cada **20 días**
+- Frecuencia de compra: ~1 factura cada **21 días**
 - Comportamiento de pago: **rápido** (10 días promedio)
 - Producto principal: **Scotch Ale**
 
@@ -45,6 +45,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4776 por $188.750.
 - 2026-12-02: ⚠️ 1 factura(s) vencida(s) (>30 días): #4776 por $188.750.
 - 2026-12-02: 📄 1 factura(s) nueva(s) desde 2026-11-29.
 - 2026-12-02: 📈 Deuda pendiente aumentó en $279.961.

@@ -6,6 +6,13 @@ Idempotente: se puede ejecutar múltiples veces sin efectos secundarios.
 
 Uso:
     python scripts/migrate_costos_v2.py
+
+
+OJO (2026-12-07): esta migración crea `merma_porcentaje` y define
+`vista_costo_sku` sobre ella. Las dos cosas quedaron obsoletas:
+`scripts/migrate_barriles_por_lote.py` borra la columna y recalcula la vista
+sobre `barriles_por_lote × 30`. Si vuelves a correr esta migración, corre esa
+después, o la vista vuelve a los 513 L que no corresponden a ningún caso real.
 """
 
 import os

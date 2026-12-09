@@ -406,7 +406,10 @@ todavía no se ha vendido nunca.
 
 - **Mano de obra:** $300.000/semana = $300.000/lote (1 lote/semana, costo de retiros del productor y socio)
 - **Servicios variables:** $185.000/lote (agua, luz, gas)
-- **Lote estándar:** 540 litros → 513 litros envasables (5% merma) → ~17 barriles de 30L
+- **Lote estándar:** 540 litros → **18 barriles de 30L**. Una IPA da **17** (510 L),
+  porque el dry-hopping absorbe cerveza. El rendimiento vive en
+  `recetas.barriles_por_lote`; no hay porcentaje de merma (lo había, y daba 513 L,
+  que no es ningún caso real)
 
 ---
 

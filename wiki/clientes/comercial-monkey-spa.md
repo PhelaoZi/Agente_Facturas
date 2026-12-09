@@ -2,7 +2,7 @@
 rut: 76420926-5
 razon_social: "COMERCIAL MONKEY SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # COMERCIAL MONKEY SPA
@@ -13,19 +13,18 @@ ultima_actualizacion: 2026-11-29
 | --- | --- |
 | Total vendido | $1.001.660 |
 | Facturas emitidas | 12 |
-| Facturas pendientes | 1 ($0) |
+| Facturas pendientes | 0 ($0) |
 | Promedio días de pago | 29 |
 | Último pago | 2025-08-16 |
 
 ## Estado de cuenta
 
-- 1 factura(s) pendiente(s) por $0
-- Último pago registrado: 2025-08-16
+- Sin facturas pendientes de pago
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-04-22**
-- Frecuencia de compra: ~1 factura cada **79 días**
+- Frecuencia de compra: ~1 factura cada **80 días**
 - Comportamiento de pago: **bueno** (29 días promedio)
 - Producto principal: **Black IPA**
 
@@ -36,8 +35,8 @@ Clientes que también compran **Black IPA**:
 - [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
 - [[VDT SPA]] (77220069-2)
 - [[BAR CERVECERÍA ORIGINAL SPA]] (77042203-5)
-- [[INVERSIONES BARDOS SPA]] (76922048-8)
 - [[GHMPS BAR RESTAURANTES LIMITADA]] (77282279-0)
+- [[INVERSIONES BARDOS SPA]] (76922048-8)
 
 ## Inconsistencias
 
@@ -45,6 +44,7 @@ Clientes que también compran **Black IPA**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 508 días sin nueva factura (última: 2025-07-17).
 - 2026-11-29: ⚠️ 1 factura(s) vencida(s) (>30 días): #4339 por $0.
 - 2026-11-29: ⚠️ Cliente inactivo — 500 días sin nueva factura (última: 2025-07-17).
 - 2026-08-11: ⚠️ 1 factura(s) vencida(s) (>30 días): #4339 por $0.

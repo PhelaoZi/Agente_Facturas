@@ -2,7 +2,7 @@
 rut: 76177121-3
 razon_social: "MAZACCONE SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # MAZACCONE SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2024-04-19**
-- Frecuencia de compra: ~1 factura cada **191 días**
+- Frecuencia de compra: ~1 factura cada **192 días**
 - Comportamiento de pago: **lento** (48 días promedio)
 - Producto principal: **Black IPA**
 
@@ -36,7 +36,7 @@ Clientes que también compran **Black IPA**:
 - [[COMERCIAL MONKEY SPA]] (76420926-5)
 - [[VDT SPA]] (77220069-2)
 - [[BAR CERVECERÍA ORIGINAL SPA]] (77042203-5)
-- [[INVERSIONES BARDOS SPA]] (76922048-8)
+- [[GHMPS BAR RESTAURANTES LIMITADA]] (77282279-0)
 
 ## Inconsistencias
 
@@ -44,6 +44,7 @@ Clientes que también compran **Black IPA**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 390 días sin nueva factura (última: 2025-11-12).
 - 2026-11-29: ⚠️ Cliente inactivo — 382 días sin nueva factura (última: 2025-11-12).
 - 2026-08-11: ⚠️ Cliente inactivo — 272 días sin nueva factura (última: 2025-11-12).
 - 2026-07-07: ⚠️ Cliente inactivo — 237 días sin nueva factura (última: 2025-11-12).

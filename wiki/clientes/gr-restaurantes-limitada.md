@@ -2,7 +2,7 @@
 rut: 76081959-K
 razon_social: "GR RESTAURANTES LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # GR RESTAURANTES LIMITADA
@@ -25,7 +25,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2026-03-10**
-- Frecuencia de compra: ~1 factura cada **29 días**
+- Frecuencia de compra: ~1 factura cada **30 días**
 - Comportamiento de pago: **bueno** (25 días promedio)
 - Producto principal: **Cream Ale**
 

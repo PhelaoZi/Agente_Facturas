@@ -2,7 +2,7 @@
 rut: 76586346-5
 razon_social: "COPAYAPU BREW-HOUSE SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # COPAYAPU BREW-HOUSE SPA
@@ -13,19 +13,18 @@ ultima_actualizacion: 2026-11-29
 | --- | --- |
 | Total vendido | $254.016 |
 | Facturas emitidas | 3 |
-| Facturas pendientes | 1 ($0) |
+| Facturas pendientes | 0 ($0) |
 | Promedio días de pago | 30 |
 | Último pago | 2024-09-08 |
 
 ## Estado de cuenta
 
-- 1 factura(s) pendiente(s) por $0
-- Último pago registrado: 2024-09-08
+- Sin facturas pendientes de pago
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-07-30**
-- Frecuencia de compra: ~1 factura cada **284 días**
+- Frecuencia de compra: ~1 factura cada **287 días**
 - Comportamiento de pago: **bueno** (30 días promedio)
 - Producto principal: **Black IPA**
 
@@ -37,7 +36,7 @@ Clientes que también compran **Black IPA**:
 - [[COMERCIAL MONKEY SPA]] (76420926-5)
 - [[VDT SPA]] (77220069-2)
 - [[BAR CERVECERÍA ORIGINAL SPA]] (77042203-5)
-- [[INVERSIONES BARDOS SPA]] (76922048-8)
+- [[GHMPS BAR RESTAURANTES LIMITADA]] (77282279-0)
 
 ## Inconsistencias
 
@@ -45,6 +44,7 @@ Clientes que también compran **Black IPA**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 586 días sin nueva factura (última: 2025-04-30).
 - 2026-11-29: ⚠️ 1 factura(s) vencida(s) (>30 días): #4303 por $0.
 - 2026-11-29: ⚠️ Cliente inactivo — 578 días sin nueva factura (última: 2025-04-30).
 - 2026-08-11: ⚠️ 1 factura(s) vencida(s) (>30 días): #4303 por $0.

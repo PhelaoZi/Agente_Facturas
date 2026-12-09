@@ -2,7 +2,7 @@
 rut: 77615028-2
 razon_social: "GALPON ALONSO SPA"
 estado: incobrable
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # GALPON ALONSO SPA
@@ -25,7 +25,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-03**
-- Frecuencia de compra: ~1 factura cada **88 días**
+- Frecuencia de compra: ~1 factura cada **89 días**
 - Comportamiento de pago: **bueno** (27 días promedio)
 - Producto principal: **Cream Ale**
 - ⚠ **Cliente marcado como incobrable**
@@ -46,6 +46,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ 2 factura(s) vencida(s) (>30 días): #4238, #4263 por $209.971.
 - 2026-11-29: ⚠️ 2 factura(s) vencida(s) (>30 días): #4238, #4263 por $209.971.
 - 2026-08-11: ⚠️ 2 factura(s) vencida(s) (>30 días): #4238, #4263 por $209.971.
 - 2026-07-07: ⚠️ 2 factura(s) vencida(s) (>30 días): #4238, #4263 por $209.971.

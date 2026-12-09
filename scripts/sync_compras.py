@@ -68,6 +68,8 @@ PROVEEDORES_INSUMOS = {
 
 # RUT → (nombre legible, categoría). Sus documentos van a gastos_operativos.
 PROVEEDORES_GASTOS = {
+    "5826311-7": ("Rubén Bustamante Ferrer", "servicios"),  # servicio de enlatado
+    "79706120-4": ("Esmax Red", "combustible"),            # diésel Aramco
     "76052927-3": ("Autopista Nueva Vespucio Sur", "transporte"),
     "96945440-8": ("Autopista Central",             "transporte"),
     "76496130-7": ("Costanera Norte",               "transporte"),
@@ -126,6 +128,20 @@ ITEM_MAP = {
     "trigo malteado best malz": ("Trigo Malteado claro",                 1),
     "dextrosa":               ("Dextrosa",                               1),
     "cara ruby":              ("Malta Cara 50 / Ruby",                   1),
+    # La Caramelo 15 reemplaza a la Cara Ruby de Castle Malting y a la Cara 50
+    # de Malta MD: las dos se agotaron (confirmado por el productor, 2026-12-07).
+    "malta caramelo 15":      ("Malta Caramelo 15",                      1),
+    # Mundo Cervecero escribe estas tres distinto que MACC, y por eso su precio
+    # no se refrescaba: la plata entraba como gasto "insumos varios" y la receta
+    # seguia costeando con el precio viejo del otro proveedor.
+    "cebada en laminas":      ("Hojuela de Cebada",                      1),
+    "cebada tostada":         ("Cebada Tostada",                         1),
+    "carafa special":         ("Malta Carafa 2",                         1),
+    # La avena de Mundo Cervecero NO se mapea, y no es un olvido: la factura la
+    # cobra "Avena" tanto por kilo (f31726, $1.260,50/kg) como por saco de 4,5 kg
+    # ("C/u", $5.672,27 = los mismos $1.260,50/kg). El nombre es identico en los
+    # dos casos y ITEM_MAP no ve UnmdItem, asi que una clave "avena" dividiria el
+    # precio por kilo entre 4,5. Queda como gasto "insumos varios".
 
     # ── Bucarest (bolsas de 25 kg, PrcItem = precio por bolsa) ───────────────
     "malta uma - pilsen":     ("Malta Pilsen",                          25),

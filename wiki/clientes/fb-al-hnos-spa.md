@@ -2,7 +2,7 @@
 rut: 77208023-9
 razon_social: "FB & AL HNOS. SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # FB & AL HNOS. SPA
@@ -44,6 +44,7 @@ Clientes que también compran **Wee Heavy**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 612 días sin nueva factura (última: 2025-04-04).
 - 2026-11-29: ⚠️ Cliente inactivo — 604 días sin nueva factura (última: 2025-04-04).
 - 2026-08-11: ⚠️ Cliente inactivo — 494 días sin nueva factura (última: 2025-04-04).
 - 2026-07-07: ⚠️ Cliente inactivo — 459 días sin nueva factura (última: 2025-04-04).

@@ -2,7 +2,7 @@
 rut: 76337095-K
 razon_social: "SOCIEDAD GASTRONOMICA SAER SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # SOCIEDAD GASTRONOMICA SAER SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2025-07-08**
-- Frecuencia de compra: ~1 factura cada **73 días**
+- Frecuencia de compra: ~1 factura cada **74 días**
 - Comportamiento de pago: **lento** (49 días promedio)
 - Producto principal: **Cream Ale**
 

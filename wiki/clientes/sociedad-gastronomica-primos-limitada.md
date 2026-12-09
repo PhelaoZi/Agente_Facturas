@@ -2,7 +2,7 @@
 rut: 76011055-8
 razon_social: "SOCIEDAD GASTRONOMICA PRIMOS LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # SOCIEDAD GASTRONOMICA PRIMOS LIMITADA
@@ -13,19 +13,18 @@ ultima_actualizacion: 2026-11-29
 | --- | --- |
 | Total vendido | $419.941 |
 | Facturas emitidas | 6 |
-| Facturas pendientes | 1 ($0) |
+| Facturas pendientes | 0 ($0) |
 | Promedio días de pago | 8 |
 | Último pago | 2026-11-27 |
 
 ## Estado de cuenta
 
-- 1 factura(s) pendiente(s) por $0
-- Último pago registrado: 2026-11-27
+- Sin facturas pendientes de pago
 
 ## Patrón de comportamiento
 
 - Cliente desde **2026-02-04**
-- Frecuencia de compra: ~1 factura cada **50 días**
+- Frecuencia de compra: ~1 factura cada **51 días**
 - Comportamiento de pago: **rápido** (8 días promedio)
 - Producto principal: **Scotch Ale**
 

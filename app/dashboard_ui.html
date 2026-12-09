@@ -115,6 +115,21 @@
   .card h3{font-size:14px;font-weight:700;margin-bottom:2px;display:flex;align-items:center;gap:9px}
   .card h3 .ic{color:var(--accent)}
   .card .csub{font-size:11.5px;color:var(--muted);margin-bottom:14px}
+  .cot-filtros{display:flex;flex-wrap:wrap;align-items:end;gap:12px;margin-bottom:14px}
+  .cot-filtros label{display:grid;gap:5px;font-size:12px;color:var(--muted)}
+  .cot-filtros label:first-child{flex:1 1 230px}
+  .cot-filtros input{width:100%;padding:8px;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:6px;color-scheme:dark}
+  .cot-btn{border:1px solid var(--border2);border-radius:6px;padding:7px 10px;color:var(--text);background:transparent;cursor:pointer;font:inherit}
+  .cot-btn:disabled{opacity:.55;cursor:default}
+  .cot-tabla{overflow:auto;margin:10px 0}
+  .cot-bloque{margin-bottom:14px}
+  .cot-bloque p{margin:8px 0}
+  .cot-bloque ul{padding-left:20px;line-height:1.8}
+  .cot-bloque a,.cot-enlace{color:var(--accent)}
+  .cot-enlace{background:none;border:0;padding:0;font:inherit;text-decoration:underline;cursor:pointer}
+  .cot-pie{display:flex;align-items:center;gap:10px}
+  #sec-cotizaciones [hidden]{display:none}
+  .cot-aviso{font-size:12px;color:var(--muted)}
   .chart-wrap{position:relative;height:300px}
   .chart-wrap.tall{height:340px}
   .chart-wrap.short{height:240px}
@@ -325,6 +340,7 @@
     <button data-sec="cobranza"><span class="ico">💰</span> Cobranza</button>
     <button data-sec="caja"><span class="ico">📅</span> Caja</button>
     <button data-sec="costos"><span class="ico">🏭</span> Costos &amp; Márgenes</button>
+    <button data-sec="cotizaciones"><span class="ico">📋</span> Cotizaciones</button>
     <button data-sec="importar"><span class="ico">📥</span> Importar DTE</button>
   </nav>
   <div class="foot">
@@ -350,6 +366,35 @@
   <div id="global-err"></div>
 
   <!-- ============ RESUMEN ============ -->
+  <section class="sec hidden" id="sec-cotizaciones" aria-label="Cotizaciones de proveedores">
+    <div class="card cot-bloque">
+      <form id="cot-filtros" class="cot-filtros">
+        <label>Proveedor, folio o producto <input name="q" type="search" maxlength="120" placeholder="Ej. lúpulo Citra"></label>
+        <label>Desde <input name="desde" type="date"></label>
+        <label>Hasta <input name="hasta" type="date"></label>
+        <button class="cot-btn">Buscar</button>
+        <button class="cot-btn" type="reset">Limpiar</button>
+      </form>
+      <p class="cot-aviso">El período usa la fecha de recepción cuando el documento no indica la de emisión.</p>
+      <p id="cot-estado" role="status"></p>
+      <div class="cot-tabla" id="cot-listado"></div>
+      <div class="cot-pie" id="cot-paginacion" hidden>
+        <button class="cot-btn" type="button" id="cot-anterior">Anterior</button>
+        <span id="cot-pagina"></span>
+        <button class="cot-btn" type="button" id="cot-siguiente">Siguiente</button>
+      </div>
+    </div>
+    <div class="card cot-bloque" id="cot-detalle" aria-live="polite" hidden></div>
+    <details class="card cot-bloque">
+      <summary>Importar un PDF</summary>
+      <p><label>Archivo de cotización <input type="file" id="cot-pdf" accept="application/pdf,.pdf"></label></p>
+      <button class="cot-btn" type="button" id="cot-revisar">Revisar PDF</button>
+      <button class="cot-btn" type="button" id="cot-confirmar" hidden>Guardar cotización</button>
+      <p id="cot-estado-importar" role="status"></p>
+      <div id="cot-previa"></div>
+    </details>
+  </section>
+
   <section class="sec hidden caja-panel" id="sec-caja" aria-label="Caja a dos semanas">
     <div id="caja-contenido"></div>
     <p id="caja-estado" class="caja-estado" aria-live="polite"></p>
@@ -795,6 +840,7 @@ const SEC_META={
   cobranza:['Cobranza & caja','Lo que te deben, lo que debes y tu liquidez.'],
   caja:['Caja a dos semanas','Decide qué cobros contar en el saldo previsto.'],
   costos:['Costos & márgenes','Cuánto cuesta producir y cuánto ganas por producto.'],
+  cotizaciones:['Cotizaciones','Historial de ofertas y precios de tus proveedores.'],
   importar:['Importar DTE','Carga los XML del SII sin pasar por la consola.'],
 };
 function showSection(sec){
@@ -804,6 +850,7 @@ function showSection(sec){
   document.getElementById('sec-title').textContent=SEC_META[sec][0];
   document.getElementById('sec-desc').textContent=SEC_META[sec][1];
   if(sec==='caja') window.cargarCajaSemanal?.();
+  if(sec==='cotizaciones') window.cargarCotizaciones?.();
   // (re)dibujar charts de la sección visible
   requestAnimationFrame(()=>drawCharts(sec));
 }
@@ -1173,5 +1220,6 @@ window.addEventListener('resize',()=>{ const s=document.querySelector('#nav butt
 load();
 </script>
 <script src="/caja-semanal.js"></script>
+<script src="/cotizaciones.js"></script>
 </body>
 </html>

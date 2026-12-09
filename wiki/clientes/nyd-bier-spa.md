@@ -2,7 +2,7 @@
 rut: 76938534-7
 razon_social: "NYD BIER SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # NYD BIER SPA
@@ -37,6 +37,7 @@ ultima_actualizacion: 2026-11-29
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 437 días sin nueva factura (última: 2025-09-26).
 - 2026-11-29: ⚠️ Cliente inactivo — 429 días sin nueva factura (última: 2025-09-26).
 - 2026-08-11: ⚠️ Cliente inactivo — 319 días sin nueva factura (última: 2025-09-26).
 - 2026-07-07: ⚠️ Cliente inactivo — 284 días sin nueva factura (última: 2025-09-26).

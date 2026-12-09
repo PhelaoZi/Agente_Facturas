@@ -2,7 +2,7 @@
 rut: 77256711-1
 razon_social: "OPERACIÓN PIURE SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # OPERACIÓN PIURE SPA
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-11-29
 ## Patrón de comportamiento
 
 - Cliente desde **2024-02-10**
-- Frecuencia de compra: ~1 factura cada **512 días**
+- Frecuencia de compra: ~1 factura cada **516 días**
 - Comportamiento de pago: **normal** (33 días promedio)
 - Producto principal: **Stout Café**
 
@@ -34,9 +34,9 @@ Clientes que también compran **Stout Café**:
 
 - [[COMERCIAL BACO SPA]] (76407717-2)
 - [[L ART D MANGARE BENE DA NOI SPA]] (76080129-1)
+- [[VDT SPA]] (77220069-2)
 - [[INVERSIONES FDL SPA]] (76990452-2)
 - [[SOC COMERCIAL EBANO LIMITADA]] (77352780-6)
-- [[BROTHERS SPA]] (76573828-8)
 
 ## Inconsistencias
 
@@ -44,6 +44,7 @@ Clientes que también compran **Stout Café**:
 
 ## Notas del agente
 
+- 2026-12-07: ⚠️ Cliente inactivo — 152 días sin nueva factura (última: 2026-07-08).
 - 2026-11-29: ⚠️ Cliente inactivo — 144 días sin nueva factura (última: 2026-07-08).
 - 2026-08-11: ⚠️ 1 factura(s) vencida(s) (>30 días): #4731 por $188.750.
 - 2026-07-20: 📄 1 factura(s) nueva(s) desde 2026-07-07.

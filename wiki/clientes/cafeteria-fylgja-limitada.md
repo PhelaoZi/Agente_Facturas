@@ -2,7 +2,7 @@
 rut: 77854791-0
 razon_social: "CAFETERIA FYLGJA LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # CAFETERIA FYLGJA LIMITADA

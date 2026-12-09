@@ -173,3 +173,34 @@ def deuda_cliente(cur, nombre):
         "total": sum(x["total"] for x in facturas),
         "facturas": facturas,
     }
+
+
+def margenes_por_formato(cur, limite=6):
+    """Margen por SKU, el más flaco primero, para el brief.
+
+    Reutiliza `app.negocio.costos.margenes` —la MISMA función del panel y del
+    chat— para que el brief no pueda dar una cifra distinta. Esa función ya
+    deduce el precio de las facturas y nunca lo inventa: si un SKU no se ha
+    vendido, el margen queda en None.
+
+    Filtra los barriles PET porque comparten el costo del líquido con los de
+    acero y repetirlos llena el brief de filas iguales: el envase PET lo paga el
+    cliente en línea aparte.
+    """
+    from app.negocio import costos as _costos
+
+    filas = _costos.margenes(cur)
+    utiles = [f for f in filas if "pet" not in (f.get("formato") or "").lower()]
+
+    con_precio = [f for f in utiles if f.get("margen_pct") is not None]
+    sin_precio = [f for f in utiles if f.get("margen_pct") is None]
+    con_precio.sort(key=lambda f: f["margen_pct"])
+
+    return {
+        "filas": con_precio[:limite],
+        "sin_precio": [
+            {"cerveza": f["cerveza"], "formato": f["formato"],
+             "costo": f.get("costo_comparable")}
+            for f in sin_precio
+        ],
+    }

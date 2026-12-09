@@ -2,7 +2,7 @@
 rut: 78501814-1
 razon_social: "CERVECERA SANTA CEBADA SPA"
 estado: activo
-ultima_actualizacion: 2026-11-29
+ultima_actualizacion: 2026-12-07
 ---
 
 # CERVECERA SANTA CEBADA SPA

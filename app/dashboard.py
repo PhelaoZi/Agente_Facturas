@@ -20,12 +20,16 @@ tipo_documento como texto, etc.).
 """
 import sys
 import json
+import logging
 import os
+import re
 import subprocess
 import webbrowser
 import threading
 from pathlib import Path
+from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+from urllib.parse import parse_qs, urlsplit
 
 try:
     import psycopg2
@@ -48,7 +52,7 @@ PORT = int(os.environ.get("ZIGURAT_DASH_PORT", "8777"))
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-from app.negocio import importador  # noqa: E402  (requiere el sys.path de arriba)
+from app.negocio import cotizaciones, cotizaciones_parseo, importador  # noqa: E402
 
 
 def _load_env() -> None:
@@ -123,6 +127,22 @@ def money(cols, base):
 NOT_NC = "v.tipo_documento::text <> '61'"
 
 
+def con_saldo(cols):
+    """Filtro de cobranza: la factura todavia debe plata.
+
+    Una factura anulada por nota de credito queda en cero y su `fecha_pago`
+    sigue en NULL — correctamente, porque nunca se pago: se anulo. Pero NO es
+    cobrable, y sin este filtro se colaba en el panel de Cobranza: inflaba el
+    conteo de facturas (48 en vez de 33), metia clientes que no deben nada
+    (Baco, Primos, Caur Bar) y, lo peor, envejecia a los que si deben, porque
+    MAX(CURRENT_DATE - fecha) agarraba la anulada: VDT aparecia con 489 dias de
+    atraso cuando su factura mas vieja con saldo lleva 40.
+
+    Es el mismo filtro que ya usan cobranza_semanal._leer y el brief diario.
+    """
+    return money(cols, "monto_total") + " > 0"
+
+
 # --------------------------------------------------------------------------- #
 # Bloques de datos (cada uno tolera fallos por su cuenta)
 # --------------------------------------------------------------------------- #
@@ -159,7 +179,7 @@ def q_resumen(cur, cols, objs):
                    COUNT(*) FILTER (WHERE (CURRENT_DATE - v.fecha) > 30) AS vencido_n
             FROM ventas v
             LEFT JOIN clientes c ON c.rut_cliente = v.rut_cliente
-            WHERE {NOT_NC} AND v.fecha_pago IS NULL
+            WHERE {NOT_NC} AND v.fecha_pago IS NULL AND {con_saldo(cols)}
               AND COALESCE(c.estado, '') <> 'incobrable'
         """)
         out.update(cur.fetchone())
@@ -169,7 +189,8 @@ def q_resumen(cur, cols, objs):
                    COUNT(*) AS incobrable_n
             FROM ventas v
             JOIN clientes c ON c.rut_cliente = v.rut_cliente
-            WHERE {NOT_NC} AND v.fecha_pago IS NULL AND c.estado = 'incobrable'
+            WHERE {NOT_NC} AND v.fecha_pago IS NULL AND {con_saldo(cols)}
+              AND c.estado = 'incobrable'
         """)
         out.update(cur.fetchone())
     else:
@@ -304,7 +325,7 @@ def q_morosos(cur, cols, limit=15):
                MAX(CURRENT_DATE - v.fecha) AS dias_max
         FROM ventas v
         JOIN clientes c ON c.rut_cliente = v.rut_cliente
-        WHERE {NOT_NC} AND v.fecha_pago IS NULL
+        WHERE {NOT_NC} AND v.fecha_pago IS NULL AND {con_saldo(cols)}
           AND (CURRENT_DATE - v.fecha) > 30
           AND COALESCE(c.estado, '') <> 'incobrable'
         GROUP BY v.rut_cliente, c.razon_social
@@ -353,7 +374,7 @@ def q_por_cobrar(cur, cols, limit=40):
                (CURRENT_DATE - v.fecha) AS dias
         FROM ventas v
         LEFT JOIN clientes c ON c.rut_cliente = v.rut_cliente
-        WHERE {NOT_NC} AND v.fecha_pago IS NULL
+        WHERE {NOT_NC} AND v.fecha_pago IS NULL AND {con_saldo(cols)}
           AND COALESCE(c.estado, '') <> 'incobrable'
         ORDER BY v.fecha ASC
         LIMIT %s
@@ -700,6 +721,9 @@ def q_cobranza(cur, cols, objs):
                       if c in ccols), None)
     sel_email = f"c.{email_col} AS email" if email_col else "NULL AS email"
     sel_estado = "c.estado" if "estado" in ccols else "NULL AS estado"
+    # Un incobrable esta castigado: no va en "Cobrar hoy". Sigue visible en su
+    # propio KPI, que sale de otra consulta.
+    sel_estado_filtro = "c.estado" if "estado" in ccols else "NULL"
     group = ["c.razon_social", "v.rut_cliente"]
     if email_col:
         group.append(f"c.{email_col}")
@@ -711,7 +735,8 @@ def q_cobranza(cur, cols, objs):
                MAX(CURRENT_DATE - v.fecha) AS dias_max,
                array_agg(v.folio ORDER BY v.fecha) AS folios
         FROM ventas v JOIN clientes c ON c.rut_cliente = v.rut_cliente
-        WHERE {NOT_NC} AND v.fecha_pago IS NULL
+        WHERE {NOT_NC} AND v.fecha_pago IS NULL AND {con_saldo(cols)}
+          AND COALESCE({sel_estado_filtro}, '') <> 'incobrable'
         GROUP BY {", ".join(group)}
     """)
     pendientes = cur.fetchall()
@@ -1346,6 +1371,82 @@ class Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(data)
 
+    def _json(self, code, datos):
+        self._send(code, json.dumps(datos, ensure_ascii=False, default=_json_default))
+
+    def _enviar_pdf_cotizacion(self, contenido):
+        self.send_response(200)
+        self.send_header("Content-Type", "application/pdf")
+        self.send_header("Content-Length", str(len(contenido)))
+        self.send_header("Content-Disposition", "attachment; filename=cotizacion.pdf")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+        self.wfile.write(contenido)
+
+    def _leer_cotizaciones(self, url):
+        base = "/api/cotizaciones"
+        detalle = re.fullmatch(base + r"/([1-9]\d{0,17})", url.path)
+        archivo = re.fullmatch(base + r"/fuentes/([1-9]\d{0,17})/pdf", url.path)
+        if url.path != base and not (detalle or archivo):
+            self._json(404, {"error": "Cotización o fuente no encontrada."})
+            return
+        try:
+            with closing(get_conn()) as conn:
+                conn.set_session(readonly=True)
+                with conn, conn.cursor() as cur:
+                    if archivo:
+                        resultado = cotizaciones.obtener_pdf(cur, int(archivo[1]))
+                    elif detalle:
+                        resultado = cotizaciones.detalle(cur, int(detalle[1]))
+                    else:
+                        filtros = cotizaciones.filtros_listado(parse_qs(url.query))
+                        resultado = cotizaciones.listar(cur, **filtros)
+        except ValueError as error:
+            self._json(400, {"error": str(error)})
+            return
+        except psycopg2.Error:
+            logging.exception("Falló la consulta de cotizaciones")
+            self._json(503, {"error": "La consulta de cotizaciones no está disponible."})
+            return
+        if resultado is None:
+            self._json(404, {"error": "Cotización o fuente no encontrada."})
+        elif archivo:
+            self._enviar_pdf_cotizacion(resultado)
+        else:
+            self._json(200, resultado)
+
+    def _importar_cotizacion(self):
+        parametros = parse_qs(urlsplit(self.path).query)
+        if self.headers.get_content_type() != "application/pdf":
+            self._json(415, {"error": "Selecciona un archivo PDF."})
+            return
+        try:
+            largo = int(self.headers.get("Content-Length", "0"))
+            if not 0 < largo <= cotizaciones_parseo.MAX_PDF:
+                self._json(413, {"error": "Selecciona un PDF de hasta 20 MB."})
+                return
+            contenido = self.rfile.read(largo)
+            if len(contenido) != largo:
+                raise ValueError("El archivo llegó incompleto.")
+            datos = cotizaciones_parseo.leer_pdf(contenido)
+            fuente = cotizaciones.fuente_pdf(parametros.get("nombre", ["Cotización.pdf"])[0], contenido)
+            confirmar = parametros.get("confirmar", [None])[0]
+            if confirmar is None:
+                return self._json(200, {"cotizacion": datos, "sha256": fuente["sha256"],
+                                        "detalle_pendiente": cotizaciones.pendiente(datos)})
+            if confirmar != fuente["sha256"]:
+                raise ValueError("El archivo cambió. Revísalo de nuevo antes de guardar.")
+            with closing(get_conn()) as conn, conn, conn.cursor() as cur:
+                version, nueva, guardada = cotizaciones.registrar(cur, datos, fuente)
+        except ValueError as error:
+            return self._json(400, {"error": str(error)})
+        except psycopg2.Error:
+            logging.exception("Falló el registro de una cotización")
+            self._json(503, {"error": "La base de cotizaciones no está disponible."})
+            return
+        self._json(201 if nueva else 200, {"id": version, "nueva": nueva, "fuente_guardada": guardada})
+
     def _leer_caja(self):
         from app.negocio import caja_semanal
 
@@ -1380,6 +1481,11 @@ class Handler(BaseHTTPRequestHandler):
         elif path == "/caja-semanal.js":
             self._send(200, (HERE / "caja_semanal_ui.js").read_text(encoding="utf-8"),
                        "text/javascript; charset=utf-8")
+        elif path == "/cotizaciones.js":
+            self._send(200, (HERE / "cotizaciones_ui.js").read_text(encoding="utf-8"),
+                       "text/javascript; charset=utf-8")
+        elif path == "/api/cotizaciones" or path.startswith("/api/cotizaciones/"):
+            self._leer_cotizaciones(urlsplit(self.path))
         elif path == "/api/data":
             try:
                 payload = build_payload()
@@ -1403,7 +1509,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(403, json.dumps({"ok": False, "error": "origen no permitido"}))
             return
         path = self.path.split("?")[0]
-        if path == "/api/ask":
+        if path == "/api/cotizaciones/importar":
+            self._importar_cotizacion()
+        elif path == "/api/ask":
             try:
                 length = int(self.headers.get("Content-Length", 0))
                 body = self.rfile.read(length) if length else b"{}"

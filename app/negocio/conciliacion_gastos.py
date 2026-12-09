@@ -62,15 +62,22 @@ def _candidatos(cargo, gastos, tomados):
     return (mismo_monto, "solo_monto") if mismo_monto else ([], None)
 
 
-def _mas_cercano(cargo, candidatos):
-    """Desempata por cercanía al vencimiento; a igualdad, el más antiguo.
+def _distancia(cargo, gasto):
+    """Días entre el día en que salió la plata y el vencimiento del gasto."""
+    return abs((cargo["fecha"] - gasto["fecha_vencimiento"]).days)
 
-    No se inventa un criterio mejor: si dos gastos distintos tienen el mismo
-    monto y los dos caen en la ventana, lo único objetivo es cuál vencía más
-    cerca del día en que salió la plata.
+
+def _fuerza(par):
+    """Orden de las parejas: primero la más fuerte, después la más cercana.
+
+    A igualdad se ordena por vencimiento, gasto, fecha y cargo, para que la
+    respuesta no dependa del orden en que vinieron las filas de la base.
     """
-    return min(candidatos, key=lambda g: (abs((cargo["fecha"] - g["fecha_vencimiento"]).days),
-                                          g["fecha_vencimiento"], g["id"]))
+    cargo, gasto, metodo, _ = par
+    return (0 if metodo == "rut_y_monto" else 1,
+            _distancia(cargo, gasto),
+            gasto["fecha_vencimiento"], gasto["id"],
+            cargo["fecha"], cargo["id"])
 
 
 def analizar(cargos, gastos):
@@ -88,22 +95,41 @@ def analizar(cargos, gastos):
     con el monto exacto de un gasto que no tenía nada que ver. Mientras el gasto
     no tenga RUT, la coincidencia de monto es una pista, no una prueba — y el
     RUT se llena justamente con cada calce que Christian confirma.
+
+    **Cuando dos cargos compiten por el mismo gasto gana el más cercano al
+    vencimiento, no el más antiguo.** Se arman todas las parejas posibles y se
+    reparten de la más fuerte a la más débil, en vez de recorrer los cargos por
+    fecha y que el primero se lleve lo que encuentre. Lo arregló el caso de la
+    contadora (2026-12-08): el gasto "Contadora" de $50.000 vencía el 5-dic y
+    había dos cargos de ese monto, uno del 30-nov a la cuenta del propio
+    Christian y el del 7-dic a la contadora. El viejo llegaba primero, se
+    quedaba con el gasto, y el verdadero no alcanzaba a aparecer ni como
+    alternativa — aunque caía más cerca del vencimiento (4 días contra 5).
     """
-    calces, revisar, sin_calce = [], [], []
-    tomados = set()
-    for cargo in sorted(cargos, key=lambda c: (c["fecha"], c["id"])):
-        candidatos, metodo = _candidatos(cargo, gastos, tomados)
-        if not candidatos:
-            sin_calce.append(cargo)
+    pares = []
+    for cargo in cargos:
+        candidatos, metodo = _candidatos(cargo, gastos, tomados=set())
+        for gasto in candidatos:
+            pares.append((cargo, gasto, metodo, candidatos))
+
+    calces, revisar = [], []
+    gastos_tomados, cargos_tomados = set(), set()
+    for cargo, gasto, metodo, candidatos in sorted(pares, key=_fuerza):
+        if gasto["id"] in gastos_tomados or cargo["id"] in cargos_tomados:
             continue
-        elegido = candidatos[0] if len(candidatos) == 1 else _mas_cercano(cargo, candidatos)
-        tomados.add(elegido["id"])
-        fila = dict(cargo=cargo, gasto=elegido, metodo=metodo,
+        gastos_tomados.add(gasto["id"])
+        cargos_tomados.add(cargo["id"])
+        fila = dict(cargo=cargo, gasto=gasto, metodo=metodo,
                     rut=rut_del_cargo(cargo["descripcion"]),
                     opciones=[g["id"] for g in candidatos])
         seguro = metodo == "rut_y_monto" and len(candidatos) == 1
         (calces if seguro else revisar).append(fila)
-    return calces, revisar, sin_calce
+
+    asignados = {f["cargo"]["id"] for f in calces + revisar}
+    sin_calce = [c for c in sorted(cargos, key=lambda c: (c["fecha"], c["id"]))
+                 if c["id"] not in asignados]
+    orden = lambda f: (f["cargo"]["fecha"], f["cargo"]["id"])
+    return sorted(calces, key=orden), sorted(revisar, key=orden), sin_calce
 
 
 # --------------------------------------------------------------------------- #
