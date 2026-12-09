@@ -1,5 +1,5 @@
 {
-  "_snapshot_fecha": "2026-11-29",
+  "_snapshot_fecha": "2026-12-07",
   "cliente_desde": "2024-04-23",
   "comuna": "ANTOFAGASTA",
   "deuda_pendiente": 0,
@@ -7,21 +7,21 @@
   "estado": "activo",
   "facturas_emitidas": 12,
   "facturas_pendientes": 0,
-  "promedio_dias_pago": 9,
+  "promedio_dias_pago": 8,
   "razon_social": "INVERSIONES BARDOS SPA",
   "rut": "76922048-8",
   "top_productos": [
+    {
+      "cantidad": 25.0,
+      "nombre": "Paint it Black"
+    },
     {
       "cantidad": 22.0,
       "nombre": "West Coast IPA"
     },
     {
-      "cantidad": 21.0,
-      "nombre": "RIS"
-    },
-    {
       "cantidad": 4.0,
-      "nombre": "Paint it Black"
+      "nombre": "Stout Café"
     }
   ],
   "total_vendido": 6533331.0,

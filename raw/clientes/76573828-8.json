@@ -1,18 +1,18 @@
 {
-  "_snapshot_fecha": "2026-11-29",
+  "_snapshot_fecha": "2026-12-07",
   "cliente_desde": "2025-01-22",
   "comuna": "NUNOA",
-  "deuda_pendiente": 188750.0,
+  "deuda_pendiente": 0,
   "direccion": "IRARRAZAVAL 689",
   "estado": "activo",
   "facturas_emitidas": 13,
-  "facturas_pendientes": 1,
-  "promedio_dias_pago": 43,
+  "facturas_pendientes": 0,
+  "promedio_dias_pago": 41,
   "razon_social": "BROTHERS SPA",
   "rut": "76573828-8",
   "top_productos": [
     {
-      "cantidad": 9.0,
+      "cantidad": 11.0,
       "nombre": "Stout Café"
     },
     {
@@ -25,5 +25,5 @@
     }
   ],
   "total_vendido": 1649550.0,
-  "ultimo_pago": "2026-10-02"
+  "ultimo_pago": "2026-12-03"
 }

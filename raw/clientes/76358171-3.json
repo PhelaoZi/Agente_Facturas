@@ -1,5 +1,5 @@
 {
-  "_snapshot_fecha": "2026-12-02",
+  "_snapshot_fecha": "2026-12-07",
   "cliente_desde": "2024-01-31",
   "comuna": "LAS CONDES",
   "deuda_pendiente": 279961.0,
@@ -12,7 +12,7 @@
   "rut": "76358171-3",
   "top_productos": [
     {
-      "cantidad": 15.0,
+      "cantidad": 16.0,
       "nombre": "Cream Ale"
     },
     {

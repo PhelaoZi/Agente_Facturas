@@ -1,5 +1,5 @@
 {
-  "_snapshot_fecha": "2026-11-29",
+  "_snapshot_fecha": "2026-12-07",
   "cliente_desde": "2024-04-19",
   "comuna": "PROVIDENCIA",
   "deuda_pendiente": 188750.0,
@@ -16,12 +16,12 @@
       "nombre": "Cream Ale"
     },
     {
-      "cantidad": 3.0,
-      "nombre": "Black IPA"
+      "cantidad": 4.0,
+      "nombre": "Stout Café"
     },
     {
-      "cantidad": 2.0,
-      "nombre": "Stout Café"
+      "cantidad": 3.0,
+      "nombre": "Black IPA"
     }
   ],
   "total_vendido": 1661918.0,

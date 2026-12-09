@@ -1,5 +1,5 @@
 {
-  "_snapshot_fecha": "2026-11-29",
+  "_snapshot_fecha": "2026-12-07",
   "cliente_desde": "2025-07-23",
   "comuna": "SAN MIGUEL",
   "deuda_pendiente": 0,
@@ -7,21 +7,21 @@
   "estado": "activo",
   "facturas_emitidas": 6,
   "facturas_pendientes": 0,
-  "promedio_dias_pago": 8,
+  "promedio_dias_pago": 15,
   "razon_social": "INVERSIONES FDL SPA",
   "rut": "76990452-2",
   "top_productos": [
+    {
+      "cantidad": 13.0,
+      "nombre": "Stout Café"
+    },
     {
       "cantidad": 12.0,
       "nombre": "Cream Ale"
     },
     {
-      "cantidad": 12.0,
-      "nombre": "Stout Café"
-    },
-    {
       "cantidad": 1.0,
-      "nombre": "Scotch Ale"
+      "nombre": "Paint it Black"
     }
   ],
   "total_vendido": 544673.0,

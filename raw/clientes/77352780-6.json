@@ -1,5 +1,5 @@
 {
-  "_snapshot_fecha": "2026-12-02",
+  "_snapshot_fecha": "2026-12-07",
   "cliente_desde": "2024-01-24",
   "comuna": "NUNOA",
   "deuda_pendiente": 468711.0,
@@ -12,15 +12,15 @@
   "rut": "77352780-6",
   "top_productos": [
     {
-      "cantidad": 38.0,
+      "cantidad": 40.0,
       "nombre": "Scotch Ale"
     },
     {
-      "cantidad": 26.0,
+      "cantidad": 28.0,
       "nombre": "Cream Ale"
     },
     {
-      "cantidad": 10.0,
+      "cantidad": 13.0,
       "nombre": "Stout Café"
     }
   ],
