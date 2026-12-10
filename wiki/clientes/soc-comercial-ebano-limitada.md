@@ -14,7 +14,7 @@ ultima_actualizacion: 2026-12-09
 | Total vendido | $8.153.559 |
 | Facturas emitidas | 51 |
 | Facturas pendientes | 1 ($188.750) |
-| Promedio días de pago | 10 |
+| Promedio días de pago | 9 |
 | Último pago | 2026-12-09 |
 
 ## Estado de cuenta
@@ -26,7 +26,7 @@ ultima_actualizacion: 2026-12-09
 
 - Cliente desde **2024-01-24**
 - Frecuencia de compra: ~1 factura cada **21 días**
-- Comportamiento de pago: **rápido** (10 días promedio)
+- Comportamiento de pago: **rápido** (9 días promedio)
 - Producto principal: **Scotch Ale**
 
 ## Relacionados
@@ -45,6 +45,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-09: ⚠️ 1 factura(s) vencida(s) (>30 días): #4730 por $188.750.
 - 2026-12-09: ⚠️ 1 factura(s) vencida(s) (>30 días): #4776 por $188.750.
 - 2026-12-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4776 por $188.750.
 - 2026-12-02: ⚠️ 1 factura(s) vencida(s) (>30 días): #4776 por $188.750.
