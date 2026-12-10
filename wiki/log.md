@@ -62,6 +62,7 @@
 - **manual** (10:27): Actualizadas 73 ficha(s): A & C SERVICIOS GASTRONOMICOS LIMITADA, ALPINO LIMITADA, BAR CERVECERÍA ORIGINAL SPA, BEBIDA SOCIAL SPA, BIER BAR SPA y 68 más
 
 ## 2026-12-09
+- **conciliacion** (17:17): Actualizadas 1 ficha(s): NEUROGASTRONOMICA AMADEUS SPA
 - **correccion-ebano** (16:27): Actualizadas 1 ficha(s): SOC COMERCIAL EBANO LIMITADA
 - **conciliar_banco** (16:24): Actualizadas 2 ficha(s): VDT SPA, SOC COMERCIAL EBANO LIMITADA
 - **conciliacion** (08:16): Actualizadas 2 ficha(s): LE BISTROT DU VIET NAM LIMITADA, GR RESTAURANTES LIMITADA

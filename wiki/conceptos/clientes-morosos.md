@@ -1,6 +1,6 @@
 # Clientes morosos (>30 días vencidos)
 
-Actualizado: 2026-12-09 | 9 clientes con deuda vencida
+Actualizado: 2026-12-09 | 8 clientes con deuda vencida
 
 | Cliente | RUT | Facturas vencidas | Deuda |
 | --- | --- | --- | --- |
@@ -12,4 +12,3 @@ Actualizado: 2026-12-09 | 9 clientes con deuda vencida
 | [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] | 76364354-9 | 1 | $186.002 |
 | [[VDT SPA]] | 77220069-2 | 1 | $139.981 |
 | [[IMPORTADORA LES DIX VINS SPA]] | 76358171-3 | 1 | $139.981 |
-| [[NEUROGASTRONOMICA AMADEUS SPA]] | 77166721-K | 1 | $69.990 |

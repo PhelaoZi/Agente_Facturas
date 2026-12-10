@@ -2,7 +2,7 @@
 rut: 77166721-K
 razon_social: "NEUROGASTRONOMICA AMADEUS SPA"
 estado: activo
-ultima_actualizacion: 2026-12-07
+ultima_actualizacion: 2026-12-09
 ---
 
 # NEUROGASTRONOMICA AMADEUS SPA
@@ -13,19 +13,19 @@ ultima_actualizacion: 2026-12-07
 | --- | --- |
 | Total vendido | $2.568.253 |
 | Facturas emitidas | 34 |
-| Facturas pendientes | 2 ($164.038) |
+| Facturas pendientes | 1 ($94.048) |
 | Promedio días de pago | 38 |
-| Último pago | 2026-10-22 |
+| Último pago | 2026-12-09 |
 
 ## Estado de cuenta
 
-- 2 factura(s) pendiente(s) por $164.038
-- Último pago registrado: 2026-10-22
+- 1 factura(s) pendiente(s) por $94.048
+- Último pago registrado: 2026-12-09
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-03**
-- Frecuencia de compra: ~1 factura cada **31 días**
+- Frecuencia de compra: ~1 factura cada **32 días**
 - Comportamiento de pago: **normal** (38 días promedio)
 - Producto principal: **Scotch Ale**
 
