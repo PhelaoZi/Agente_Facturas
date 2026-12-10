@@ -28,22 +28,16 @@ Si no puede entender la entrada, deja pasar: un portero que se cae y bloquea
 todo es peor que el problema que vino a resolver.
 """
 import json
-import re
 import sys
+from pathlib import Path
 
-COMANDO = "python -m scripts.por_cobrar"
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent.parent))
 
-
-def normalizar(sql):
-    """Minúsculas y espacios colapsados, para que 'SUM (' y 'sum(' sean lo mismo."""
-    return re.sub(r"\s+", " ", (sql or "").lower())
-
-
-def es_pregunta_de_cobranza(sql):
-    s = normalizar(sql)
-    return ("ventas" in s
-            and re.search(r"fecha_pago\s+is\s+null", s) is not None
-            and re.search(r"sum\s*\(", s) is not None)
+try:
+    from app.negocio.cobranza_semanal import (COMANDO_POR_COBRAR,
+                                              es_pregunta_de_cobranza)
+except Exception:                      # sin el proyecto importable, deja pasar
+    es_pregunta_de_cobranza = None     # (hay un test que lo cacharia al tiro)
 
 
 def main():
@@ -56,10 +50,12 @@ def main():
 
     entrada = data.get("tool_input")
     sql = entrada.get("sql", "") if isinstance(entrada, dict) else ""
+    if es_pregunta_de_cobranza is None:
+        sys.exit(0)
     if es_pregunta_de_cobranza(sql):
         print(
             "BLOQUEADO: esto es la pregunta de cobranza y no se contesta con SQL.\n"
-            f"Usa: {COMANDO}\n"
+            f"Usa: {COMANDO_POR_COBRAR}\n"
             "\n"
             "Ese comando aplica el plazo comercial de 30 dias (no el ritmo de pago\n"
             "de cada cliente, que es otra cosa) y suma el total en codigo, sobre las\n"

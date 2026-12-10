@@ -17,6 +17,7 @@ a los 31 lleva tres semanas de más. La lista del lunes usa el plazo, que es lo
 acordado y lo que se puede reclamar; la cartera usa el ritmo, que es lo que de
 verdad anticipa el problema.
 """
+import re
 from collections import defaultdict
 from datetime import date, timedelta
 
@@ -24,6 +25,27 @@ from app.negocio import flujo
 
 PLAZO_COBRO = 30
 SEMANAS_PROYECTADAS = 4
+
+COMANDO_POR_COBRAR = "python -m scripts.por_cobrar"
+
+
+def es_pregunta_de_cobranza(sql):
+    """¿Este SQL está preguntando cuánto le deben a Zigurat?
+
+    Lo usan los dos frenos que impiden contestarla con SQL escrito al vuelo: el
+    hook de Claude Code (`.claude/hooks/check_cobranza_con_comando.py`) y el SQL
+    libre del chat del dashboard. Vive acá, con el criterio que protege, para
+    que no haya dos definiciones que se puedan separar.
+
+    Reconoce solo la combinación que es casi siempre esa pregunta: consulta
+    sobre `ventas`, filtrando las no pagadas, **y además** sumando. El detalle
+    de facturas pendientes —lo que más se consulta— pasa sin ruido, porque un
+    freno que molesta termina apagado.
+    """
+    s = re.sub(r"\s+", " ", (sql or "").lower())
+    return ("ventas" in s
+            and re.search(r"fecha_pago\s+is\s+null", s) is not None
+            and re.search(r"sum\s*\(", s) is not None)
 
 
 def _ficha_factura(fila, hoy):

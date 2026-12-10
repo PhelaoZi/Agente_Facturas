@@ -22,6 +22,7 @@ from app.agent.system_prompt import SYSTEM_PROMPT
 from app.agent.tools_negocio import UMBRAL_TABLA, build_negocio_server
 from app.agent.tools_acciones import build_acciones_server
 from app.canvas.artifacts import Collector
+from app.negocio import cobranza_semanal
 from app.config import DB_URL, PROJECT_ROOT
 
 # Límite de turns e historial
@@ -262,6 +263,16 @@ def ejecutar_sql_local(sql_str: str, resultados=None) -> str:
     consulta = (sql_str or "").strip().rstrip(";").strip()
     if not consulta:
         return "Error: consulta vacía."
+    # Capa 0: la pregunta de cobranza no se contesta con SQL escrito al vuelo.
+    # El 2026-12-09 se respondio asi, usando el ritmo de pago de cada cliente
+    # en vez del plazo comercial, y faltaron dos facturas. El criterio correcto
+    # ya vive en una herramienta; esto manda para alla en vez de dejar que cada
+    # consulta lo reinvente.
+    if cobranza_semanal.es_pregunta_de_cobranza(consulta):
+        return ("Error: eso es la pregunta de cobranza y no se contesta con SQL. "
+                "Usa la herramienta `facturas_vencidas` (lo vencido, con el plazo "
+                "comercial de 30 dias) o `deuda_total` (todo lo pendiente). Las dos "
+                "aplican el criterio correcto y suman el total en codigo.")
     if not re.match(r"^(select|with)\b", consulta, re.IGNORECASE):
         return ("Error: solo se permiten consultas de lectura (SELECT o WITH). "
                 "Para modificar datos usa las herramientas de acciones, que "
