@@ -37,6 +37,17 @@ def factura(folio, fecha, monto, rut="1-9", cliente="CLIENTE", estado="activo"):
 
 
 @pytest.fixture
+def informe_todas(monkeypatch):
+    """El texto de `--todas`: la deuda viva completa, vencida o no."""
+    def _informe(filas, ritmos=None):
+        monkeypatch.setattr(cs.flujo, "obtener_avg_dias_por_cliente",
+                            lambda cur: ritmos or {})
+        datos = cs.armar(CursorFalso(filas), hoy=HOY)
+        return "\n".join(por_cobrar.render_todas(datos))
+    return _informe
+
+
+@pytest.fixture
 def informe(monkeypatch):
     """Devuelve el texto que imprimiría el comando con esas facturas."""
     def _informe(filas, ritmos=None):
@@ -117,3 +128,33 @@ def test_un_cliente_incobrable_no_suma(informe):
 def test_el_encabezado_dice_el_plazo_con_que_se_armo(informe):
     """Para que quien lea la salida sepa con qué regla se hizo, sin preguntar."""
     assert "plazo comercial 30 días" in informe([])
+
+
+# ─── La lista completa ───────────────────────────────────────────────────────
+
+def _cifra(linea):
+    """El primer monto de una linea, como entero. Sin regex: menos que romper."""
+    trozo = linea.split("$", 1)[1]
+    return int("".join(c for c in trozo if c.isdigit() or c == ".").replace(".", ""))
+
+
+def test_todas_incluye_las_en_plazo_y_su_total_tambien_cuadra(informe_todas):
+    texto = informe_todas([
+        factura(1, date(2026, 10, 20), 100_000, "1-9", "VENCIDA"),
+        factura(2, date(2026, 11, 20), 50_000, "2-7", "EN PLAZO"),
+    ])
+    montos = _montos_de_las_facturas(texto)
+    assert sorted(montos) == [50_000, 100_000]
+    total = _cifra(next(l for l in texto.splitlines() if "TOTAL PENDIENTE" in l))
+    assert total == sum(montos) == 150_000
+
+
+def test_todas_distingue_lo_vencido_de_lo_que_no(informe_todas):
+    """Sin la distincion la lista sirve para mirar pero no para salir a cobrar,
+    que es justo la confusion que hay que evitar."""
+    texto = informe_todas([
+        factura(1, date(2026, 10, 20), 100_000, "1-9", "VENCIDA"),
+        factura(2, date(2026, 11, 20), 50_000, "2-7", "EN PLAZO"),
+    ])
+    assert "dias vencida" in texto and "vence 2026-12-20" in texto
+    assert _cifra(next(l for l in texto.splitlines() if "ya vencido" in l)) == 100_000

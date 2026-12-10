@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """Qué facturas se pueden cobrar hoy. Una sola respuesta, con su total.
 
-    python -m scripts.por_cobrar
+    python -m scripts.por_cobrar            # lo vencido: lo que se reclama hoy
+    python -m scripts.por_cobrar --todas    # + las que siguen dentro del plazo
 
 POR QUE EXISTE
 --------------
@@ -47,6 +48,36 @@ def pesos(n):
     return "$" + f"{int(n):,}".replace(",", ".")
 
 
+def render_todas(datos):
+    """Toda la deuda viva, vencida o no. Los totales salen del dict, no de aca."""
+    out = [
+        "=" * ANCHO,
+        f"TODO LO PENDIENTE AL {date.fromisoformat(datos['hoy']).strftime('%d-%m-%Y')}"
+        f"  ·  plazo comercial {datos['plazo']} dias",
+        "=" * ANCHO,
+    ]
+    for c in datos["cartera"]:
+        marca = "   <-- tiene vencidas" if c["en_cobro"] else ""
+        out.append(f"  {c['nombre'][:44]:<44} {pesos(c['total']):>12}{marca}")
+        for f in c["facturas"]:
+            estado = (f"{f['atraso']} dias vencida" if f["atraso"] > 0
+                      else f"vence {f['vence']}")
+            out.append(f"      {f['folio']}   emitida {f['fecha']}   "
+                       f"{pesos(f['monto']):>10}   {estado}")
+    out += [
+        "-" * ANCHO,
+        f"  TOTAL PENDIENTE: {datos['cartera_facturas']} factura(s) de "
+        f"{len(datos['cartera'])} cliente(s)"
+        f"{pesos(datos['cartera_total']):>{ANCHO - 45}}",
+        f"    de eso, ya vencido:{pesos(datos['cobro_total']):>{ANCHO - 25}}",
+        "=" * ANCHO,
+    ]
+    if datos["incobrable_facturas"]:
+        out.append(f"  Aparte: {datos['incobrable_facturas']} factura(s) de clientes "
+                   f"marcados incobrables ({pesos(datos['incobrable_total'])})")
+    return out
+
+
 def render(datos):
     """Las líneas del informe. Recibe lo que devuelve `armar`, no toca la base."""
     out = [
@@ -80,11 +111,13 @@ def render(datos):
     return out
 
 
-def main():
+def main(argv=None):
+    argv = sys.argv[1:] if argv is None else argv
+    todas = "--todas" in argv
     from app.dashboard import get_conn
     with closing(get_conn()) as conn, conn.cursor() as cur:
         datos = cobranza_semanal.armar(cur)
-    print("\n".join(render(datos)))
+    print("\n".join(render_todas(datos) if todas else render(datos)))
     return 0
 
 
