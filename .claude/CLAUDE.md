@@ -440,11 +440,31 @@ GROUP BY v.rut_cliente, c.razon_social
 ORDER BY total_real DESC;
 ```
 
-### Cuándo usar MCP vs /consultar-ventas
+### Las cifras no se calculan a mano. Nunca
 
-- **Consultas de negocio frecuentes** → siempre `/consultar-ventas` (usa query_ventas.py con queries probadas)
-- **Consultas ad-hoc** → MCP está bien, pero verificar que el SQL cumpla las reglas de arriba
-- **Si MCP da resultados raros** → agregar el comando a `query_ventas.py`
+**Ninguna cifra que llegue a Christian puede salir de una suma del agente.**
+Sale de la salida de un comando, o de una fila que devolvió la base. Sumar dos
+montos "mentalmente" para escribir un total está prohibido aunque sean dos.
+
+Pasó el 2026-12-09: a la pregunta "¿qué me queda por cobrar?" la respuesta se
+armó con un SQL al vuelo, con un criterio inventado, y el total se sumó a mano
+—$70.000 de más—. Dos facturas quedaron fuera. Con la contabilidad de la
+empresa de por medio, una cifra que no se puede verificar no es un detalle de
+estilo: es la diferencia entre poder trabajar con el agente o no.
+
+| Pregunta | Comando |
+|---|---|
+| ¿Qué me queda por cobrar? | `python -m scripts.por_cobrar` |
+| ¿Cuánto va a entrar las próximas semanas? | `python scripts/flujo_caja.py` |
+| ¿Cuánto cuesta producir X? | `python scripts/costo_sku.py` |
+| Dinero por cerveza | `mcp__negocio__ingreso_producto` o `v_ingreso_producto` |
+
+- **Si hay un comando, se usa el comando** y se cita su salida. No se reescribe
+  su criterio en SQL: ahí es donde se cuelan los criterios inventados.
+- **Consultas ad-hoc** → el MCP `postgres` está bien, pero el total lo calcula
+  el `SUM()`, no el agente, y el SQL cumple las reglas de arriba.
+- **Si una pregunta frecuente no tiene comando**, se escribe el comando con sus
+  tests, no se improvisa el SQL cada vez.
 
 ---
 
@@ -485,9 +505,19 @@ una carga masiva del 2026-01-25 que insertó conciliaciones sin `fecha_pago`).
 ### Cómo consultar deuda — siempre así
 
 ```bash
-/consultar-ventas → pendientes --nombre "VDT SPA"   # deuda de un cliente (nombre o RUT)
-/consultar-ventas → pendientes                       # deuda total (213 facturas)
+python -m scripts.por_cobrar     # lo cobrable hoy, por cliente, con su total
 ```
+
+**"Por cobrar" es el plazo comercial de 30 días, no el ritmo del cliente.** El
+comando lee la misma capa que arma la página del lunes
+(`app/negocio/cobranza_semanal.armar`), así que el chat y la cobranza no pueden
+contradecirse, y el total lo suma el código sobre las mismas filas que imprime
+— hay un test que lo exige (`tests/test_por_cobrar.py`).
+
+Filtrar por el ritmo de cada cliente devuelve una lista distinta y equivocada:
+A&C paga a 40 días, así que a los 35 "no tocaba" aunque la factura ya fuera
+reclamable. El ritmo ordena la cartera y proyecta la caja; no decide qué se
+cobra.
 
 ```sql
 -- Query canónica de facturas pendientes de cobro
