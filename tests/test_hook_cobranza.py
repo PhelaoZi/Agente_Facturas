@@ -71,3 +71,22 @@ def test_deja_pasar_lo_demas(sql):
 def test_una_entrada_rara_deja_pasar_en_vez_de_bloquear_todo(entrada):
     """Un portero que revienta bloquearía cualquier consulta a la base."""
     assert correr(entrada).returncode == PASA
+
+
+# ─── Los dos frenos no se pueden separar ─────────────────────────────────────
+
+CASOS = json.loads((Path(__file__).resolve().parent / "fixtures" /
+                    "sql_cobranza.json").read_text(encoding="utf-8"))
+
+
+@pytest.mark.parametrize("sql", CASOS["bloquear"])
+def test_corta_todos_los_casos_compartidos(sql):
+    """La misma lista que lee la suite de Deno del chat de la nube. El criterio
+    esta escrito dos veces —Python y TypeScript— porque corren en runtimes
+    distintos; compartir los casos es lo unico que impide que se separen."""
+    assert con_sql(sql).returncode == BLOQUEADO
+
+
+@pytest.mark.parametrize("sql", CASOS["pasar"])
+def test_deja_pasar_todos_los_casos_compartidos(sql):
+    assert con_sql(sql).returncode == PASA

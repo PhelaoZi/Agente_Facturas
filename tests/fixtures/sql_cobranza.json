@@ -1,0 +1,16 @@
+{
+  "_por_que": "Los mismos casos para los dos frenos. El criterio esta escrito dos veces porque corren en runtimes distintos (Python en el PC, TypeScript en la nube) y no hay forma de compartir el codigo; compartir los casos es lo que impide que se separen.",
+  "bloquear": [
+    "SELECT SUM(monto_total) FROM ventas WHERE fecha_pago IS NULL",
+    "select sum(coalesce(monto_total_ajustado, monto_total)) from ventas where tipo_documento != 61 and fecha_pago is null",
+    "SELECT SUM (monto_total) FROM VENTAS WHERE fecha_pago   IS   NULL",
+    "SELECT c.razon_social, SUM(v.monto_total) FROM ventas v JOIN clientes c ON c.rut_cliente = v.rut_cliente WHERE v.fecha_pago IS NULL GROUP BY 1"
+  ],
+  "pasar": [
+    "SELECT folio, fecha, monto_total FROM ventas WHERE fecha_pago IS NULL",
+    "SELECT folio FROM ventas WHERE fecha_pago IS NULL AND rut_cliente = '77352780-6'",
+    "SELECT SUM(monto_total) FROM ventas WHERE fecha >= '2026-01-01'",
+    "SELECT SUM(monto_cargo) FROM movimientos_banco WHERE fecha_pago IS NULL",
+    "SELECT nombre, precio_neto_unitario FROM maestro_insumos"
+  ]
+}

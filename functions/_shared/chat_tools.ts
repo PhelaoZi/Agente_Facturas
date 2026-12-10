@@ -68,6 +68,25 @@ export function precioVentaSku(nombreCerveza: string, formato: string): number |
   return null;
 }
 
+/**
+ * Esta consulta esta preguntando cuanto le deben a Zigurat?
+ *
+ * Gemelo de `es_pregunta_de_cobranza` en app/negocio/cobranza_semanal.py. Esta
+ * escrito dos veces porque corren en runtimes distintos y no hay como
+ * compartir el codigo; lo que los mantiene juntos son los casos de
+ * tests/fixtures/sql_cobranza.json, que las dos suites leen.
+ *
+ * Reconoce solo la combinacion que es casi siempre esa pregunta: consulta
+ * sobre `ventas`, filtrando las no pagadas, y ademas sumando. El detalle de
+ * facturas pendientes pasa sin ruido: un freno que molesta termina apagado.
+ */
+export function esPreguntaDeCobranza(sql: string): boolean {
+  const s = (sql ?? "").toLowerCase().replace(/\s+/g, " ");
+  return s.includes("ventas") &&
+    /fecha_pago\s+is\s+null/.test(s) &&
+    /sum\s*\(/.test(s);
+}
+
 export const TOOLS = [
   { name: "deuda_total",
     description: "Deuda total pendiente de cobro, con desglose por antiguedad (dias desde la emision de la factura).",
@@ -257,7 +276,10 @@ export async function ejecutarTool(
         FROM v_pendientes WHERE dias_desde_emision > ${dias}
         ORDER BY dias_desde_emision DESC`;
       if (!filas.length) return `Ninguna factura pendiente con mas de ${dias} dias.`;
-      return `${filas.length} facturas con mas de ${dias} dias:\n` + filas.map((f) =>
+      // El total va en la respuesta a proposito: sin el, el modelo suma las
+      // lineas de cabeza y ahi es donde se cuelan los errores de plata.
+      const total = filas.reduce((acc, f) => acc + num(f.total), 0);
+      return `${filas.length} facturas con mas de ${dias} dias, ${formatearPesos(total)} en total:\n` + filas.map((f) =>
         `- Folio ${f.folio} ${f.razon_social}: ${formatearPesos(num(f.total))}, ${num(f.dias_desde_emision)}d`).join("\n");
     }
     case "ventas_total": {
@@ -625,6 +647,15 @@ export async function ejecutarTool(
       }
       if (cruda.includes(";")) {
         return "Error: una sola sentencia por consulta (sin ';').";
+      }
+      // La pregunta de cobranza tiene herramienta propia, con el plazo de 30
+      // dias y el total sumado en codigo. Contestarla con SQL al vuelo es como
+      // se respondio mal el 2026-12-09 en el PC: criterio inventado y suma a
+      // mano.
+      if (esPreguntaDeCobranza(cruda)) {
+        return "Error: eso es la pregunta de cobranza y no se contesta con SQL. " +
+          "Usa `facturas_vencidas` (lo vencido, plazo comercial de 30 dias) o " +
+          "`deuda_total` (todo lo pendiente). Las dos traen el total ya sumado.";
       }
       if (!sql.begin) return "Error: este entorno no soporta consulta_sql.";
       const MAX_FILAS = 100;
