@@ -2,7 +2,7 @@
 rut: 77220069-2
 razon_social: "VDT SPA"
 estado: activo
-ultima_actualizacion: 2026-12-07
+ultima_actualizacion: 2026-12-09
 ---
 
 # VDT SPA
@@ -13,14 +13,14 @@ ultima_actualizacion: 2026-12-07
 | --- | --- |
 | Total vendido | $12.157.313 |
 | Facturas emitidas | 106 |
-| Facturas pendientes | 6 ($775.554) |
+| Facturas pendientes | 5 ($608.038) |
 | Promedio días de pago | 54 |
-| Último pago | 2026-10-10 |
+| Último pago | 2026-12-09 |
 
 ## Estado de cuenta
 
-- 6 factura(s) pendiente(s) por $775.554
-- Último pago registrado: 2026-10-10
+- 5 factura(s) pendiente(s) por $608.038
+- Último pago registrado: 2026-12-09
 
 ## Patrón de comportamiento
 
@@ -45,6 +45,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-09: ⚠️ 1 factura(s) vencida(s) (>30 días): #4825 por $139.981.
 - 2026-12-07: ⚠️ 2 factura(s) vencida(s) (>30 días): #4821, #4825 por $307.497.
 - 2026-12-02: ⚠️ 3 factura(s) vencida(s) (>30 días): #4821, #4400, #4525 por $167.516.
 - 2026-12-02: 📄 1 factura(s) nueva(s) desde 2026-11-29.

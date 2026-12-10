@@ -2,7 +2,7 @@
 rut: 77352780-6
 razon_social: "SOC COMERCIAL EBANO LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-12-07
+ultima_actualizacion: 2026-12-09
 ---
 
 # SOC COMERCIAL EBANO LIMITADA
@@ -13,14 +13,14 @@ ultima_actualizacion: 2026-12-07
 | --- | --- |
 | Total vendido | $8.153.559 |
 | Facturas emitidas | 51 |
-| Facturas pendientes | 2 ($468.711) |
+| Facturas pendientes | 1 ($188.750) |
 | Promedio días de pago | 10 |
-| Último pago | 2026-11-25 |
+| Último pago | 2026-12-09 |
 
 ## Estado de cuenta
 
-- 2 factura(s) pendiente(s) por $468.711
-- Último pago registrado: 2026-11-25
+- 1 factura(s) pendiente(s) por $188.750
+- Último pago registrado: 2026-12-09
 
 ## Patrón de comportamiento
 
@@ -45,6 +45,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-09: ⚠️ 1 factura(s) vencida(s) (>30 días): #4776 por $188.750.
 - 2026-12-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4776 por $188.750.
 - 2026-12-02: ⚠️ 1 factura(s) vencida(s) (>30 días): #4776 por $188.750.
 - 2026-12-02: 📄 1 factura(s) nueva(s) desde 2026-11-29.

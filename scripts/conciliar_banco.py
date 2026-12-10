@@ -38,9 +38,13 @@ from itertools import combinations
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 try:
-    from _wiki import actualizar_fichas          # ejecutado como script
+    from _console import force_utf8              # ejecutado como script
+    from _wiki import actualizar_fichas
 except ImportError:
-    from scripts._wiki import actualizar_fichas  # importado como paquete (tests)
+    from scripts._console import force_utf8      # importado como paquete (tests)
+    from scripts._wiki import actualizar_fichas
+
+force_utf8()
 
 try:
     import psycopg2

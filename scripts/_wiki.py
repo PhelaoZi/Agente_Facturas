@@ -21,6 +21,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+try:
+    from _console import force_utf8          # ejecutado como script
+except ImportError:
+    from scripts._console import force_utf8  # importado como paquete (tests)
+
 TIMEOUT_SEG = 300
 
 
@@ -32,6 +37,12 @@ def actualizar_fichas(ruts, origen, ejecutar=subprocess.run):
     ruts = [r for r in dict.fromkeys(ruts) if r]   # sin repetidos, sin vacíos
     if not ruts:
         return True
+
+    # La consola se configura acá y no solo en el script que llama: este
+    # enganche corre DESPUES de escribir la plata, y una flecha impresa en una
+    # consola cp1252 bastaba para matar el proceso con la conciliacion ya
+    # guardada. Un aviso no puede voltear lo que vino a avisar.
+    force_utf8()
 
     script = Path(__file__).resolve().parent / "wiki_update.py"
     print(f"\n→ Actualizando la wiki ({len(ruts)} cliente(s))...")
