@@ -68,4 +68,5 @@
 - **conciliacion** (08:16): Actualizadas 2 ficha(s): LE BISTROT DU VIET NAM LIMITADA, GR RESTAURANTES LIMITADA
 
 ## 2026-12-10
+- **conciliar_banco** (18:29): Actualizadas 1 ficha(s): RESTAURANTE MARINA SPA
 - **sync_db** (18:25): Actualizadas 4 ficha(s): RESTOBAR RUBIK LIMITADA, RESTAURANTE MARINA SPA, SOC COMERCIAL EBANO LIMITADA, IMPORTADORA LES DIX VINS SPA

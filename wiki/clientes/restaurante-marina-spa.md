@@ -13,14 +13,14 @@ ultima_actualizacion: 2026-12-10
 | --- | --- |
 | Total vendido | $13.723.751 |
 | Facturas emitidas | 102 |
-| Facturas pendientes | 3 ($629.913) |
+| Facturas pendientes | 2 ($349.952) |
 | Promedio días de pago | 32 |
-| Último pago | 2026-11-26 |
+| Último pago | 2026-12-10 |
 
 ## Estado de cuenta
 
-- 3 factura(s) pendiente(s) por $629.913
-- Último pago registrado: 2026-11-26
+- 2 factura(s) pendiente(s) por $349.952
+- Último pago registrado: 2026-12-10
 
 ## Patrón de comportamiento
 
