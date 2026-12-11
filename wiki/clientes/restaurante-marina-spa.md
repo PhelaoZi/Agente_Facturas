@@ -2,7 +2,7 @@
 rut: 77126823-4
 razon_social: "RESTAURANTE MARINA SPA"
 estado: activo
-ultima_actualizacion: 2026-12-07
+ultima_actualizacion: 2026-12-10
 ---
 
 # RESTAURANTE MARINA SPA
@@ -11,15 +11,15 @@ ultima_actualizacion: 2026-12-07
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $13.583.770 |
-| Facturas emitidas | 101 |
-| Facturas pendientes | 2 ($489.932) |
+| Total vendido | $13.723.751 |
+| Facturas emitidas | 102 |
+| Facturas pendientes | 3 ($629.913) |
 | Promedio días de pago | 32 |
 | Último pago | 2026-11-26 |
 
 ## Estado de cuenta
 
-- 2 factura(s) pendiente(s) por $489.932
+- 3 factura(s) pendiente(s) por $629.913
 - Último pago registrado: 2026-11-26
 
 ## Patrón de comportamiento
@@ -45,6 +45,8 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-10: 📄 1 factura(s) nueva(s) desde 2026-12-07.
+- 2026-12-10: 📈 Deuda pendiente aumentó en $139.981.
 - 2026-11-29: ⚠️ 2 factura(s) vencida(s) (>30 días): #4491, #4568 por $0.
 - 2026-11-29: 💰 Pagó 2 facturas juntas el 2026-11-26.
 - 2026-11-29: 📄 13 factura(s) nueva(s) desde 2026-08-16.

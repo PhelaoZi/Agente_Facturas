@@ -1,18 +1,18 @@
 {
-  "_snapshot_fecha": "2026-12-07",
+  "_snapshot_fecha": "2026-12-10",
   "cliente_desde": "2024-01-31",
   "comuna": "LAS CONDES",
-  "deuda_pendiente": 279961.0,
+  "deuda_pendiente": 368991.0,
   "direccion": "AVENIDA VITACURA 2935  102",
   "estado": "activo",
-  "facturas_emitidas": 4,
-  "facturas_pendientes": 3,
+  "facturas_emitidas": 5,
+  "facturas_pendientes": 4,
   "promedio_dias_pago": 34,
   "razon_social": "IMPORTADORA LES DIX VINS SPA",
   "rut": "76358171-3",
   "top_productos": [
     {
-      "cantidad": 16.0,
+      "cantidad": 17.0,
       "nombre": "Cream Ale"
     },
     {
@@ -20,6 +20,6 @@
       "nombre": "Scotch Ale"
     }
   ],
-  "total_vendido": 333631.0,
+  "total_vendido": 422661.0,
   "ultimo_pago": "2024-03-05"
 }

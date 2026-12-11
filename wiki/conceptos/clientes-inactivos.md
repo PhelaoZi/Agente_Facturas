@@ -1,6 +1,6 @@
 # Clientes inactivos (>60 días sin compra)
 
-Actualizado: 2026-12-09 | 43 clientes inactivos
+Actualizado: 2026-12-10 | 43 clientes inactivos
 
 | Cliente | RUT | Última factura |
 | --- | --- | --- |

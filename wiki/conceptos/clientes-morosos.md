@@ -1,6 +1,6 @@
 # Clientes morosos (>30 días vencidos)
 
-Actualizado: 2026-12-09 | 8 clientes con deuda vencida
+Actualizado: 2026-12-10 | 8 clientes con deuda vencida
 
 | Cliente | RUT | Facturas vencidas | Deuda |
 | --- | --- | --- | --- |

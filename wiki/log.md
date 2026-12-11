@@ -66,3 +66,6 @@
 - **correccion-ebano** (16:27): Actualizadas 1 ficha(s): SOC COMERCIAL EBANO LIMITADA
 - **conciliar_banco** (16:24): Actualizadas 2 ficha(s): VDT SPA, SOC COMERCIAL EBANO LIMITADA
 - **conciliacion** (08:16): Actualizadas 2 ficha(s): LE BISTROT DU VIET NAM LIMITADA, GR RESTAURANTES LIMITADA
+
+## 2026-12-10
+- **sync_db** (18:25): Actualizadas 4 ficha(s): RESTOBAR RUBIK LIMITADA, RESTAURANTE MARINA SPA, SOC COMERCIAL EBANO LIMITADA, IMPORTADORA LES DIX VINS SPA
