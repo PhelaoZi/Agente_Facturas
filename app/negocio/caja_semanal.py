@@ -173,11 +173,10 @@ def proyectar(hoy, saldo, facturas, pagos):
 def _leer_saldo(cur, hoy):
     cur.execute("SELECT monto::bigint AS monto, fecha FROM caja_saldo_observado WHERE id=1")
     manual = cur.fetchone()
-    cur.execute("""
-        SELECT saldo_diario::bigint AS monto, fecha FROM movimientos_banco
-        WHERE saldo_diario IS NOT NULL ORDER BY fecha DESC, id DESC LIMIT 1
-    """)
-    banco = cur.fetchone()
+    # Saldo de la casilla del banco (ver flujo.SQL_SALDO_BANCO), no deducido de movimientos.
+    cur.execute(flujo.SQL_SALDO_BANCO)
+    fila = cur.fetchone()
+    banco = {"monto": int(fila["saldo"]), "fecha": fila["fecha"]} if fila else None
     if manual and (not banco or manual["fecha"] >= min(banco["fecha"], hoy)):
         return {**manual, "fuente": "Saldo confirmado"}
     return {**banco, "fuente": "Cartola en la base"} if banco else None

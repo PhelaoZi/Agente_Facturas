@@ -458,6 +458,16 @@ estilo: es la diferencia entre poder trabajar con el agente o no.
 | ¿Cuánto va a entrar las próximas semanas? | `python scripts/flujo_caja.py` |
 | ¿Cuánto cuesta producir X? | `python scripts/costo_sku.py` |
 | Dinero por cerveza | `mcp__negocio__ingreso_producto` o `v_ingreso_producto` |
+| ¿Cuánto tengo en el banco? | La línea "Saldo según el banco" de `import_cartola.py`, o `SELECT * FROM saldo_banco ORDER BY consultado_en DESC LIMIT 1` |
+
+**El saldo del banco es la casilla "Saldo Total" de la cartola, con su hora.**
+Nunca el saldo corrido de una fila de movimientos: dentro de un día el banco
+los lista del más nuevo al más viejo, y tomar "el último" dio dos veces un
+saldo falso (2026-12-10: $940.880 contra $862.410; 2026-12-14: $848.094
+contra $813.094), también en Caja, flujo y teléfono. Ahora todos leen
+`saldo_banco` por `flujo.SQL_SALDO_BANCO`, y si la casilla no calza con el
+movimiento más reciente el script no da ningún saldo. Al informarlo, citar la
+hora de la cartola.
 
 - **Si hay un comando, se usa el comando** y se cita su salida. No se reescribe
   su criterio en SQL: ahí es donde se cuelan los criterios inventados.

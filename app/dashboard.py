@@ -53,6 +53,7 @@ if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
 from app.negocio import cotizaciones, cotizaciones_parseo, importador  # noqa: E402
+from app.negocio.flujo import SQL_SALDO_BANCO  # noqa: E402
 
 
 def _load_env() -> None:
@@ -214,17 +215,12 @@ def q_resumen(cur, cols, objs):
 
     # Saldo banco
     out["saldo_banco"] = None
-    if "movimientos_banco" in objs and "saldo_diario" in cols.get("movimientos_banco", set()):
-        try:
-            cur.execute("""
-                SELECT saldo_diario FROM movimientos_banco
-                WHERE saldo_diario IS NOT NULL ORDER BY fecha DESC, id DESC LIMIT 1
-            """)
-            row = cur.fetchone()
-            if row:
-                out["saldo_banco"] = row["saldo_diario"]
-        except Exception:
-            pass
+    # Saldo = casilla "Saldo Total" de la última cartola (ver flujo.SQL_SALDO_BANCO).
+    if "saldo_banco" in objs:
+        cur.execute(SQL_SALDO_BANCO)
+        row = cur.fetchone()
+        if row:
+            out["saldo_banco"] = row["saldo"]
     return out
 
 
@@ -555,12 +551,11 @@ def q_flujo_caja(cur, cols, objs):
     hoy = _dt.date.today(); horizonte = hoy + _dt.timedelta(weeks=SEM)
 
     saldo = 0.0; saldo_fecha = None
-    if "movimientos_banco" in objs and "saldo_diario" in cols.get("movimientos_banco", set()):
-        cur.execute("SELECT saldo_diario, fecha FROM movimientos_banco "
-                    "WHERE saldo_diario IS NOT NULL ORDER BY fecha DESC, id DESC LIMIT 1")
+    if "saldo_banco" in objs:  # casilla del banco, no deducido de movimientos
+        cur.execute(SQL_SALDO_BANCO)
         r = cur.fetchone()
-        if r and r.get("saldo_diario") is not None:
-            saldo = float(r["saldo_diario"]); saldo_fecha = r.get("fecha")
+        if r and r.get("saldo") is not None:
+            saldo = float(r["saldo"]); saldo_fecha = r.get("fecha")
 
     avg = {}
     if has_pago and has_dias:

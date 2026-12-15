@@ -12,18 +12,25 @@ AVG_DIAS_GLOBAL = 30
 MIN_FACTURAS_PARA_AVG = 3
 
 
+# Única consulta del saldo del banco: la casilla "Saldo Total" de la cartola más
+# reciente, que guarda import_cartola.py. NO deducirlo de movimientos_banco:
+# dentro de un día el orden de los ids no es el cronológico, y eso mostró un
+# saldo equivocado en Caja, flujo y teléfono (2026-12-14). La usan flujo,
+# caja_semanal, dashboard y sync_nube.
+SQL_SALDO_BANCO = """
+    SELECT saldo_total AS saldo, consultado_en::date AS fecha
+    FROM saldo_banco
+    ORDER BY consultado_en DESC
+    LIMIT 1
+"""
+
+
 def obtener_saldo_banco(cur):
-    """Último saldo_diario registrado en movimientos_banco -> (saldo, fecha)."""
-    cur.execute("""
-        SELECT saldo_diario, fecha
-        FROM movimientos_banco
-        WHERE saldo_diario IS NOT NULL
-        ORDER BY fecha DESC
-        LIMIT 1
-    """)
+    """Saldo informado por el banco en la última cartola -> (saldo, fecha)."""
+    cur.execute(SQL_SALDO_BANCO)
     row = cur.fetchone()
     if row:
-        return float(row["saldo_diario"]), row["fecha"]
+        return float(row["saldo"]), row["fecha"]
     return None, None
 
 
