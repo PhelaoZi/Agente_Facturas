@@ -2,7 +2,7 @@
 rut: 77352780-6
 razon_social: "SOC COMERCIAL EBANO LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-12-10
+ultima_actualizacion: 2026-12-15
 ---
 
 # SOC COMERCIAL EBANO LIMITADA
@@ -13,14 +13,14 @@ ultima_actualizacion: 2026-12-10
 | --- | --- |
 | Total vendido | $8.293.540 |
 | Facturas emitidas | 52 |
-| Facturas pendientes | 2 ($328.731) |
+| Facturas pendientes | 1 ($188.750) |
 | Promedio días de pago | 9 |
-| Último pago | 2026-12-09 |
+| Último pago | 2026-12-15 |
 
 ## Estado de cuenta
 
-- 2 factura(s) pendiente(s) por $328.731
-- Último pago registrado: 2026-12-09
+- 1 factura(s) pendiente(s) por $188.750
+- Último pago registrado: 2026-12-15
 
 ## Patrón de comportamiento
 
@@ -36,7 +36,7 @@ Clientes que también compran **Scotch Ale**:
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
 - [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
-- [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[GR RESTAURANTES SPA]] (76081959-K)
 - [[HERMANOS TORRE VILLAR LIMITADA]] (76079927-0)
 
 ## Inconsistencias
@@ -45,6 +45,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-15: ⚠️ 1 factura(s) vencida(s) (>30 días): #4730 por $188.750.
 - 2026-12-10: ⚠️ 1 factura(s) vencida(s) (>30 días): #4730 por $188.750.
 - 2026-12-10: 📄 1 factura(s) nueva(s) desde 2026-12-09.
 - 2026-12-10: 📈 Deuda pendiente aumentó en $139.981.

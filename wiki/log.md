@@ -76,4 +76,5 @@
 - **sync_db** (22:11): Actualizadas 1 ficha(s): GR RESTAURANTES SPA
 
 ## 2026-12-15
+- **conciliar_banco** (14:45): Actualizadas 2 ficha(s): RESTOBAR RUBIK LIMITADA, SOC COMERCIAL EBANO LIMITADA
 - **sync_db** (14:40): Actualizadas 3 ficha(s): CAFETERIA FYLGJA LIMITADA, IMPORTADORA LES DIX VINS SPA, COMERCIAL BACO SPA
