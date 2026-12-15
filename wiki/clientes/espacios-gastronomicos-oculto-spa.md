@@ -2,7 +2,7 @@
 rut: 77290617-K
 razon_social: "ESPACIOS GASTRONOMICOS OCULTO SPA"
 estado: activo
-ultima_actualizacion: 2026-12-07
+ultima_actualizacion: 2026-12-14
 ---
 
 # ESPACIOS GASTRONOMICOS OCULTO SPA
@@ -13,19 +13,19 @@ ultima_actualizacion: 2026-12-07
 | --- | --- |
 | Total vendido | $3.813.857 |
 | Facturas emitidas | 36 |
-| Facturas pendientes | 2 ($164.038) |
+| Facturas pendientes | 1 ($94.048) |
 | Promedio días de pago | 14 |
-| Último pago | 2026-11-23 |
+| Último pago | 2026-12-14 |
 
 ## Estado de cuenta
 
-- 2 factura(s) pendiente(s) por $164.038
-- Último pago registrado: 2026-11-23
+- 1 factura(s) pendiente(s) por $94.048
+- Último pago registrado: 2026-12-14
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-06-05**
-- Frecuencia de compra: ~1 factura cada **25 días**
+- Frecuencia de compra: ~1 factura cada **26 días**
 - Comportamiento de pago: **rápido** (14 días promedio)
 - Producto principal: **Scotch Ale**
 
@@ -36,7 +36,7 @@ Clientes que también compran **Scotch Ale**:
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
 - [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
-- [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[GR RESTAURANTES SPA]] (76081959-K)
 - [[HERMANOS TORRE VILLAR LIMITADA]] (76079927-0)
 
 ## Inconsistencias

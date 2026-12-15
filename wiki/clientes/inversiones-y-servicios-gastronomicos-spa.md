@@ -2,7 +2,7 @@
 rut: 76701686-7
 razon_social: "INVERSIONES Y SERVICIOS GASTRONOMICOS SPA"
 estado: activo
-ultima_actualizacion: 2026-12-07
+ultima_actualizacion: 2026-12-14
 ---
 
 # INVERSIONES Y SERVICIOS GASTRONOMICOS SPA
@@ -13,14 +13,14 @@ ultima_actualizacion: 2026-12-07
 | --- | --- |
 | Total vendido | $16.092.143 |
 | Facturas emitidas | 91 |
-| Facturas pendientes | 5 ($838.052) |
+| Facturas pendientes | 4 ($590.050) |
 | Promedio días de pago | 36 |
-| Último pago | 2026-12-03 |
+| Último pago | 2026-12-14 |
 
 ## Estado de cuenta
 
-- 5 factura(s) pendiente(s) por $838.052
-- Último pago registrado: 2026-12-03
+- 4 factura(s) pendiente(s) por $590.050
+- Último pago registrado: 2026-12-14
 
 ## Patrón de comportamiento
 
@@ -34,9 +34,9 @@ ultima_actualizacion: 2026-12-07
 Clientes que también compran **Cream Ale**:
 
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
-- [[GR RESTAURANTES LIMITADA]] (76081959-K)
-- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
+- [[GR RESTAURANTES SPA]] (76081959-K)
 - [[RESTAURANTE MARINA SPA]] (77126823-4)
+- [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[VDT SPA]] (77220069-2)
 
 ## Inconsistencias
@@ -45,6 +45,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-14: ⚠️ 1 factura(s) vencida(s) (>30 días): #4833 por $186.002.
 - 2026-12-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4828 por $248.002.
 - 2026-12-02: ⚠️ 2 factura(s) vencida(s) (>30 días): #4823, #4537 por $124.000.
 - 2026-12-02: 📄 1 factura(s) nueva(s) desde 2026-11-29.
