@@ -2,7 +2,7 @@
 rut: 76358171-3
 razon_social: "IMPORTADORA LES DIX VINS SPA"
 estado: activo
-ultima_actualizacion: 2026-12-10
+ultima_actualizacion: 2026-12-15
 ---
 
 # IMPORTADORA LES DIX VINS SPA
@@ -11,21 +11,21 @@ ultima_actualizacion: 2026-12-10
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $422.661 |
-| Facturas emitidas | 5 |
-| Facturas pendientes | 4 ($368.991) |
+| Total vendido | $632.632 |
+| Facturas emitidas | 6 |
+| Facturas pendientes | 5 ($578.962) |
 | Promedio días de pago | 34 |
 | Último pago | 2024-03-05 |
 
 ## Estado de cuenta
 
-- 4 factura(s) pendiente(s) por $368.991
+- 5 factura(s) pendiente(s) por $578.962
 - Último pago registrado: 2024-03-05
 
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-31**
-- Frecuencia de compra: ~1 factura cada **209 días**
+- Frecuencia de compra: ~1 factura cada **175 días**
 - Comportamiento de pago: **normal** (34 días promedio)
 - Producto principal: **Cream Ale**
 
@@ -34,7 +34,7 @@ ultima_actualizacion: 2026-12-10
 Clientes que también compran **Cream Ale**:
 
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
-- [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[GR RESTAURANTES SPA]] (76081959-K)
 - [[RESTAURANTE MARINA SPA]] (77126823-4)
 - [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
@@ -45,6 +45,9 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-15: ⚠️ 1 factura(s) vencida(s) (>30 días): #4830 por $139.981.
+- 2026-12-15: 📄 1 factura(s) nueva(s) desde 2026-12-10.
+- 2026-12-15: 📈 Deuda pendiente aumentó en $209.971.
 - 2026-12-10: ⚠️ 1 factura(s) vencida(s) (>30 días): #4830 por $139.981.
 - 2026-12-10: 📄 1 factura(s) nueva(s) desde 2026-12-07.
 - 2026-12-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4830 por $139.981.

@@ -1,6 +1,6 @@
 # Producto: Sour Piña/Lima
 
-Actualizado: 2026-12-14
+Actualizado: 2026-12-15
 
 ## Clientes que lo compran
 

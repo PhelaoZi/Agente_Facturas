@@ -1,12 +1,12 @@
 # Producto: Stout Café
 
-Actualizado: 2026-12-14
+Actualizado: 2026-12-15
 
 ## Clientes que lo compran
 
 | Cliente | RUT | Cantidad total |
 | --- | --- | --- |
-| [[COMERCIAL BACO SPA]] | 76407717-2 | 42 |
+| [[COMERCIAL BACO SPA]] | 76407717-2 | 46 |
 | [[L ART D MANGARE BENE DA NOI SPA]] | 76080129-1 | 24 |
 | [[VDT SPA]] | 77220069-2 | 16 |
 | [[INVERSIONES FDL SPA]] | 76990452-2 | 13 |

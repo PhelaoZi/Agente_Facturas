@@ -1,12 +1,12 @@
 {
-  "_snapshot_fecha": "2026-12-07",
+  "_snapshot_fecha": "2026-12-15",
   "cliente_desde": "2025-03-19",
   "comuna": "PROVIDENCIA",
-  "deuda_pendiente": 94048.0,
+  "deuda_pendiente": 282143.0,
   "direccion": "ORREGO LUCO 034 LC 1",
   "estado": "activo",
-  "facturas_emitidas": 12,
-  "facturas_pendientes": 1,
+  "facturas_emitidas": 13,
+  "facturas_pendientes": 2,
   "promedio_dias_pago": 12,
   "razon_social": "CAFETERIA FYLGJA LIMITADA",
   "rut": "77854791-0",
@@ -16,14 +16,14 @@
       "nombre": "Scotch Ale"
     },
     {
-      "cantidad": 2.0,
-      "nombre": "Cream Ale"
+      "cantidad": 3.0,
+      "nombre": "Witbier"
     },
     {
       "cantidad": 2.0,
-      "nombre": "Wee Heavy"
+      "nombre": "Cream Ale"
     }
   ],
-  "total_vendido": 1204113.0,
+  "total_vendido": 1392208.0,
   "ultimo_pago": "2026-11-26"
 }
