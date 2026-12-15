@@ -1,6 +1,6 @@
 # Producto: Paint it Black
 
-Actualizado: 2026-12-10
+Actualizado: 2026-12-14
 
 ## Clientes que lo compran
 
