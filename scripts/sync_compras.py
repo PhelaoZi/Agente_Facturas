@@ -149,6 +149,14 @@ ITEM_MAP = {
     "malta uma - munich":     ("Malta Munich",                          25),
     "malta uma - caradex":    ("Malta Caradex",                         25),
     "malta uma - extra pale": ("Malta Extra Pale Ale",                  25),
+    # Lúpulos de la APA. La cotización EST-001804 (04-dic) los vende por kilo
+    # ("Lupulo Chinook - CLS", "Lupulo Centennial - YCH - Cosecha 25"…) y el
+    # maestro los guarda por gramo, así que el precio del kilo se divide por
+    # 1000. Sin estas claves el DTE entraría como gasto "insumos varios" y la
+    # receta seguiría costeando con el precio de la cotización.
+    "lupulo chinook":         ("Lupulo Chinook",                      1000),
+    "lupulo centennial":      ("Lupulo Centennial",                   1000),
+    "lupulo amarillo":        ("Lupulo Amarillo",                     1000),
 
     # ── MACC SPA ──────────────────────────────────────────────────────────────
     "pale ale patagonia malt 25":              ("Malta Pale Ale",        25),

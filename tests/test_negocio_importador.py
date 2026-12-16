@@ -424,6 +424,23 @@ def test_limpieza_usa_el_formato_de_cada_envase(item, precio, esperado):
     assert res["sin_mapeo"] == []
 
 
+@pytest.mark.parametrize("item, precio, esperado", [
+    # Bucarest cotiza y factura los lúpulos de la APA por kilo; el maestro los
+    # guarda por gramo. Si el DTE llegara por bolsa de 5 kg este test no lo
+    # notaría: hay que mirar el primer DTE real contra la cotización.
+    ("Lupulo Chinook - CLS",                  25119, "Lupulo Chinook -> $25.1190/unidad"),
+    ("Lupulo Centennial - YCH - Cosecha 25",  29305, "Lupulo Centennial -> $29.3050/unidad"),
+    ("Lupulo Amarillo - YCH - Cosecha 25",    39772, "Lupulo Amarillo -> $39.7720/unidad"),
+])
+def test_lupulos_de_la_apa_quedan_por_gramo(item, precio, esperado):
+    cur = FakeCursor()
+    xml = xml_compra(item=item, precio=precio)  # Bucarest por omisión
+    res = importador.importar_compra(cur, xml.encode("latin-1"), "lupulo.xml")
+
+    assert res["precios_actualizados"] == [esperado]
+    assert res["sin_mapeo"] == []
+
+
 def _factura_mixta(folio=7702, fecha="2026-07-20"):
     """Factura de proveedor de insumos que mezcla insumos con lo que no lo es."""
     return envio_dte(doc_compra(
