@@ -1,11 +1,11 @@
 # Wiki Zigurat — Índice de Clientes
 
-Actualizado: 2026-12-15 | **73** clientes (65 activos, 13 morosos, 8 incobrables)
+Actualizado: 2026-12-16 | **74** clientes (66 activos, 14 morosos, 8 incobrables)
 
 ## Sub-índices por estado
 
-- [[indices/activos|Clientes activos]] (65)
-- [[indices/morosos|Clientes morosos]] (13)
+- [[indices/activos|Clientes activos]] (66)
+- [[indices/morosos|Clientes morosos]] (14)
 - [[indices/incobrables|Clientes incobrables]] (8)
 
 ## Conceptos

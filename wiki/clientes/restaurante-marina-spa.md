@@ -2,7 +2,7 @@
 rut: 77126823-4
 razon_social: "RESTAURANTE MARINA SPA"
 estado: activo
-ultima_actualizacion: 2026-12-10
+ultima_actualizacion: 2026-12-16
 ---
 
 # RESTAURANTE MARINA SPA
@@ -11,15 +11,15 @@ ultima_actualizacion: 2026-12-10
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $13.723.751 |
-| Facturas emitidas | 102 |
-| Facturas pendientes | 2 ($349.952) |
+| Total vendido | $13.840.401 |
+| Facturas emitidas | 103 |
+| Facturas pendientes | 3 ($466.602) |
 | Promedio días de pago | 32 |
 | Último pago | 2026-12-10 |
 
 ## Estado de cuenta
 
-- 2 factura(s) pendiente(s) por $349.952
+- 3 factura(s) pendiente(s) por $466.602
 - Último pago registrado: 2026-12-10
 
 ## Patrón de comportamiento
@@ -34,7 +34,7 @@ ultima_actualizacion: 2026-12-10
 Clientes que también compran **Cream Ale**:
 
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
-- [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[GR RESTAURANTES SPA]] (76081959-K)
 - [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
 - [[VDT SPA]] (77220069-2)
@@ -45,6 +45,8 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-16: 📄 1 factura(s) nueva(s) desde 2026-12-10.
+- 2026-12-16: 📈 Deuda pendiente aumentó en $116.650.
 - 2026-12-10: 📄 1 factura(s) nueva(s) desde 2026-12-07.
 - 2026-12-10: 📈 Deuda pendiente aumentó en $139.981.
 - 2026-11-29: ⚠️ 2 factura(s) vencida(s) (>30 días): #4491, #4568 por $0.

@@ -1,6 +1,6 @@
 # Producto: Milkshake IPA
 
-Actualizado: 2026-12-15
+Actualizado: 2026-12-16
 
 ## Clientes que lo compran
 
