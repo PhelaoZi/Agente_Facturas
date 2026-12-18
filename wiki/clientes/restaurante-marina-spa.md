@@ -2,7 +2,7 @@
 rut: 77126823-4
 razon_social: "RESTAURANTE MARINA SPA"
 estado: activo
-ultima_actualizacion: 2026-12-16
+ultima_actualizacion: 2026-12-18
 ---
 
 # RESTAURANTE MARINA SPA
@@ -13,14 +13,14 @@ ultima_actualizacion: 2026-12-16
 | --- | --- |
 | Total vendido | $13.840.401 |
 | Facturas emitidas | 103 |
-| Facturas pendientes | 3 ($466.602) |
+| Facturas pendientes | 2 ($256.631) |
 | Promedio días de pago | 32 |
-| Último pago | 2026-12-10 |
+| Último pago | 2026-12-17 |
 
 ## Estado de cuenta
 
-- 3 factura(s) pendiente(s) por $466.602
-- Último pago registrado: 2026-12-10
+- 2 factura(s) pendiente(s) por $256.631
+- Último pago registrado: 2026-12-17
 
 ## Patrón de comportamiento
 

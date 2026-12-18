@@ -2,7 +2,7 @@
 rut: 77220069-2
 razon_social: "VDT SPA"
 estado: activo
-ultima_actualizacion: 2026-12-09
+ultima_actualizacion: 2026-12-18
 ---
 
 # VDT SPA
@@ -13,14 +13,14 @@ ultima_actualizacion: 2026-12-09
 | --- | --- |
 | Total vendido | $12.157.313 |
 | Facturas emitidas | 106 |
-| Facturas pendientes | 5 ($608.038) |
+| Facturas pendientes | 4 ($468.057) |
 | Promedio días de pago | 54 |
-| Último pago | 2026-12-09 |
+| Último pago | 2026-12-16 |
 
 ## Estado de cuenta
 
-- 5 factura(s) pendiente(s) por $608.038
-- Último pago registrado: 2026-12-09
+- 4 factura(s) pendiente(s) por $468.057
+- Último pago registrado: 2026-12-16
 
 ## Patrón de comportamiento
 
@@ -34,7 +34,7 @@ ultima_actualizacion: 2026-12-09
 Clientes que también compran **Cream Ale**:
 
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
-- [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[GR RESTAURANTES SPA]] (76081959-K)
 - [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[RESTAURANTE MARINA SPA]] (77126823-4)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
@@ -45,6 +45,7 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-18: ⚠️ 1 factura(s) vencida(s) (>30 días): #4835 por $69.990.
 - 2026-12-09: ⚠️ 1 factura(s) vencida(s) (>30 días): #4825 por $139.981.
 - 2026-12-07: ⚠️ 2 factura(s) vencida(s) (>30 días): #4821, #4825 por $307.497.
 - 2026-12-02: ⚠️ 3 factura(s) vencida(s) (>30 días): #4821, #4400, #4525 por $167.516.
