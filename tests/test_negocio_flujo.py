@@ -25,7 +25,7 @@ class FakeCursorSecuencial:
 def test_proyectar_flujo_estructura_y_ingreso_en_ventana():
     hoy = date(2026, 6, 20)
     resultados = [
-        [{"saldo_diario": 1000000, "fecha": hoy}],          # saldo banco
+        [{"saldo": 1000000, "fecha": hoy}],                 # saldo banco
         [{"rut_cliente": "11-1", "avg_dias": 30}],          # avg días
         [{"folio": 1, "fecha": date(2026, 5, 31), "rut_cliente": "11-1",
           "razon_social_receptor": "Bar Uno", "monto": 200000}],  # facturas

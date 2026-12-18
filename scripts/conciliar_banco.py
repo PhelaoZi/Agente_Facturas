@@ -38,6 +38,15 @@ from itertools import combinations
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 try:
+    from _console import force_utf8              # ejecutado como script
+    from _wiki import actualizar_fichas
+except ImportError:
+    from scripts._console import force_utf8      # importado como paquete (tests)
+    from scripts._wiki import actualizar_fichas
+
+force_utf8()
+
+try:
     import psycopg2
     from psycopg2.extras import RealDictCursor
 except ImportError:
@@ -518,6 +527,13 @@ def main():
             print("Conciliacion guardada exitosamente")
             print(f"  Transferencias conciliadas: {len(exactos)}")
             print(f"  Facturas marcadas como pagadas: {total_facturas}")
+
+            # La ficha del cliente es lo que se mira antes de cobrar, y una
+            # deuda que ya se pago ahi es un WhatsApp de mas para el socio.
+            actualizar_fichas(
+                [f['rut_cliente'] for _, calce in exactos
+                 for f in calce['facturas']],
+                origen="conciliar_banco")
         else:
             print()
             print("Conciliacion cancelada. No se guardo nada.")

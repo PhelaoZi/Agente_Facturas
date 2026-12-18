@@ -25,6 +25,15 @@
             "command": "python .claude/hooks/check_no_edit_changes.py"
           }
         ]
+      },
+      {
+        "matcher": "mcp__postgres__query",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python .claude/hooks/check_cobranza_con_comando.py"
+          }
+        ]
       }
     ]
   }

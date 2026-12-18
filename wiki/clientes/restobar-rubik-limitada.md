@@ -2,7 +2,7 @@
 rut: 76231880-6
 razon_social: "RESTOBAR RUBIK LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-12-07
+ultima_actualizacion: 2026-12-15
 ---
 
 # RESTOBAR RUBIK LIMITADA
@@ -11,11 +11,11 @@ ultima_actualizacion: 2026-12-07
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $2.397.068 |
-| Facturas emitidas | 25 |
+| Total vendido | $2.467.058 |
+| Facturas emitidas | 26 |
 | Facturas pendientes | 0 ($0) |
 | Promedio días de pago | 6 |
-| Último pago | 2026-11-24 |
+| Último pago | 2026-12-15 |
 
 ## Estado de cuenta
 
@@ -24,7 +24,7 @@ ultima_actualizacion: 2026-12-07
 ## Patrón de comportamiento
 
 - Cliente desde **2024-01-03**
-- Frecuencia de compra: ~1 factura cada **43 días**
+- Frecuencia de compra: ~1 factura cada **41 días**
 - Comportamiento de pago: **rápido** (6 días promedio)
 - Producto principal: **Scotch Ale**
 
@@ -35,7 +35,7 @@ Clientes que también compran **Scotch Ale**:
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
 - [[A & C SERVICIOS GASTRONOMICOS LIMITADA]] (76364354-9)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
-- [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[GR RESTAURANTES SPA]] (76081959-K)
 - [[HERMANOS TORRE VILLAR LIMITADA]] (76079927-0)
 
 ## Inconsistencias
@@ -44,6 +44,7 @@ Clientes que también compran **Scotch Ale**:
 
 ## Notas del agente
 
+- 2026-12-10: 📄 1 factura(s) nueva(s) desde 2026-12-07.
 - 2026-11-29: 📄 2 factura(s) nueva(s) desde 2026-08-11.
 - 2026-08-11: ⚠️ Cliente inactivo — 110 días sin nueva factura (última: 2026-04-23).
 - 2026-07-07: ⚠️ Cliente inactivo — 75 días sin nueva factura (última: 2026-04-23).

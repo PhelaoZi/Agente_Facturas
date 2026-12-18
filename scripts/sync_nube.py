@@ -32,6 +32,9 @@ import psycopg2
 from psycopg2.extras import execute_values
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+from app.negocio.flujo import SQL_SALDO_BANCO  # noqa: E402  (una sola consulta del saldo)
+
 LOG_FILE = PROJECT_ROOT / "logs" / "sync_nube.log"
 SQL_VIEWS = PROJECT_ROOT / "scripts" / "migrate_nube_views.sql"
 SQL_CHAT = PROJECT_ROOT / "scripts" / "migrate_nube_chat.sql"
@@ -151,13 +154,10 @@ def leer_vista(cur_local, vista, columnas):
 
 
 def obtener_saldo_banco(cur_local):
-    """Ultimo saldo_diario de movimientos_banco (espejo de app/negocio/flujo.py).
-    La tabla NO se replica; solo viaja este valor, que el flujo de la nube usa
-    como saldo inicial."""
-    cur_local.execute("""
-        SELECT saldo_diario, fecha FROM movimientos_banco
-        WHERE saldo_diario IS NOT NULL ORDER BY fecha DESC LIMIT 1
-    """)
+    """Saldo de la casilla 'Saldo Total' de la última cartola (misma consulta
+    que app/negocio/flujo.py). La tabla NO se replica; solo viaja este valor,
+    que el flujo de la nube usa como saldo inicial."""
+    cur_local.execute(SQL_SALDO_BANCO)
     fila = cur_local.fetchone()
     if fila:
         return float(fila[0]), fila[1]

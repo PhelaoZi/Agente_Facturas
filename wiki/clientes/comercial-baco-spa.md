@@ -2,7 +2,7 @@
 rut: 76407717-2
 razon_social: "COMERCIAL BACO SPA"
 estado: activo
-ultima_actualizacion: 2026-12-07
+ultima_actualizacion: 2026-12-15
 ---
 
 # COMERCIAL BACO SPA
@@ -11,20 +11,21 @@ ultima_actualizacion: 2026-12-07
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $2.720.640 |
-| Facturas emitidas | 11 |
-| Facturas pendientes | 0 ($0) |
+| Total vendido | $3.060.720 |
+| Facturas emitidas | 12 |
+| Facturas pendientes | 1 ($340.080) |
 | Promedio días de pago | 31 |
 | Último pago | 2026-11-28 |
 
 ## Estado de cuenta
 
-- Sin facturas pendientes de pago
+- 1 factura(s) pendiente(s) por $340.080
+- Último pago registrado: 2026-11-28
 
 ## Patrón de comportamiento
 
 - Cliente desde **2025-12-12**
-- Frecuencia de compra: ~1 factura cada **33 días**
+- Frecuencia de compra: ~1 factura cada **31 días**
 - Comportamiento de pago: **normal** (31 días promedio)
 - Producto principal: **Stout Café**
 
@@ -44,6 +45,8 @@ Clientes que también compran **Stout Café**:
 
 ## Notas del agente
 
+- 2026-12-15: 📄 1 factura(s) nueva(s) desde 2026-12-07.
+- 2026-12-15: 📈 Deuda pendiente aumentó en $340.080.
 - 2026-11-29: ⚠️ 2 factura(s) vencida(s) (>30 días): #4529, #4541 por $0.
 - 2026-11-29: 📄 1 factura(s) nueva(s) desde 2026-08-16.
 - 2026-08-16: ⚠️ 2 factura(s) vencida(s) (>30 días): #4529, #4541 por $0.

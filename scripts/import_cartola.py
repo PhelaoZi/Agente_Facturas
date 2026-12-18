@@ -12,6 +12,18 @@ demás —los pagos a proveedores, las compras con tarjeta, los retiros— entra
 a mano, y el saldo con que la sección Caja proyecta la quincena salía de esas
 cargas manuales. Este script hace lo mismo por consola y sin inventar nada.
 
+EL SALDO SE COPIA, NO SE DEDUCE
+------------------------------
+El saldo sale de la casilla "Saldo Total" que imprime el banco arriba de la
+cartola, y se guarda en `saldo_banco` con la hora de la consulta. Antes se
+tomaba del "último" movimiento, pero dentro de un día el banco lista del más
+nuevo al más viejo y el script terminaba mostrando el saldo del más viejo
+(2026-12-10 y 2026-12-14, dos veces un número que no era el del banco).
+
+Como red, el saldo de la casilla tiene que ser igual al saldo corrido del
+movimiento más reciente (la primera fila de la tabla). Si no calza, no se
+guarda ni se muestra ningún saldo y el script termina con error.
+
 QUE NO HACE
 -----------
 No concilia: eso es `conciliar_banco.py`, con su confirmación aparte. Acá solo
@@ -68,15 +80,79 @@ def _entero(valor):
         return 0
 
 
-def leer(ruta):
-    """Movimientos de la cartola, de la más antigua a la más nueva."""
-    hoja = xlrd.open_workbook(ruta).sheet_by_index(0)
+def abrir(ruta):
+    return xlrd.open_workbook(ruta).sheet_by_index(0)
+
+
+def _fila_movimientos(hoja):
+    """Índice de la fila de encabezados de la tabla de movimientos."""
     inicio = next((i for i in range(hoja.nrows)
                    if limpiar(hoja.cell_value(i, 0)).lower() == "fecha"
                    and "movimiento" in limpiar(hoja.cell_value(i, 3)).lower()), None)
     if inicio is None:
         raise ValueError("No encontré la tabla de movimientos. ¿Es la cartola "
                          "'Consulta Saldos y últimos movimientos'?")
+    return inicio
+
+
+def _es_movimiento(hoja, i):
+    celda = hoja.cell_value(i, 0)
+    return isinstance(celda, float) and celda >= 40000
+
+
+def leer_saldo(hoja):
+    """Saldo que informa el banco en la cabecera, verificado contra la tabla.
+
+    Devuelve dict(consultado_en, saldo_total, saldo_disponible). Lanza
+    ValueError si no encuentra la casilla, o si no calza con el saldo corrido
+    del movimiento más reciente: en ese caso no hay saldo confiable que dar.
+    """
+    cab = next((i for i in range(hoja.nrows)
+                if limpiar(hoja.cell_value(i, 0)).lower() == "moneda"
+                and limpiar(hoja.cell_value(i, 1)).lower() == "saldo total"), None)
+    if cab is None or cab + 1 >= hoja.nrows:
+        raise ValueError("No encontré la casilla 'Saldo Total' en la cartola.")
+    saldo_total = _entero(hoja.cell_value(cab + 1, 1))
+    saldo_disponible = _entero(hoja.cell_value(cab + 1, 3))
+
+    # El banco lista los movimientos del más nuevo al más viejo: la primera
+    # fila de la tabla es la más reciente y su saldo corrido debe ser el total.
+    inicio = _fila_movimientos(hoja)
+    primera = next((i for i in range(inicio + 1, hoja.nrows) if _es_movimiento(hoja, i)), None)
+    if primera is not None:
+        corrido = _entero(hoja.cell_value(primera, 6))
+        if corrido != saldo_total:
+            raise ValueError(f"El 'Saldo Total' del banco (${saldo_total:,}) no calza con el "
+                             f"saldo del movimiento más reciente (${corrido:,}).")
+
+    return dict(consultado_en=_hora_consulta(hoja), saldo_total=saldo_total,
+                saldo_disponible=saldo_disponible)
+
+
+def _hora_consulta(hoja):
+    """Fecha y hora que el banco imprime en la cartola ('14/12/2026 22:09:12')."""
+    for i in range(min(hoja.nrows, 8)):
+        for j in range(hoja.ncols):
+            texto = limpiar(hoja.cell_value(i, j))
+            try:
+                return datetime.strptime(texto, "%d/%m/%Y %H:%M:%S")
+            except ValueError:
+                continue
+    raise ValueError("No encontré la fecha y hora de la consulta en la cartola.")
+
+
+def guardar_saldo(cur, saldo, archivo):
+    """Una fila por cartola: bajar la misma consulta dos veces no la duplica."""
+    cur.execute("""
+        INSERT INTO saldo_banco (consultado_en, saldo_total, saldo_disponible, archivo)
+        VALUES (%s, %s, %s, %s)
+        ON CONFLICT (consultado_en) DO NOTHING
+    """, (saldo["consultado_en"], saldo["saldo_total"], saldo["saldo_disponible"], archivo))
+
+
+def leer(hoja):
+    """Movimientos de la cartola, de la más antigua a la más nueva."""
+    inicio = _fila_movimientos(hoja)
     movimientos = []
     for i in range(inicio + 1, hoja.nrows):
         celda = hoja.cell_value(i, 0)
@@ -134,9 +210,17 @@ def main():
     p.add_argument("--simular", action="store_true", help="solo mostrar, sin escribir")
     args = p.parse_args()
 
-    movimientos = leer(args.archivo)
-    print(f"{Path(args.archivo).name}: {len(movimientos)} movimientos "
+    nombre = Path(args.archivo).name
+    hoja = abrir(args.archivo)
+    movimientos = leer(hoja)
+    print(f"{nombre}: {len(movimientos)} movimientos "
           f"({movimientos[0]['fecha']} a {movimientos[-1]['fecha']})\n")
+
+    # El saldo se lee antes de escribir nada; si no es confiable, se avisa al final.
+    try:
+        saldo, error_saldo = leer_saldo(hoja), None
+    except ValueError as e:
+        saldo, error_saldo = None, str(e)
 
     nuevos, repetidos = [], 0
     with get_conn() as conn, conn.cursor() as cur:
@@ -150,14 +234,26 @@ def main():
             print(f"  {mov['fecha']}  {signo:>12}  {mov['descripcion'][:44]}")
             if not args.simular:
                 insertar(cur, mov)
-        if args.simular and nuevos:
+        if saldo and not args.simular:
+            guardar_saldo(cur, saldo, nombre)
+        if args.simular:
             conn.rollback()
 
     print(f"\n  nuevos: {len(nuevos)}   ya estaban: {repetidos}")
     if args.simular:
         print("  [SIMULACIÓN] no se escribió nada. Quita --simular para aplicar.")
-    elif nuevos:
-        print(f"  Saldo más reciente de la cartola: ${movimientos[-1]['saldo']:,}")
+    return _informar_saldo(saldo, error_saldo)
+
+
+def _informar_saldo(saldo, error):
+    """Imprime el saldo del banco, o el motivo por el que no hay uno confiable."""
+    if error:
+        print(f"\n  ⚠ SALDO NO CONFIABLE: {error}")
+        print("    No se guardó ni se muestra ningún saldo. Revisar la cartola a mano.")
+        return 1
+    monto = f"{saldo['saldo_total']:,}".replace(",", ".")  # formato chileno: $813.094
+    print(f"\n  Saldo según el banco (casilla 'Saldo Total', consulta del "
+          f"{saldo['consultado_en']:%d-%m-%Y %H:%M}): ${monto}")
     return 0
 
 

@@ -22,9 +22,11 @@ from datetime import datetime
 
 try:
     from _console import force_utf8          # ejecutado como script
+    from _wiki import actualizar_fichas
     import archivo_dte
 except ImportError:
     from scripts._console import force_utf8  # importado como paquete (tests)
+    from scripts._wiki import actualizar_fichas
     from scripts import archivo_dte
 
 force_utf8()
@@ -609,7 +611,8 @@ def sincronizar(changes):
         for linea in res["detalle"]:
             print(linea)
 
-        return res["insertados"], res["productos"], len(res["duplicados"])
+        return (res["insertados"], res["productos"],
+                len(res["duplicados"]), res["ruts"])
 
     except psycopg2.Error as e:
         print()
@@ -663,7 +666,7 @@ def main():
     print()
 
     inicio = datetime.now()
-    insertados, productos_insertados, duplicados = sincronizar(changes)
+    insertados, productos_insertados, duplicados, ruts = sincronizar(changes)
     fin = datetime.now()
     duracion = (fin - inicio).total_seconds()
 
@@ -690,6 +693,7 @@ def main():
 
     if insertados > 0:
         recalcular_atribucion()
+        actualizar_fichas(ruts, origen="sync_db")
 
 
 def recalcular_atribucion():

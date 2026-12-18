@@ -1,27 +1,27 @@
 {
-  "_snapshot_fecha": "2026-11-29",
+  "_snapshot_fecha": "2026-12-07",
   "cliente_desde": "2024-01-24",
   "comuna": "MAIPU",
   "deuda_pendiente": 94048.0,
   "direccion": "CENTRAL GONZALO PÉREZ LLO 500",
   "estado": "activo",
   "facturas_emitidas": 27,
-  "facturas_pendientes": 2,
-  "promedio_dias_pago": 34,
+  "facturas_pendientes": 1,
+  "promedio_dias_pago": 35,
   "razon_social": "BAR CERVECERÍA ORIGINAL SPA",
   "rut": "77042203-5",
   "top_productos": [
     {
-      "cantidad": 4.0,
-      "nombre": "RIS"
+      "cantidad": 7.0,
+      "nombre": "Paint it Black"
     },
     {
-      "cantidad": 4.0,
+      "cantidad": 6.0,
       "nombre": "Stout Café"
     },
     {
       "cantidad": 4.0,
-      "nombre": "West Coast IPA"
+      "nombre": "Black IPA"
     }
   ],
   "total_vendido": 2885233.0,

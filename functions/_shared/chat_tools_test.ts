@@ -1,6 +1,13 @@
 // functions/_shared/chat_tools_test.ts
 import { assertEquals, assertStringIncludes } from "jsr:@std/assert@1";
-import { TOOLS, ejecutarTool, formatearPesos, type SqlCliente } from "./chat_tools.ts";
+import { esPreguntaDeCobranza, TOOLS, ejecutarTool, formatearPesos, type SqlCliente }
+  from "./chat_tools.ts";
+
+// Los mismos casos que usa la suite de Python: es lo unico que impide que
+// los dos frenos se separen, porque el criterio esta escrito dos veces.
+const CASOS = JSON.parse(
+  Deno.readTextFileSync(new URL("../../tests/fixtures/sql_cobranza.json", import.meta.url)),
+) as { bloquear: string[]; pasar: string[] };
 
 const HOY = new Date("2026-07-20");
 
@@ -366,4 +373,39 @@ Deno.test("consulta_sql devuelve el error SQL como texto", async () => {
   const r = await ejecutarTool(sql, "consulta_sql", { consulta: "SELECT * FROM venta" }, HOY);
   assertStringIncludes(r, "Error de SQL");
   assertStringIncludes(r, "does not exist");
+});
+
+
+Deno.test("el criterio de cobranza corta los mismos SQL que en el PC", () => {
+  for (const sql of CASOS.bloquear) {
+    assertEquals(esPreguntaDeCobranza(sql), true, `deberia cortar: ${sql}`);
+  }
+});
+
+Deno.test("el criterio de cobranza deja pasar los mismos SQL que en el PC", () => {
+  for (const sql of CASOS.pasar) {
+    assertEquals(esPreguntaDeCobranza(sql), false, `deberia pasar: ${sql}`);
+  }
+});
+
+Deno.test("consulta_sql manda la cobranza a la herramienta, sin tocar la base", async () => {
+  let consultada = false;
+  const sql = ((..._a: unknown[]) => {
+    consultada = true;
+    return Promise.resolve([]);
+  }) as unknown as SqlCliente;
+  const r = await ejecutarTool(sql, "consulta_sql", {
+    consulta: "SELECT SUM(monto_total) FROM ventas WHERE fecha_pago IS NULL",
+  }, HOY);
+  assertStringIncludes(r, "facturas_vencidas");
+  assertEquals(consultada, false);
+});
+
+Deno.test("facturas_vencidas trae el total sumado, para que nadie lo sume de cabeza", async () => {
+  const sql = fakeSql([
+    { folio: 4730, razon_social: "EBANO", total: "188750", dias_desde_emision: 124 },
+    { folio: 4825, razon_social: "VDT", total: "139981", dias_desde_emision: 35 },
+  ]);
+  const r = await ejecutarTool(sql, "facturas_vencidas", {}, HOY);
+  assertStringIncludes(r, "$328.731 en total");
 });

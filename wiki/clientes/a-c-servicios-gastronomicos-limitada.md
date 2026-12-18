@@ -2,7 +2,7 @@
 rut: 76364354-9
 razon_social: "A & C SERVICIOS GASTRONOMICOS LIMITADA"
 estado: activo
-ultima_actualizacion: 2026-12-07
+ultima_actualizacion: 2026-12-16
 ---
 
 # A & C SERVICIOS GASTRONOMICOS LIMITADA
@@ -11,16 +11,16 @@ ultima_actualizacion: 2026-12-07
 
 | Indicador | Valor |
 | --- | --- |
-| Total vendido | $21.669.978 |
-| Facturas emitidas | 104 |
-| Facturas pendientes | 5 ($806.006) |
+| Total vendido | $21.979.980 |
+| Facturas emitidas | 105 |
+| Facturas pendientes | 5 ($930.006) |
 | Promedio días de pago | 38 |
-| Último pago | 2026-12-03 |
+| Último pago | 2026-12-14 |
 
 ## Estado de cuenta
 
-- 5 factura(s) pendiente(s) por $806.006
-- Último pago registrado: 2026-12-03
+- 5 factura(s) pendiente(s) por $930.006
+- Último pago registrado: 2026-12-14
 
 ## Patrón de comportamiento
 
@@ -34,7 +34,7 @@ ultima_actualizacion: 2026-12-07
 Clientes que también compran **Cream Ale**:
 
 - [[LE BISTROT DU VIET NAM LIMITADA]] (76714223-4)
-- [[GR RESTAURANTES LIMITADA]] (76081959-K)
+- [[GR RESTAURANTES SPA]] (76081959-K)
 - [[RESTAURANTE MARINA SPA]] (77126823-4)
 - [[INVERSIONES Y SERVICIOS GASTRONOMICOS SPA]] (76701686-7)
 - [[VDT SPA]] (77220069-2)
@@ -45,6 +45,10 @@ Clientes que también compran **Cream Ale**:
 
 ## Notas del agente
 
+- 2026-12-16: ⚠️ 1 factura(s) vencida(s) (>30 días): #4832 por $186.002.
+- 2026-12-16: 📄 1 factura(s) nueva(s) desde 2026-12-14.
+- 2026-12-16: 📈 Deuda pendiente aumentó en $310.002.
+- 2026-12-14: ⚠️ 1 factura(s) vencida(s) (>30 días): #4832 por $186.002.
 - 2026-12-07: ⚠️ 1 factura(s) vencida(s) (>30 días): #4827 por $186.002.
 - 2026-12-02: ⚠️ 2 factura(s) vencida(s) (>30 días): #4822, #4538 por $124.000.
 - 2026-12-02: 📄 1 factura(s) nueva(s) desde 2026-11-29.

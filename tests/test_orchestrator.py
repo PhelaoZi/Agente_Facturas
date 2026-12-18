@@ -1041,3 +1041,34 @@ def test_el_presupuesto_del_loop_alcanza_para_razonar_y_ademas_llamar_tools():
     assert orchestrator.MAX_TOKENS >= orchestrator.MAX_TOKENS_CIERRE, (
         "la vuelta del loop tiene que poder razonar Y emitir la tool call; el "
         "cierre solo tiene que redactar, asi que nunca puede tener mas holgura")
+
+
+# --- La pregunta de cobranza no se contesta con SQL (2026-12-09) ---
+# Mismo criterio que el hook de Claude Code, y vive en un solo lugar:
+# app.negocio.cobranza_semanal.es_pregunta_de_cobranza.
+
+@pytest.mark.parametrize("sql_cobranza", [
+    "SELECT SUM(monto_total) FROM ventas WHERE fecha_pago IS NULL",
+    "select sum(coalesce(monto_total_ajustado, monto_total)) from ventas "
+    "where tipo_documento != 61 and fecha_pago is null",
+])
+def test_el_sql_libre_manda_la_cobranza_a_la_herramienta(monkeypatch, sql_cobranza):
+    """No llega a la base: se corta antes y se nombra la herramienta correcta."""
+    cur = FakeCursor(description=None)
+    _fake_connect(monkeypatch, cur)
+
+    res = orchestrator.ejecutar_sql_local(sql_cobranza)
+
+    assert "facturas_vencidas" in res and "deuda_total" in res
+    assert cur.registro == [], "no deberia consultar la base"
+
+
+def test_el_sql_libre_sigue_contestando_el_detalle(monkeypatch):
+    """El freno es acotado: ver las facturas pendientes de alguien sigue pasando."""
+    cur = FakeCursor(description=[("folio",)], rows=[{"folio": 4730}])
+    _fake_connect(monkeypatch, cur)
+
+    res = orchestrator.ejecutar_sql_local(
+        "SELECT folio FROM ventas WHERE fecha_pago IS NULL AND rut_cliente = '1-9'")
+
+    assert json.loads(res) == [{"folio": 4730}]

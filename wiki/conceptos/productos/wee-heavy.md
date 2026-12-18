@@ -1,6 +1,6 @@
 # Producto: Wee Heavy
 
-Actualizado: 2026-12-07
+Actualizado: 2026-12-18
 
 ## Clientes que lo compran
 

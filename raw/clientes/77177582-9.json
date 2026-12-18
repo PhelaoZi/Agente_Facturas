@@ -1,0 +1,21 @@
+{
+  "_snapshot_fecha": "2026-12-16",
+  "cliente_desde": "2026-12-16",
+  "comuna": "SANTIAGO",
+  "deuda_pendiente": 244003.0,
+  "direccion": "MORANDE 835 P 5 OF518   518",
+  "estado": "activo",
+  "facturas_emitidas": 2,
+  "facturas_pendientes": 1,
+  "promedio_dias_pago": null,
+  "razon_social": "LÚPULO HOUSE SPA",
+  "rut": "77177582-9",
+  "top_productos": [
+    {
+      "cantidad": 12.0,
+      "nombre": "Scotch Ale"
+    }
+  ],
+  "total_vendido": 244003.0,
+  "ultimo_pago": "2026-12-16"
+}
