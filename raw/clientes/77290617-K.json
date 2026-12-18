@@ -1,12 +1,12 @@
 {
-  "_snapshot_fecha": "2026-12-14",
+  "_snapshot_fecha": "2026-12-18",
   "cliente_desde": "2024-06-05",
   "comuna": "PROVIDENCIA",
-  "deuda_pendiente": 94048.0,
+  "deuda_pendiente": 188096.0,
   "direccion": "GENERAL SALVO 38",
   "estado": "activo",
-  "facturas_emitidas": 36,
-  "facturas_pendientes": 1,
+  "facturas_emitidas": 37,
+  "facturas_pendientes": 2,
   "promedio_dias_pago": 14,
   "razon_social": "ESPACIOS GASTRONOMICOS OCULTO SPA",
   "rut": "77290617-K",
@@ -20,10 +20,10 @@
       "nombre": "Wee Heavy"
     },
     {
-      "cantidad": 1.0,
-      "nombre": "West Coast IPA"
+      "cantidad": 2.0,
+      "nombre": "Witbier"
     }
   ],
-  "total_vendido": 3813857.0,
+  "total_vendido": 3907905.0,
   "ultimo_pago": "2026-12-14"
 }

@@ -1,6 +1,6 @@
 # Top 10 clientes por ventas
 
-Actualizado: 2026-12-16
+Actualizado: 2026-12-18
 
 | # | Cliente | RUT | Total vendido |
 | --- | --- | --- | --- |
@@ -11,6 +11,6 @@ Actualizado: 2026-12-16
 | 5 | [[SOC COMERCIAL EBANO LIMITADA]] | 77352780-6 | $8.481.635 |
 | 6 | [[INVERSIONES BARDOS SPA]] | 76922048-8 | $6.533.331 |
 | 7 | [[LEIVA, MC CARTHY Y SALAS SPA]] | 76949132-5 | $4.187.526 |
-| 8 | [[ESPACIOS GASTRONOMICOS OCULTO SPA]] | 77290617-K | $3.813.857 |
+| 8 | [[ESPACIOS GASTRONOMICOS OCULTO SPA]] | 77290617-K | $3.907.905 |
 | 9 | [[COMERCIAL BACO SPA]] | 76407717-2 | $3.060.720 |
 | 10 | [[BAR CERVECERÍA ORIGINAL SPA]] | 77042203-5 | $2.885.233 |
