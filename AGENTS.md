@@ -44,7 +44,7 @@ Trabajar directo en `master` está bien para lo cotidiano. Usa una rama
 revisarlo antes de que entre.
 
 Antes de mergear a `master`: `python -m pytest -q` en verde (y
-`deno test functions/ --allow-env --allow-net` si tocaste la nube).
+`deno test functions/ --allow-env --allow-net --allow-read` si tocaste la nube).
 
 ### Invariantes que no se rompen
 
